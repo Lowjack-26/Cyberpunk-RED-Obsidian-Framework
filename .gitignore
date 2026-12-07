@@ -1,28 +1,27 @@
-# Agent instructions (any capitalization, at any depth)
-[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+# Community Downlink FAQ questions/files are in a separate repo
+/FAQs/
 
-# Preserve Baseline folders, excluding their contents
+# Baseline FOLDERS allowed, contents excluded for copyright reasons.
 /Worlds/Baseline/**
 !/Worlds/Baseline/**/
 !/Worlds/Baseline/**/.gitkeep
 
-# Excluded reference resources
+# Stuff that's specific to the Downlink website
 /Resources/
+publish.js
+publish.css
+Home.md
+Credits.md
 
-# Preserve the Portraits folder, excluding its contents
+# Copyrighted/paywalled art
 /z_Assets/Portraits/**
 !/z_Assets/Portraits/.gitkeep
 
-# PNG icons, including nested folders
+# PNG icons because I'm still swapping those to SVG
 /z_Assets/Icons/**/*.[Pp][Nn][Gg]
 
-# Campaign content and separately maintained FAQs
-/FAQ/
-/FAQs/
-/AARs/
-/_Personal/
-/_Inbox/
 
 # Local sync temporary files
 /.tmp.drivedownload/
 /.tmp.driveupload/
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
