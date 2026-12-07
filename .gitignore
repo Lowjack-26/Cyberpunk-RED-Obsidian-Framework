@@ -1,0 +1,28 @@
+# Agent instructions (any capitalization, at any depth)
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+
+# Preserve Baseline folders, excluding their contents
+/Worlds/Baseline/**
+!/Worlds/Baseline/**/
+!/Worlds/Baseline/**/.gitkeep
+
+# Excluded reference resources
+/Resources/
+
+# Preserve the Portraits folder, excluding its contents
+/z_Assets/Portraits/**
+!/z_Assets/Portraits/.gitkeep
+
+# PNG icons, including nested folders
+/z_Assets/Icons/**/*.[Pp][Nn][Gg]
+
+# Campaign content and separately maintained FAQs
+/FAQ/
+/FAQs/
+/AARs/
+/_Personal/
+/_Inbox/
+
+# Local sync temporary files
+/.tmp.drivedownload/
+/.tmp.driveupload/

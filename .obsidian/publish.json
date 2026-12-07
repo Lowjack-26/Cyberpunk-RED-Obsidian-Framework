@@ -1,0 +1,12 @@
+{
+  "siteId": "150c06167ca6a8c4fb4f0d0d02712f86",
+  "host": "publish-01.obsidian.md",
+  "included": [],
+  "excluded": [
+    "z_Backups",
+    "Players",
+    "Missions",
+    "World",
+    "_Inbox"
+  ]
+}

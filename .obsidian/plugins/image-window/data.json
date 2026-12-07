@@ -1,0 +1,19 @@
+{
+  "saveWindowLocations": true,
+  "useCustomWindowName": false,
+  "customWindowName": "Second Window",
+  "windows": {
+    "Second Window": {
+      "hosts": {
+        "DOBESBOX": {
+          "x": 146,
+          "y": 140,
+          "width": 769,
+          "height": 726,
+          "fullscreen": false,
+          "maximized": false
+        }
+      }
+    }
+  }
+}

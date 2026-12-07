@@ -1,0 +1,211 @@
+{
+  "mapMarkers": [
+    {
+      "id": "NC45 Districts",
+      "locked": true,
+      "lastAccessed": 1777133698113,
+      "markers": [
+        {
+          "id": "ID_8ae98a0ae918",
+          "type": "default",
+          "loc": [
+            6002.5,
+            2541
+          ],
+          "link": "Little Europe",
+          "layer": "%5B%5BNC2045%20Districts.jpg%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": null,
+          "maxZoom": -1.5,
+          "tooltip": "hover"
+        }
+      ],
+      "overlays": [],
+      "shapes": [],
+      "files": [
+        "z_Templates/Leaflet - Night City Dark District.md"
+      ]
+    },
+    {
+      "id": "NightCity2045-districts",
+      "locked": true,
+      "lastAccessed": 1777145728403,
+      "markers": [
+        {
+          "id": "ID_885a0a481a39",
+          "type": "NCART",
+          "loc": [
+            5794.132401933674,
+            2460.2012684432952
+          ],
+          "layer": "%5B%5BNC2045%20Districts.jpg%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": 5,
+          "maxZoom": -1,
+          "tooltip": "hover"
+        }
+      ],
+      "overlays": [],
+      "shapes": [],
+      "files": []
+    },
+    {
+      "id": "NightCity2045 Master",
+      "locked": true,
+      "lastAccessed": 1777147738171,
+      "markers": [
+        {
+          "id": "ID_19e85b4aaa68",
+          "type": "default",
+          "loc": [
+            5998.342630631658,
+            2510.5986280005854
+          ],
+          "layer": "%5B%5BNC2045%20Districts.jpg%7CDistricts%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": null,
+          "maxZoom": null,
+          "tooltip": "hover"
+        },
+        {
+          "id": "ID_4b185b680a5b",
+          "type": "default",
+          "loc": [
+            5941.46875,
+            2309.1981329138407
+          ],
+          "layer": "%5B%5BNC2045%20Districts.jpg%7CDistricts%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": null,
+          "maxZoom": null,
+          "tooltip": "hover"
+        }
+      ],
+      "overlays": [],
+      "shapes": [],
+      "files": [
+        "02. Worlds/0. Night City/Maps.md",
+        "02. Worlds/0. Night City/Locations/The Island/Little Europe/Little Europe.md"
+      ]
+    }
+  ],
+  "defaultMarker": {
+    "type": "default",
+    "iconName": "map-marker",
+    "color": "#dddddd",
+    "transform": {
+      "size": 6,
+      "x": 0,
+      "y": -2
+    }
+  },
+  "markerIcons": [
+    {
+      "type": "NCART",
+      "iconName": "subway",
+      "color": "#e64539",
+      "alpha": 1,
+      "layer": true,
+      "transform": {
+        "size": 6,
+        "x": 0,
+        "y": -2
+      },
+      "isImage": false,
+      "tags": [],
+      "minZoom": 0,
+      "maxZoom": 0
+    }
+  ],
+  "color": "#dddddd",
+  "lat": 39.983334,
+  "long": -82.98333,
+  "notePreview": false,
+  "layerMarkers": true,
+  "previousVersion": "6.0.5",
+  "version": {
+    "major": 6,
+    "minor": 0,
+    "patch": 5
+  },
+  "warnedAboutMapMarker": false,
+  "copyOnClick": false,
+  "displayMarkerTooltips": "hover",
+  "displayOverlayTooltips": true,
+  "configDirectory": null,
+  "mapViewEnabled": true,
+  "mapViewParameters": {
+    "darkMode": false,
+    "defaultZoom": -3,
+    "distanceMultiplier": 1,
+    "drawColor": "#3388ff",
+    "geojson": [],
+    "geojsonColor": "#3388ff",
+    "gpx": [],
+    "gpxColor": "#3388ff",
+    "height": "500px",
+    "image": "[[z_Assets/NC2045 Streets.jpg]]",
+    "imageOverlay": [],
+    "isMapView": false,
+    "layers": [
+      "[[z_Assets/NC2045 Streets.jpg]]"
+    ],
+    "linksFrom": [],
+    "linksTo": [],
+    "marker": [
+      "default, 39.983334, -82.983330, [[Note]]"
+    ],
+    "commandMarker": [],
+    "markerFile": [],
+    "markerFolder": [],
+    "markerTag": [],
+    "maxZoom": 1,
+    "minZoom": -4,
+    "osmLayer": true,
+    "overlay": [],
+    "overlayColor": "blue",
+    "scale": 3.3937157317587516,
+    "showAllMarkers": false,
+    "tileServer": [],
+    "verbose": false,
+    "zoomDelta": 0.5,
+    "zoomFeatures": false,
+    "id": "NC45 Streets",
+    "lock": true,
+    "recenter": true,
+    "noScrollZoom": false,
+    "bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        10200,
+        6600
+      ]
+    ],
+    "width": "95%",
+    "lat": 5100,
+    "long": 3300,
+    "unit": "meters",
+    "filterTag": []
+  },
+  "enableDraw": true,
+  "defaultUnitType": "imperial",
+  "defaultTile": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+  "defaultTileDark": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+  "defaultAttribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
+  "defaultTileSubdomains": "a,b,c,d"
+}

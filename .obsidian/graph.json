@@ -1,0 +1,93 @@
+{
+  "collapse-filter": true,
+  "search": "(path:FAQs OR path:Homebrew) ",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": false,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "tag:#AMA/Discord",
+      "color": {
+        "a": 1,
+        "rgb": 9109708
+      }
+    },
+    {
+      "query": "tag:#AMA/Desk",
+      "color": {
+        "a": 1,
+        "rgb": 16711680
+      }
+    },
+    {
+      "query": "tag:#Question/NoAnswer OR tag:#Question/BadQuestion",
+      "color": {
+        "a": 1,
+        "rgb": 0
+      }
+    },
+    {
+      "query": "tag:#Question/BadQuestion  ",
+      "color": {
+        "a": 1,
+        "rgb": 0
+      }
+    },
+    {
+      "query": "tag:#Question/Bestof",
+      "color": {
+        "a": 1,
+        "rgb": 61183
+      }
+    },
+    {
+      "query": "tag:#Question/MartialArts  ",
+      "color": {
+        "a": 1,
+        "rgb": 2219566
+      }
+    },
+    {
+      "query": "tag:#Question/Meta  ",
+      "color": {
+        "a": 1,
+        "rgb": 3621857
+      }
+    },
+    {
+      "query": "tag:#Question/Netrunning  ",
+      "color": {
+        "a": 1,
+        "rgb": 16774912
+      }
+    },
+    {
+      "query": "tag:#Question/DarkFutureLife  ",
+      "color": {
+        "a": 1,
+        "rgb": 16711914
+      }
+    },
+    {
+      "query": "tag:#Question/Cyberware  ",
+      "color": {
+        "a": 1,
+        "rgb": 15896066
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.50915032679739,
+  "lineSizeMultiplier": 0.772549019607843,
+  "collapse-forces": false,
+  "centerStrength": 0.281045751633987,
+  "repelStrength": 11.3842145261101,
+  "linkStrength": 0.42483660130719,
+  "linkDistance": 197,
+  "scale": 0.04231590268975906,
+  "close": false
+}

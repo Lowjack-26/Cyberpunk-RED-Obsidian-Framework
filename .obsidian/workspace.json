@@ -1,0 +1,922 @@
+{
+  "main": {
+    "id": "313d71286b667d56",
+    "type": "split",
+    "children": [
+      {
+        "id": "772f943948b1b2af",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d13d169c24976e25",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Design Docs/Location Structure.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Location Structure"
+            }
+          },
+          {
+            "id": "9976a266b819bab0",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Design Docs/To Do List.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "To Do List"
+            }
+          },
+          {
+            "id": "f302975eafc55ea1",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "GM Materials/Dashboard.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Dashboard"
+            }
+          },
+          {
+            "id": "a6a49b9ab6c026d0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "GM Materials/Rule References/Danger Gal NPC Generation Rules.md",
+                "mode": "preview",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Danger Gal NPC Generation Rules"
+            }
+          },
+          {
+            "id": "c7d7a613ee218fda",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Worlds/Homebrew World/Characters/Generic/Everyday/Neighborhood Tech.md",
+                "mode": "source",
+                "source": true,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Neighborhood Tech"
+            }
+          },
+          {
+            "id": "1fddb770ad2ca5b3",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "z_Assets/Images/adrian-marc-amarc-night-city-v7.jpg"
+              },
+              "icon": "lucide-image",
+              "title": "adrian-marc-amarc-night-city-v7"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6065db37fdb8e08e",
+    "type": "split",
+    "children": [
+      {
+        "id": "8ffaedec62d80dc9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "39389dee21d0fef8",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "65388b7e7db06e16",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "neighborhood tech",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "d000efcef1722948",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300.5
+  },
+  "right": {
+    "id": "926b2d491cd30263",
+    "type": "split",
+    "children": [
+      {
+        "id": "697393e0c3e7ae7e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4a498c2e3fcb18aa",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "AARs/Peregrine/4-17 Tombstone, Pt 4.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "fa5a32f9547588eb",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "b532823ab4c57671",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": true,
+                "searchQuery": "locationtype"
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "1b2a669c385751d6",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "z_Assets/Images/adrian-marc-amarc-night-city-v7.jpg",
+                "followCursor": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "ccc60ce4c503790a",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "z_Templates/World Objects/Locations/SmartTemplate-Location.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "26b4c905bb7a9884",
+            "type": "leaf",
+            "state": {
+              "type": "modal-form-manage-forms-view",
+              "state": {},
+              "icon": "documents",
+              "title": "Manage forms"
+            }
+          },
+          {
+            "id": "95700a6ef7fb9348",
+            "type": "leaf",
+            "state": {
+              "type": "modal-form-edit-form-view",
+              "state": {
+                "title": "New Character",
+                "name": "new-character",
+                "fields": [
+                  {
+                    "name": "Name",
+                    "label": "Name",
+                    "description": "",
+                    "isRequired": true,
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "CharRole",
+                    "label": "Role Ranks",
+                    "description": "List as \"Role #\", one string. Enter multiple roles separately.",
+                    "isRequired": false,
+                    "input": {
+                      "type": "multiselect",
+                      "source": "fixed",
+                      "multi_select_options": [],
+                      "allowUnknownValues": true,
+                      "query": ""
+                    }
+                  },
+                  {
+                    "name": "CharType",
+                    "label": "Character Type",
+                    "description": "",
+                    "isRequired": false,
+                    "input": {
+                      "type": "select",
+                      "source": "fixed",
+                      "options": [
+                        {
+                          "value": "PC",
+                          "label": "Player Character"
+                        },
+                        {
+                          "value": "Mook",
+                          "label": "Mook"
+                        },
+                        {
+                          "value": "Hardened Mook",
+                          "label": "Hardened Mook"
+                        },
+                        {
+                          "value": "LT",
+                          "label": "LT"
+                        },
+                        {
+                          "value": "LT",
+                          "label": "Hardened LT"
+                        },
+                        {
+                          "value": "Miniboss",
+                          "label": "Miniboss"
+                        },
+                        {
+                          "value": "Hardened Miniboss",
+                          "label": "Hardened Miniboss"
+                        },
+                        {
+                          "value": "Boss",
+                          "label": "Boss"
+                        },
+                        {
+                          "value": "Hardened Boss",
+                          "label": "Hardened Boss"
+                        },
+                        {
+                          "value": "",
+                          "label": "Other"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "Age",
+                    "label": "Age",
+                    "description": "",
+                    "isRequired": false,
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "Gender",
+                    "label": "Gender",
+                    "description": "",
+                    "isRequired": false,
+                    "input": {
+                      "type": "multiselect",
+                      "source": "fixed",
+                      "multi_select_options": [
+                        "Male",
+                        "Female",
+                        "Nonbinary"
+                      ],
+                      "allowUnknownValues": true,
+                      "query": ""
+                    }
+                  },
+                  {
+                    "name": "LocatedIn",
+                    "label": "Located In",
+                    "description": "Where is this character located? Keep it to their MAIN location (residence/work).",
+                    "isRequired": false,
+                    "input": {
+                      "type": "dataview",
+                      "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+                    }
+                  },
+                  {
+                    "name": "AssociatedGroups",
+                    "label": "Associated Groups",
+                    "description": "What groups is this character a member of or associated with?",
+                    "isRequired": false,
+                    "input": {
+                      "type": "dataview",
+                      "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()"
+                    }
+                  },
+                  {
+                    "name": "Source",
+                    "label": "Source",
+                    "description": "Enter \"Book Abbreviation pg#\", i.e. \"Core pg17\" or \"DGD pg92\". If homebrew, leave blank or give the name of the homebrew/campaign.",
+                    "isRequired": false,
+                    "input": {
+                      "type": "multiselect",
+                      "source": "fixed",
+                      "multi_select_options": [],
+                      "allowUnknownValues": true,
+                      "query": ""
+                    }
+                  },
+                  {
+                    "name": "boolStatblock",
+                    "label": "Build statblock?",
+                    "description": "Display advanced options for the Fantasy Stablock plugin",
+                    "isRequired": false,
+                    "input": {
+                      "type": "toggle",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statINT",
+                    "label": "Intelligence Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statREF",
+                    "label": "Reflex Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statDEX",
+                    "label": "Dexterity Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statTECH",
+                    "label": "Tech Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statCOOL",
+                    "label": "Cool Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statWILL",
+                    "label": "Willpower Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statLUCK",
+                    "label": "Luck Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statMOVE",
+                    "label": "Move Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "statEMP",
+                    "label": "Empathy Stat",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "combatNumber",
+                    "label": "Combat Number",
+                    "description": "For NPCs",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "HP",
+                    "label": "Hitpoints",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "Wounded",
+                    "label": "Seriously Wounded",
+                    "description": "The seriously wounded threshold",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "DeathSave",
+                    "label": "Death Save",
+                    "description": "The seriously wounded threshold",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "Reputation",
+                    "label": "Reputation",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "boolGear",
+                    "label": "Add weapons and armor?",
+                    "description": "Add weapons/armor to statblock",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolStatblock",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "toggle",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon1",
+                    "label": "Weapon/Attack 1",
+                    "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon1DMG",
+                    "label": "Weapon 1 Damage",
+                    "description": "Xd6",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon2",
+                    "label": "Weapon/Attack 2",
+                    "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "weapon1",
+                      "type": "isSet"
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon2DMG",
+                    "label": "Weapon 2 Damage",
+                    "description": "Xd6",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "weapon1",
+                      "type": "isSet"
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon3",
+                    "label": "Weapon/Attack 3",
+                    "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "weapon2",
+                      "type": "isSet"
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "weapon3DMG",
+                    "label": "Weapon 3 Damage",
+                    "description": "Xd6",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "weapon2",
+                      "type": "isSet"
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "armorBody",
+                    "label": "Body armor",
+                    "description": "What kind?",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "armorBodySP",
+                    "label": "Body armor SP",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "armorHead",
+                    "label": "Head armor",
+                    "description": "What kind?",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "text",
+                      "hidden": false
+                    }
+                  },
+                  {
+                    "name": "armorHeadSP",
+                    "label": "Head armor SP",
+                    "description": "",
+                    "isRequired": false,
+                    "condition": {
+                      "dependencyName": "boolGear",
+                      "type": "boolean",
+                      "value": true
+                    },
+                    "input": {
+                      "type": "number",
+                      "hidden": false
+                    }
+                  }
+                ],
+                "version": "1"
+              },
+              "icon": "note-glyph",
+              "title": "Edit form"
+            }
+          }
+        ],
+        "currentTab": 6
+      }
+    ],
+    "direction": "horizontal",
+    "width": 631.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "templater-obsidian:Templater": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": true,
+      "obsidian-leaflet-plugin:Open Leaflet Map": false,
+      "modalforms:Edit forms": false,
+      "obsidian-5e-statblocks:Open Creature pane": true,
+      "publish:Publish changes...": false,
+      "custom-sort:Toggle custom sorting": false,
+      "mass-editor:Mass Editor: open": false
+    }
+  },
+  "active": "1fddb770ad2ca5b3",
+  "lastOpenFiles": [
+    "z_Assets/Images/Amazzadrago_netrunner_photomode.jpg",
+    "z_Assets/Images/Amazzadrago_netrunner_photomode-banner.jpg",
+    "z_Assets/Images/bx-moon-art-studio-crdlc03-final-deliverable-jpeg.jpg",
+    "z_Assets/Images/bx-moon-art-studio-crdlc03-final-deliverable-jpeg-banner.jpg",
+    "z_Assets/Images/bx-moon-art-studio-crtrsv1-trace-at-work-final-deliverable.jpg",
+    "z_Assets/Images/charlotte-hughes-6.jpg",
+    "z_Assets/Images/cyberpunk_setup_by_joaopedroa_dgcvjnt-fullview.jpg",
+    "z_Assets/Images/javier-pintor-apart-5a.jpg",
+    "z_Assets/Images/javier-pintor-apart-5a-banner.jpg",
+    "z_Assets/Images/LittleEuropebyRichardBagnall.png",
+    "z_Assets/Images/marthe-jonkers-mjonkers-reedshq-1.jpg",
+    "z_Templates/World Objects/Characters/Template - Character.md",
+    "Worlds/Homebrew World/Characters/Generic/Everyday/Neighborhood Tech.md",
+    "GM Materials/Dashboard.md",
+    "GM Materials/Rule References/Danger Gal NPC Generation Rules.md",
+    "Worlds/Homebrew World/Characters/Amanda Van Holden.md",
+    "GM Materials/Rule References",
+    "z_Templates/World Objects/Locations/Template-Place.md",
+    "z_Templates/World Objects/Locations/Template-Region.md",
+    "z_Templates/World Objects/Locations/Template-Location.md",
+    "z_Templates/World Objects/Locations/Template-NCART.md",
+    "z_Templates/World Objects/Locations/Template-GenericPlace.md",
+    "z_Templates/World Objects/Locations/SmartTemplate-GenericPlace.md",
+    "z_Templates/World Objects/Locations/Template-District.md",
+    "Worlds/Locations.base",
+    "Worlds/Test World/Locations/Building/Test Building 1.md",
+    "Design Docs/Location Structure.md",
+    "Worlds/Characters.base",
+    "Worlds/Baseline/Characters/Amanda Van Holden.md",
+    "Worlds/Test World/Locations/Place/Test Place 1.md",
+    "Worlds/Test World/Characters/Test Character 2.md",
+    "Worlds/Test World/Characters/Test Character 1.md",
+    "Design Docs/Vault Readme.md",
+    "Design Docs/Vault Requirements.md",
+    "Design Docs/Organization Structure.md",
+    "Design Docs/To Do List.md",
+    "_Inbox/Graph of FAQ Home.graph",
+    "FAQs/JGray Doesn't Want to Live in Night City.md",
+    "FAQs/FAQ Home.md",
+    "_Inbox/Graph of FAQ Home.canvas",
+    "FAQs/Discord/JGray 2022-09-02.md",
+    "Worlds/Homebrew World/Characters/Generic/Minibosses",
+    "Worlds/Homebrew World/Characters/Generic/Mooks",
+    "Worlds/Homebrew World/Characters/Generic/LTs",
+    "Worlds/Homebrew World/Characters/Generic/Everyday",
+    "Worlds/Homebrew World/Characters/Generic/Bosses",
+    "Worlds/Homebrew World/Organizations/Governments",
+    "z_Templates/Bases/Untitled.canvas",
+    "Untitled.canvas",
+    "GM Materials/Missions/Untitled.canvas",
+    "5. FAQs/AMAs/Untitled.canvas",
+    "Untitled 1.canvas",
+    "0. Books/Cyberpunk RED 1.25/Untitled.canvas"
+  ]
+}

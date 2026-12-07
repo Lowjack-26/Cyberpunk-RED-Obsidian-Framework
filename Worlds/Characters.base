@@ -1,0 +1,60 @@
+filters:
+  and:
+    - file.inFolder("Worlds")
+    - file.tags.contains("Character")
+formulas:
+  nestedloc1: if(locatedIn, file(locatedIn).properties.locatedIn)
+  nestedloc2: if(formula.nestedloc1, file(formula.nestedloc1).properties.locatedIn)
+  nestedloc3: if(formula.nestedloc2, file(formula.nestedloc2).properties.locatedIn)
+  nestedloc4: if(formula.nestedloc3, file(formula.nestedloc3).properties.locatedIn)
+  nestedloc5: if(formula.nestedloc4, file(formula.nestedloc4).properties.locatedIn)
+  locationDepth: |-
+    [0,1,2,3,4,5].reduce(
+        if(
+            acc.isType("number"),
+            acc,
+            if(
+                acc.contains(this.file.asLink()),
+                index,
+                acc.map(file(value.replace(/^\[\[(.*?)(?:\|.*)?\]\]$/g, "$1")).properties.locatedIn)
+                    .flat()
+                    .unique()
+            )
+        ),
+        list(file.asLink())
+    )
+views:
+  - type: cards
+    name: Located Here
+    filters:
+      and:
+        - or:
+            - locatedIn == this
+            - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
+        - '!file.tags.contains("Generic")'
+    order:
+      - file.name
+      - formula.locationDepth
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: cards
+    name: Associated
+    filters:
+      and:
+        - '!file.tags.contains("Generic")'
+        - or:
+            - file.hasLink(this.file)
+            - this.file.hasLink(file)
+    order:
+      - file.name
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: table
+    name: Generics
+    filters:
+      and:
+        - file.tags.contains("Generic")
+  - type: table
+    name: All Characters

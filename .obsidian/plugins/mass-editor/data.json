@@ -1,0 +1,51 @@
+{
+  "backupFolder": "",
+  "backupRetention": 20,
+  "confirmBeforeApply": true,
+  "defaultSelectAll": true,
+  "regexScope": "body",
+  "liveCountDebounceMs": 200,
+  "diffSplitView": false,
+  "reportFolder": "Mass Editor Reports",
+  "presets": [],
+  "resultColumns": [
+    {
+      "id": "col-name",
+      "type": "name"
+    },
+    {
+      "id": "col-path",
+      "type": "path"
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-10-17T18-29-36-048_f8faf9",
+      "timestamp": 1792261776048,
+      "root": ".obsidian/plugins/mass-editor/backups",
+      "fileCount": 85,
+      "opCount": 1
+    },
+    {
+      "runId": "2026-10-17T18-29-09-641_6db82b",
+      "timestamp": 1792261749641,
+      "root": ".obsidian/plugins/mass-editor/backups",
+      "fileCount": 84,
+      "opCount": 1
+    },
+    {
+      "runId": "2026-10-17T18-22-04-676_7ae6b5",
+      "timestamp": 1792261324676,
+      "root": ".obsidian/plugins/mass-editor/backups",
+      "fileCount": 85,
+      "opCount": 1
+    },
+    {
+      "runId": "2026-10-17T18-21-16-880_3e7e97",
+      "timestamp": 1792261276880,
+      "root": ".obsidian/plugins/mass-editor/backups",
+      "fileCount": 85,
+      "opCount": 1
+    }
+  ]
+}

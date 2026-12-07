@@ -1,0 +1,26 @@
+{
+  "promptDelete": true,
+  "attachmentFolderPath": "./attachments",
+  "alwaysUpdateLinks": true,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "2",
+    "downscalePercent": 80
+  },
+  "newFileLocation": "folder",
+  "newFileFolderPath": "_Inbox",
+  "livePreview": true,
+  "defaultViewMode": "preview",
+  "propertiesInDocument": "visible",
+  "showInlineTitle": true,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "userIgnoreFilters": [
+    "z_Templates/",
+    "_Inbox/",
+    "\"/attachments$\"",
+    "z_Assets/Portraits/100 Human sci-fi faces/"
+  ]
+}

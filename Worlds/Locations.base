@@ -1,0 +1,84 @@
+filters:
+  and:
+    - file.inFolder("Worlds")
+    - file.tags.contains("Location")
+formulas:
+  locationDepth: |-
+    [0,1,2,3,4,5].reduce(
+        if(
+            acc.isType("number"),
+            acc,
+            if(
+                acc.contains(this.file.asLink()),
+                index,
+                acc.map(file(value.replace(/^\[\[(.*?)(?:\|.*)?\]\]$/g, "$1")).properties.locatedIn)
+                    .flat()
+                    .unique()
+            )
+        ),
+        list(file.asLink())
+    )
+properties:
+  formula.locationDepth:
+    displayName: locationDepth
+  note.locatedIn:
+    displayName: Located In
+  note.locationUse:
+    displayName: Location Use
+views:
+  - type: table
+    name: All Locations
+    order:
+      - file.name
+      - locatedIn
+      - locationUse
+      - locationOwner
+      - Source
+      - locationType
+      - tags
+  - type: cards
+    name: Locations
+    filters:
+      and:
+        - locatedIn == this
+        - '!file.tags.contains("Generic")'
+    order:
+      - file.name
+      - locatedIn
+      - locationUse
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: cards
+    name: Sublocations
+    filters:
+      and:
+        - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
+        - '!file.tags.contains("Generic")'
+    order:
+      - file.name
+      - locatedIn
+      - locationUse
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: table
+    name: Generics
+    filters:
+      and:
+        - file.hasTag("Generic")
+        - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Associated
+    filters:
+      and:
+        - file.hasLink(this)
+    order:
+      - file.name
+      - locatedIn
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5

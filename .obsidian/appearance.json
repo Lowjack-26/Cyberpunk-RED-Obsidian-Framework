@@ -1,0 +1,26 @@
+{
+  "cssTheme": "ITS Theme",
+  "accentColor": "#e64539",
+  "theme": "obsidian",
+  "interfaceFontFamily": "Inter",
+  "textFontFamily": "Play,Orbitron,Quantico,Metrophobic,Michroma,Oxanium,Lexend,Electrolize",
+  "monospaceFontFamily": "Courier New",
+  "enabledCssSnippets": [
+    "flexNumInput",
+    "flexNumber",
+    "flexBox",
+    "smallBox",
+    "NoBlankLine",
+    "supercharged-links-gen",
+    "CalloutAsides",
+    "TabsInObsidian - MaxH",
+    "TabsInObsidian - MaxH480",
+    "chassis_callouts",
+    "SailKite - TabsInObsidian",
+    "NoPropertiesReadingMode",
+    "custom_callouts"
+  ],
+  "nativeMenus": false,
+  "baseFontSize": 16,
+  "showRibbon": true
+}

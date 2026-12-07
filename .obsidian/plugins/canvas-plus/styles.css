@@ -1,0 +1,3085 @@
+/* Canvas Plus — canvas tools, note cards, relations, ink and layers. */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Canvas — note card button
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Our button is a <div class="canvas-card-menu-button mod-draggable
+   ffc-canvas-note-btn">. Obsidian's app.css already styles
+   .canvas-card-menu-button (flex, icon size, padding, hover lift) and
+   .mod-draggable (cursor: grab). No overrides needed — the element picks up
+   all native behaviour automatically just by having those classes. */
+
+/* Dim the button while a drag is in flight */
+.canvas-card-menu-button.ffc-canvas-note-btn.is-dragging {
+  opacity: 0.4;
+}
+
+
+/* Ghost card — fixed-position so it follows the viewport cursor exactly.
+   Styled to match Obsidian's own canvas drag-ghost: rounded card outline
+   with a semi-transparent accent fill and shadow. */
+/* ── Canvas tools: toolbar, placement, free text ─────────────────────────── */
+
+/*
+ * Our tools live in Obsidian's own bottom card menu, and the whole menu becomes one bar with a single
+ * border (like the groups of controls on the right), so every control reads as part of the same set.
+ */
+.canvas-card-menu {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--input-shadow);
+}
+
+/* The tools you pick: control items in a row, centred against the taller card menu buttons. */
+.canvas-card-menu .ffc-menu-tools {
+  display: flex;
+  align-self: center;
+  gap: var(--size-2-1);
+  padding-inline: var(--size-4-1);
+}
+
+/*
+ * The bar has the border, so the items need neither their own divider nor a different background.
+ * Core's control items are square-cornered; rounding them gives the hover and active states the
+ * soft squares.
+ */
+.canvas-card-menu .ffc-menu-tools .canvas-control-item {
+  border-bottom: 0;
+  border-radius: var(--radius-m);
+  background-color: transparent;
+}
+
+.canvas-card-menu .ffc-menu-tools .canvas-control-item:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Core fills its menu icons with the page colour; the note types icon takes the same fill. */
+.canvas-card-menu .canvas-card-menu-button {
+  --ffc-icon-fill: var(--background-primary);
+}
+
+.theme-dark .canvas-card-menu .canvas-card-menu-button {
+  --ffc-icon-fill: var(--background-secondary);
+}
+
+/* Core's grab hand on cards, group selections and while dragging sits on more specific selectors, so match them. */
+.ffc-tool-placing .canvas-wrapper:not(.mod-readonly) .canvas-node:not(.is-editing) .canvas-node-container,
+.ffc-tool-placing .canvas-wrapper:not(.mod-readonly) .canvas-node:not(.is-editing) .canvas-node-container:active,
+.ffc-tool-placing .canvas-wrapper:not(.mod-readonly) .canvas-selection.mod-group-selection,
+.ffc-tool-placing .canvas-wrapper:not(.mod-readonly) .canvas-selection.mod-group-selection:active,
+.ffc-tool-placing .canvas-wrapper.is-dragging,
+.ffc-tool-placing .canvas-wrapper,
+.ffc-tool-placing .canvas-wrapper .canvas-node,
+.ffc-tool-placing .canvas-wrapper .canvas-node-content,
+.ffc-tool-placing .canvas-wrapper .canvas-node-label {
+  cursor: crosshair;
+}
+
+.ffc-canvas-ghost {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  left: var(--ffc-x, 0);
+  top: var(--ffc-y, 0);
+  width: var(--ffc-w, 0);
+  height: var(--ffc-h, 0);
+  border: 2px solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+}
+
+.ffc-canvas-ghost.is-visible {
+  display: block;
+}
+
+/* Free text (a text node marked as free text) has no card chrome until hovered or selected. */
+.canvas-node[data-ffc-kind="text"] .canvas-node-container {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.canvas-node[data-ffc-kind="text"]:hover .canvas-node-container,
+.canvas-node[data-ffc-kind="text"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-kind="text"].is-focused .canvas-node-container,
+.canvas-node[data-ffc-kind="text"].is-themed .canvas-node-container {
+  border-color: var(--background-modifier-border);
+}
+
+/* Core marks any coloured node `is-themed` and sets --canvas-color (a plain colour) on it; free text takes it as its text colour. */
+.canvas-node[data-ffc-kind="text"].is-themed .canvas-node-content {
+  color: var(--canvas-color);
+}
+
+/* ── Anchor: a chrome-less text node showing an anchor icon, with its name in core's node label above ── */
+
+.canvas-node[data-ffc-kind="anchor"] .canvas-node-container {
+  position: relative;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.canvas-node[data-ffc-kind="anchor"]:hover .canvas-node-container,
+.canvas-node[data-ffc-kind="anchor"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-kind="anchor"].is-focused .canvas-node-container {
+  border-color: var(--background-modifier-border);
+}
+
+.canvas-node[data-ffc-kind="anchor"].is-themed .canvas-node-container {
+  background: transparent;
+}
+
+/* The text is the label, shown above; the node itself only shows the icon. */
+.canvas-node[data-ffc-kind="anchor"] .canvas-node-content {
+  visibility: hidden;
+}
+
+/* Lucide's anchor icon, as a mask so it takes the accent colour (or the node's colour). It fills the node, so resizing scales it. */
+.canvas-node[data-ffc-kind="anchor"] .canvas-node-container::before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background-color: var(--text-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.canvas-node[data-ffc-kind="anchor"].is-themed .canvas-node-container::before {
+  background-color: var(--canvas-color);
+}
+
+/* Like a group's label: it picks the anchor up, so it shows the grab hand (unless the canvas is read-only). */
+.canvas-wrapper:not(.mod-readonly) .canvas-node[data-ffc-kind="anchor"] .ffc-anchor-label:not(.is-editing) {
+  cursor: grab;
+}
+
+.canvas-wrapper:not(.mod-readonly) .canvas-node[data-ffc-kind="anchor"] .ffc-anchor-label:not(.is-editing):active {
+  cursor: grabbing;
+}
+
+/* Core's label is capped at the node's width; an anchor is just an icon wide, so let its name run on. */
+.canvas-node[data-ffc-kind="anchor"] .ffc-anchor-label {
+  max-width: none;
+}
+
+.canvas-node[data-ffc-kind="anchor"] .ffc-anchor-label.is-editing {
+  cursor: text;
+  text-overflow: initial;
+  outline: none;
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+/*
+ * A framed anchor marks what a presentation shows at that stop. It holds nothing: moving it moves only the frame.
+ * Like a core group, it lets presses through to the canvas until it is selected (pick it up by its name), and its
+ * resize handles stay live. Core's node border, dashed so it reads as a frame rather than a card or group.
+ */
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame]:not(.is-focused):not(.is-selected) {
+  pointer-events: none;
+}
+
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame] .ffc-anchor-label,
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame] .canvas-node-resizer {
+  pointer-events: initial;
+}
+
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame] .canvas-node-container {
+  border-color: var(--canvas-color);
+  border-style: dashed;
+}
+
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame].is-selected .canvas-node-container,
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame].is-focused .canvas-node-container {
+  border-color: var(--color-accent);
+}
+
+/* The name above it says what a frame is, so it has no icon. */
+.canvas-node[data-ffc-kind="anchor"][data-ffc-frame] .canvas-node-container::before {
+  content: none;
+}
+
+/* ── Ink: a stroke is a chrome-less text node holding an inline SVG ──────── */
+
+/* `.is-themed` is core's rule for coloured nodes (a tint and an inset border); match its specificity to clear it. */
+.canvas-node[data-ffc-kind="ink"] .canvas-node-container,
+.canvas-node[data-ffc-kind="ink"].is-themed .canvas-node-container {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Core outlines a selected node with its border plus a 2px accent ring; match it so these aren't thinner. */
+.canvas-node[data-ffc-kind="ink"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-kind="ink"].is-focused .canvas-node-container {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-border-accent);
+}
+
+/* No connection handles: edges don't attach to strokes. */
+.canvas-node[data-ffc-kind="ink"] .canvas-node-connection-point {
+  display: none;
+}
+
+/*
+ * Core pads a text node's preview (`padding: 0 var(--size-4-4)`), adds flex spacer
+ * pseudo-elements above and below it, and tints coloured nodes on the content element.
+ * Match core's selector chain so the SVG fills the node edge to edge, uncoloured and untinted.
+ */
+.canvas-node[data-ffc-kind="ink"] .canvas-node-content,
+.canvas-node[data-ffc-kind="ink"].is-themed .canvas-node-content {
+  background: transparent;
+}
+
+.canvas-node[data-ffc-kind="ink"] .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view {
+  display: block;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  overflow: hidden;
+}
+
+.canvas-node[data-ffc-kind="ink"] .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::before,
+.canvas-node[data-ffc-kind="ink"] .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::after {
+  display: none;
+}
+
+.canvas-node[data-ffc-kind="ink"] .markdown-preview-sizer,
+.canvas-node[data-ffc-kind="ink"] .markdown-embed-content {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  min-height: 0;
+}
+
+.canvas-node[data-ffc-kind="ink"] p {
+  margin: 0;
+}
+
+.canvas-node[data-ffc-kind="ink"] svg.ffc-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Uncolored ink follows the theme's text colour in the canvas; the file keeps a dark fallback for other readers. */
+svg.ffc-ink path.ffc-ink-auto {
+  fill: var(--text-normal);
+}
+
+.canvas-node.ffc-ink-erasing {
+  opacity: 0.3;
+  transition: opacity 100ms ease-out;
+}
+
+.ffc-ink-preview {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--layer-cover);
+  pointer-events: none;
+  color: var(--text-normal);
+}
+
+.ffc-pen-colors {
+  position: absolute;
+  bottom: calc(100% + var(--size-4-2));
+  left: 50%;
+  transform: translateX(-50%);
+  gap: var(--size-4-2);
+  padding: var(--size-4-2);
+}
+
+.ffc-pen-colors .canvas-color-picker-item {
+  cursor: var(--cursor);
+}
+
+/* ── Canvas note cards (file nodes for typed notes) ──────────────────────── */
+
+.ffc-note-chip {
+  display: inline-block;
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+}
+
+.ffc-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+
+/* Note card: key image, title and preview in place of the full embed. */
+.canvas-node[data-ffc-view="card"] .canvas-node-content,
+.canvas-node[data-ffc-view="link"] .canvas-node-content {
+  display: none;
+}
+
+.canvas-node[data-ffc-view="card"] .canvas-node-container {
+  position: relative;
+}
+
+.ffc-note-card {
+  /* Read back by key-image.ts to size the card, so the two can't drift apart. */
+  --ffc-card-image-max: 250px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--background-primary);
+  pointer-events: none;
+}
+
+/* Centre the content when it fits; auto margins (unlike `justify-content: center`) never clip the top when it doesn't. */
+.ffc-note-card > :first-child {
+  margin-top: auto;
+}
+
+.ffc-note-card > :last-child {
+  margin-bottom: auto;
+}
+
+.ffc-note-card-img {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: var(--ffc-card-image-max);
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+.ffc-note-card[data-ffc-image-fit="fit"] .ffc-note-card-img {
+  object-fit: contain;
+}
+
+/* Set while fitting a newly added card, so the image reports its full height. */
+.ffc-note-card.ffc-measuring .ffc-note-card-img {
+  flex-shrink: 0;
+}
+
+/* The type's link icon beside the title, as in a styled link. */
+.ffc-note-card-heading {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-1);
+}
+
+.ffc-note-card-heading .ffc-note-card-icon {
+  flex: none;
+  margin: 0;
+  /* Centre the icon on the title's first line. */
+  height: calc(var(--font-ui-large) * var(--line-height-tight));
+  color: var(--ffc-note-link-color, var(--text-normal));
+  top: 0;
+}
+
+.ffc-note-card-title {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--text-normal);
+}
+
+/* The type's configured properties, under the title. */
+.ffc-note-card-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+  flex: none;
+}
+
+.ffc-note-card-field {
+  display: flex;
+  gap: var(--size-4-1);
+  font-size: var(--font-ui-smaller);
+  line-height: var(--line-height-tight);
+}
+
+.ffc-note-card-field-label {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.ffc-note-card-field-label::after {
+  content: ":";
+}
+
+.ffc-note-card-field-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * Styled link view: the note as the link pill from the editor, with no card around it. The node
+ * is resized to fit the pill, so its box (and the edges that attach to it) hug the link.
+ */
+.canvas-node[data-ffc-view="link"] .canvas-node-container,
+.canvas-node[data-ffc-view="link"].is-themed .canvas-node-container {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Core outlines a selected node with its border plus a 2px accent ring; match it so these aren't thinner. */
+.canvas-node[data-ffc-view="link"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-view="link"].is-focused .canvas-node-container {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-border-accent);
+}
+
+.ffc-link-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  font-size: var(--font-text-size);
+  pointer-events: none;
+}
+
+/*
+ * The link is the whole node: a block-level flex box, so there is no line box around it to leave a
+ * gap, and the icons centre against the text. Its fill is what the selection outline hugs.
+ */
+.ffc-link-pill a.internal-link.ffc-note-link,
+.ffc-link-pill a.internal-link:not(.ffc-note-link) {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  width: max-content;
+  padding: var(--size-2-2) var(--size-4-2);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+/*
+ * A note type with "Style note links" off gets no `ffc-note-link` class from the link processing, and the
+ * plugin's link refresh removes it again if anything adds it, so give those links the same pill here.
+ */
+.ffc-link-pill a.internal-link:not(.ffc-note-link) {
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  text-decoration: none;
+  background: var(--tag-background);
+  color: var(--tag-color);
+  border: var(--tag-border-width, 0px) solid var(--tag-border-color, transparent);
+  border-radius: var(--radius-s);
+  font-size: var(--tag-size, inherit);
+}
+
+/* In a flex row the icons are centred by the row, so drop the inline-text nudges. */
+.ffc-link-pill .ffc-status-icon {
+  margin-right: 0;
+  vertical-align: baseline;
+}
+
+.ffc-link-pill .ffc-link-icon {
+  top: 0;
+}
+
+/* Corners of the outline and the fill agree. */
+.canvas-node[data-ffc-view="link"] .canvas-node-container {
+  border-radius: var(--radius-s);
+}
+
+.ffc-link-pill-body p {
+  margin: 0;
+}
+
+/*
+ * The note type's link colour, when its links are styled, on its card: the same tint-and-text pairing
+ * the link pills use (and, below, on the border). A card is opaque (it hides the canvas dots), so its tint is mixed over the page colour.
+ */
+.canvas-node[style*="--ffc-note-link-color"] .ffc-note-card {
+  background: color-mix(in srgb, var(--ffc-note-link-color) 15%, var(--background-primary));
+}
+
+/*
+ * The border takes the colour too, the way core draws a card whose colour has been changed: the 1px border
+ * plus an inset 1px ring, both at 70% of the colour (mixed in oklch, as core does). Selected cards keep core's accent outline so selection
+ * stays clear, and a styled link has no card around it to colour.
+ */
+.canvas-node[data-ffc-view="card"][style*="--ffc-note-link-color"]:not(.is-selected):not(.is-focused) .canvas-node-container,
+.canvas-node[data-ffc-view="embed"][style*="--ffc-note-link-color"]:not(.is-selected):not(.is-focused) .canvas-node-container {
+  border-color: color-mix(in oklch, var(--ffc-note-link-color) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ffc-note-link-color) 70%, transparent), var(--shadow-stationary);
+}
+
+.canvas-node[style*="--ffc-note-link-color"] .ffc-note-card-title {
+  color: var(--ffc-note-link-color);
+}
+
+/* Obsidian's own label shows the file name, as it does for any file on a canvas. A styled link shows the name in its pill, so the label goes there. */
+.canvas-node[data-ffc-view="link"] .canvas-node-label {
+  display: none;
+}
+
+/* ── Actions panel ───────────────────────────────────────────────────────── */
+
+/*
+ * Core's `.prompt` supplies the look; this only places it. It sits in the view, over the tab panels, and the
+ * script sets `left` (the toolbar's middle) and `bottom` (just above the toolbar) when it opens.
+ */
+.ffc-actions.prompt {
+  position: absolute;
+  z-index: calc(var(--layer-cover) + 2);
+  top: auto;
+  right: auto;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  width: min(26em, 90vw);
+  max-width: none;
+  max-height: min(30em, 60vh);
+  margin: 0;
+}
+
+.ffc-actions.prompt.is-shown {
+  display: flex;
+}
+
+/* Discourse Graphs' logo is drawn in the text colour, as in its own panel, not the muted icon colour. */
+.ffc-actions .suggestion-flair.ffc-dg-logo {
+  color: var(--text-normal);
+  opacity: 1;
+}
+
+.ffc-actions .prompt-results {
+  flex: 1;
+  min-height: 0;
+}
+
+.ffc-presenting .ffc-actions {
+  display: none;
+}
+
+/* ── Linear widget (a view in a tab panel) ───────────────────────────────── */
+
+/* Core's nav header, files list and tree rows do the styling; this is only the layout and what core has no class for. */
+.ffc-linear-view {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.ffc-linear-tabs {
+  display: flex;
+  gap: var(--size-4-1);
+}
+
+/* Room round the buttons and the search box, as in Figma's Linear panel. */
+.ffc-linear-view > .nav-header {
+  padding: var(--size-4-3) var(--size-4-4) var(--size-4-2);
+}
+
+/* The service's icon at the left of the widget's header, shown even where core leaves its icon slot hidden. Core's own padding and margin on the slot are dropped so it sits close to the title. */
+.ffc-tab-panel .ffc-header-icon {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0 var(--size-2-1) 0 0;
+}
+
+.ffc-header-icon .svg-icon {
+  flex: none;
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.ffc-linear-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ffc-linear-body {
+  padding: 0 var(--size-4-2) var(--size-4-2);
+}
+
+/* Taller rows with the text set apart from the edge, and a hairline between issues. */
+.ffc-linear-row .tree-item-self {
+  gap: var(--size-4-3);
+  padding: var(--size-4-3) var(--size-4-2);
+  margin-bottom: var(--size-2-1);
+}
+
+.ffc-linear-row + .ffc-linear-row {
+  border-top: var(--border-width) solid var(--background-modifier-border);
+}
+
+.ffc-linear-section {
+  padding: var(--size-4-3) var(--size-4-2) var(--size-4-1);
+}
+
+.ffc-linear-row .tree-item-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+}
+
+.ffc-linear-row .tree-item-inner {
+  min-width: 0;
+}
+
+.ffc-linear-row-title,
+.ffc-linear-row-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffc-linear-row-meta {
+  font-size: var(--font-ui-smaller);
+}
+
+.ffc-linear-row.is-placed .tree-item-flair-outer {
+  color: var(--color-green);
+}
+
+/* ── Linear issues (text nodes that show an issue) ───────────────────────── */
+
+/* The issue is drawn in place of the node's own text, in every view. */
+.canvas-node[data-ffc-issue] .canvas-node-content {
+  display: none;
+}
+
+.canvas-node[data-ffc-issue] .canvas-node-container {
+  position: relative;
+}
+
+.ffc-issue-card,
+.ffc-issue-embed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--background-primary);
+  pointer-events: none;
+}
+
+/* Centre the content when it fits; auto margins never clip the top when it doesn't. */
+.ffc-issue-card > :first-child {
+  margin-top: auto;
+}
+
+.ffc-issue-card > :last-child {
+  margin-bottom: auto;
+}
+
+/* The full issue scrolls, but only once selected, so an unselected one doesn't catch the canvas's drag and zoom. */
+.ffc-issue-embed {
+  overflow-y: auto;
+}
+
+.canvas-node.is-selected .ffc-issue-embed,
+.canvas-node.is-focused .ffc-issue-embed {
+  pointer-events: auto;
+  user-select: text;
+}
+
+.ffc-issue-head {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.ffc-issue-source {
+  display: inline-flex;
+  flex: none;
+}
+
+.ffc-issue-source .svg-icon {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.ffc-issue-id {
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.ffc-issue-priority {
+  margin-left: auto;
+  font-size: var(--font-ui-smaller);
+}
+
+.ffc-issue-title {
+  flex: none;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--text-normal);
+}
+
+.ffc-issue-embed .ffc-issue-title {
+  display: block;
+  font-size: var(--font-ui-large);
+}
+
+.ffc-issue-meta {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+  overflow: hidden;
+  max-height: 3.4em;
+}
+
+.ffc-issue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+}
+
+.ffc-issue-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ffc-issue-color, var(--text-faint));
+}
+
+/* Status marker: a ring for not started (dashed in the backlog), half full once started, full when done. */
+.ffc-issue-state {
+  flex: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ffc-issue-color, var(--text-faint));
+}
+
+.ffc-issue-state[data-state-type="backlog"],
+.ffc-issue-state[data-state-type="triage"] {
+  border-style: dashed;
+}
+
+.ffc-issue-state[data-state-type="started"] {
+  background: conic-gradient(var(--ffc-issue-color, var(--text-faint)) 0 50%, transparent 0);
+}
+
+.ffc-issue-state[data-state-type="completed"],
+.ffc-issue-state[data-state-type="canceled"] {
+  background: var(--ffc-issue-color, var(--text-faint));
+}
+
+.ffc-issue-note {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.ffc-issue-props {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--size-2-2) var(--size-4-3);
+  align-items: center;
+  font-size: var(--font-ui-small);
+}
+
+.ffc-issue-prop-label {
+  color: var(--text-muted);
+}
+
+.ffc-issue-prop-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+}
+
+.ffc-issue-body {
+  flex: none;
+  padding-top: var(--size-4-2);
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+/* Styled link view: the status, identifier and title in a pill, sized by the node like a note's link. */
+.ffc-issue-pill-body {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  box-sizing: border-box;
+  max-width: 32em;
+  padding: var(--size-2-2) var(--size-4-2);
+  border-radius: var(--radius-s);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  color: var(--tag-color, var(--text-normal));
+  background: var(--tag-background, var(--background-modifier-hover));
+}
+
+.ffc-issue-pill-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The Linear picker's rows. */
+.ffc-issue-suggestion {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--size-4-2);
+}
+
+.ffc-issue-suggestion .suggestion-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Create-issue dialog. */
+.ffc-issue-field {
+  flex: 1 1 70%;
+}
+
+.ffc-issue-field input,
+.ffc-issue-field textarea {
+  width: 100%;
+}
+
+.ffc-issue-drafts {
+  margin: 0 0 var(--size-4-4);
+  color: var(--text-muted);
+}
+
+.modal-content.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ── Relations ───────────────────────────────────────────────────────────── */
+
+.ffc-relation-menu {
+  padding: var(--size-4-3);
+}
+
+.ffc-relation-menu .modal-close-button {
+  display: none;
+}
+
+.ffc-relation-input {
+  width: 100%;
+  margin-bottom: var(--size-4-2);
+}
+
+.ffc-relation-list {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.ffc-relation-section {
+  padding: var(--size-4-2) var(--size-4-2) var(--size-2-1);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: var(--text-faint);
+}
+
+.ffc-relation-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+  padding: var(--size-2-3) var(--size-4-2);
+  border-radius: var(--radius-s);
+  cursor: var(--cursor);
+}
+
+.ffc-relation-row.is-selected {
+  background: var(--background-modifier-hover);
+}
+
+.ffc-relation-hint {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.ffc-relation-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-2);
+}
+
+/* Core sets the stroke through `.canvas-edges path.canvas-display-path` and scales it with the zoom; match both. */
+.canvas-edges g.ffc-relation-edge path.canvas-display-path {
+  stroke-width: calc(3px * var(--zoom-multiplier));
+}
+
+.canvas-edges g.ffc-relation-edge.is-focused path.canvas-display-path,
+.canvas:not(.is-connecting) .canvas-edges g.ffc-relation-edge:hover path.canvas-display-path {
+  stroke-width: calc(6.5px * var(--zoom-multiplier));
+}
+
+.ffc-relation-label .canvas-path-label {
+  padding-inline: calc(var(--size-4-2) * var(--zoom-multiplier));
+  border: calc(1px * var(--zoom-multiplier)) solid var(--background-modifier-border-hover);
+  border-radius: var(--radius-xl);
+  font-weight: var(--font-semibold);
+  cursor: default;
+}
+
+/* ── Context panel ───────────────────────────────────────────────────────── */
+
+/* The panels at the top right, one above the other: what a pin opened, then the selected note's context. */
+.ffc-side-column {
+  /* Core's right-hand canvas controls: one icon plus its padding. Sit beside them. */
+  --ffc-controls-width: calc(var(--icon-s) + 2 * var(--size-4-2));
+  position: absolute;
+  top: var(--size-4-2);
+  right: calc(var(--size-4-2) + var(--ffc-controls-width) + var(--size-4-2));
+  z-index: var(--layer-cover);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  align-items: flex-end;
+  max-width: calc(50% - var(--size-4-6));
+  max-height: calc(100% - var(--size-4-4));
+  pointer-events: none;
+}
+
+.ffc-side-column > * {
+  pointer-events: auto;
+}
+
+.ffc-pin-viewer,
+.ffc-context-panel {
+  box-sizing: border-box;
+  width: 16em;
+  max-width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--size-4-3);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+
+.ffc-pin-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  /* More room than the context panel: it holds the node itself. */
+  width: 20em;
+}
+
+.ffc-pin-viewer-header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  font-weight: var(--font-semibold);
+}
+
+.ffc-pin-viewer-icon {
+  display: flex;
+  flex: none;
+  color: var(--ffc-pin-color, var(--text-muted));
+}
+
+.ffc-pin-viewer-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffc-pin-viewer-action {
+  flex: none;
+}
+
+.ffc-pin-viewer-live {
+  padding: var(--size-4-3);
+  font-size: var(--font-ui-small);
+  color: var(--text-faint);
+}
+
+/* A copy of the node, filling the body in place of its spot on the canvas. */
+.ffc-pin-viewer-body {
+  position: relative;
+  flex: 0 1 auto;
+  aspect-ratio: var(--ffc-pin-ratio, 4 / 3);
+  min-height: 8em;
+  max-height: 24em;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+}
+
+.ffc-pin-viewer-body > .canvas-node {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+}
+
+.ffc-pin-viewer-body .canvas-node-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ffc-context-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-1);
+  margin-bottom: var(--size-4-2);
+  font-weight: var(--font-semibold);
+}
+
+.ffc-context-title {
+  cursor: var(--cursor-link);
+}
+
+.ffc-context-title:hover {
+  color: var(--text-accent);
+}
+
+.ffc-context-empty {
+  font-size: var(--font-ui-small);
+  color: var(--text-faint);
+}
+
+.ffc-context-group {
+  margin-top: var(--size-4-2);
+}
+
+.ffc-context-group-title {
+  margin-bottom: var(--size-2-1);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  color: var(--text-faint);
+}
+
+.ffc-context-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-1);
+  padding: var(--size-2-1) 0;
+  font-size: var(--font-ui-small);
+}
+
+.ffc-context-item .ffc-context-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ffc-context-action {
+  --icon-size: var(--icon-xs);
+  flex: none;
+  align-self: center;
+}
+
+/* ── Layers panel ────────────────────────────────────────────────────────── */
+
+.ffc-layers-panel {
+  position: absolute;
+  top: var(--size-4-2);
+  left: var(--size-4-2);
+  z-index: var(--layer-cover);
+  display: flex;
+  flex-direction: column;
+  /* Dragged from its right edge; Figma's own left panel opens at the narrowest. */
+  width: var(--ffc-layers-width, 241px);
+  /*
+   * Stops above the minimap, or above its button while it's closed. On a pane too short for both, it keeps
+   * a usable height and overlaps the corner instead of shrinking away.
+   */
+  max-height: max(
+    min(12em, 100% - var(--size-4-4)),
+    100% - var(--size-4-4) - var(--ffc-minimap-reserve) - var(--size-4-2)
+  );
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+
+/* A strip on the panel's right edge to drag it wider or narrower. */
+.ffc-layers-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.ffc-layers-resize::after {
+  content: "";
+  position: absolute;
+  top: var(--radius-m);
+  right: 3px;
+  bottom: var(--radius-m);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--interactive-accent);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.ffc-layers-resize:hover::after,
+.ffc-layers-panel.is-resizing .ffc-layers-resize::after {
+  opacity: 1;
+}
+
+.ffc-layers-panel.is-resizing {
+  user-select: none;
+}
+
+/* The collapsed state is core's own control group, placed like the ones on the right. */
+.ffc-layers-show {
+  position: absolute;
+  top: var(--size-4-2);
+  left: var(--size-4-2);
+  z-index: var(--layer-cover);
+}
+
+.ffc-layers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-2-2) var(--size-2-2) var(--size-2-2) var(--size-4-3);
+}
+
+.ffc-layers-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+/* Obsidian's search box and dropdown, stacked. Only spacing is set here. */
+.ffc-layers-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+  padding: 0 var(--size-2-2) var(--size-2-2);
+}
+
+.ffc-layers-filters .dropdown {
+  width: 100%;
+}
+
+/* Held to drag on touch: the hold mustn't select the row's text or open the system's callout instead. */
+.ffc-reorderable {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Positioned, so core's drop indicator can mark a place in the list while anchors are reordered. */
+.ffc-layers-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--size-2-2) var(--size-2-2);
+}
+
+.ffc-layers-empty {
+  padding: var(--size-4-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-faint);
+}
+
+/*
+ * Rows are core's tree items (tree-item-self, tree-item-inner, tree-item-flair-outer, tree-item-children,
+ * collapse-icon), so hover, selection, indentation guides, the collapse triangle and in-place rename all
+ * come from core and follow the theme. Only what core has no class for is set here.
+ */
+/* A group shown only because something inside it matches. */
+.ffc-layer-row.is-dimmed {
+  color: var(--text-faint);
+}
+
+/* A collapsed group with the selection inside it. */
+.ffc-layer-row.has-selection .ffc-layer-label {
+  color: var(--text-accent);
+}
+
+/* The kind of layer, beside its name. Core's left padding holds the collapse triangle. */
+.ffc-layer-icon {
+  --icon-size: var(--icon-xs);
+  display: flex;
+  flex: none;
+  align-self: center;
+  margin-inline-end: var(--size-4-1);
+  color: var(--icon-color);
+  opacity: var(--icon-opacity);
+}
+
+/* One line with an ellipsis, as core does for file names. */
+.tree-item-inner.ffc-layer-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While renamed, the whole name scrolls with the caret instead of being cut off. Core draws the focus ring. */
+.ffc-layer-row.is-being-renamed .ffc-layer-label {
+  text-overflow: clip;
+  outline: none;
+}
+
+/* Core lines a row's items up on the text baseline; the type chip and pencil sit in the middle instead. */
+.ffc-layer-row .tree-item-flair-outer {
+  align-self: center;
+}
+
+/*
+ * Pencil on a group or link row: no width until the row is hovered or it has keyboard focus, so the name gets the
+ * full row. Not display: none, which would take it out of the tab order. The negative margin keeps the
+ * button's padding from making the row taller.
+ */
+.ffc-layer-rename {
+  --icon-size: var(--icon-xs);
+  width: 0;
+  padding: var(--size-2-1) 0;
+  margin: calc(-1 * var(--size-2-1)) 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.ffc-layer-row:hover .ffc-layer-rename,
+.ffc-layer-rename:focus-visible,
+.is-mobile .ffc-layer-rename {
+  width: auto;
+  padding-inline: var(--size-2-1);
+  opacity: 1;
+}
+
+.ffc-layer-row.is-being-renamed .ffc-layer-rename {
+  display: none;
+}
+
+/*
+ * Star on every row, and the x on favourites rows: hidden until hover or focus like the pencil. The star is always
+ * shown once the layer is a favourite.
+ */
+.ffc-layer-star,
+.ffc-layer-unfavorite {
+  --icon-size: var(--icon-xs);
+  width: 0;
+  padding: var(--size-2-1) 0;
+  margin: calc(-1 * var(--size-2-1)) 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.ffc-layer-row:hover .ffc-layer-star,
+.ffc-layer-row:hover .ffc-layer-unfavorite,
+.ffc-layer-star:focus-visible,
+.ffc-layer-unfavorite:focus-visible,
+.ffc-layer-star.is-starred,
+.is-mobile .ffc-layer-star,
+.is-mobile .ffc-layer-unfavorite {
+  width: auto;
+  padding-inline: var(--size-2-1);
+  opacity: 1;
+}
+
+.ffc-layer-star.is-starred {
+  color: var(--text-accent);
+}
+
+.ffc-layer-star.is-starred svg {
+  fill: currentColor;
+}
+
+.ffc-layer-row.is-being-renamed .ffc-layer-star,
+.ffc-layer-row.is-being-renamed .ffc-layer-unfavorite {
+  display: none;
+}
+
+.ffc-layers-section:not(:last-child) {
+  margin-bottom: var(--size-2-2);
+  padding-bottom: var(--size-2-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.canvas-node.ffc-layer-hover .canvas-node-container {
+  outline: 2px solid var(--interactive-accent);
+}
+
+/* ── Minimap ─────────────────────────────────────────────────────────────── */
+
+.workspace-leaf-content[data-type="canvas"] {
+  --ffc-minimap-width: 200px;
+  --ffc-minimap-height: 140px;
+  /* The show button while the minimap is closed: core's control item (an icon, its padding and border) in its group's border. */
+  --ffc-minimap-reserve: calc(var(--icon-s) + 2 * var(--size-4-2) + 3px);
+}
+
+.is-phone .workspace-leaf-content[data-type="canvas"] {
+  --ffc-minimap-width: 140px;
+  --ffc-minimap-height: 100px;
+}
+
+.ffc-minimap {
+  position: absolute;
+  bottom: var(--size-4-2);
+  left: var(--size-4-2);
+  z-index: var(--layer-cover);
+  width: var(--ffc-minimap-width);
+  height: var(--ffc-minimap-height);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+}
+
+.ffc-minimap-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.ffc-minimap-map.is-dragging {
+  cursor: grabbing;
+}
+
+/* Only there to resolve theme colours for drawing. */
+.ffc-minimap-probe {
+  display: none;
+}
+
+/* Out of the way until the minimap is hovered; always there on touch, where nothing hovers. */
+.ffc-minimap-hide {
+  --icon-size: var(--icon-xs);
+  position: absolute;
+  top: var(--size-2-1);
+  right: var(--size-2-1);
+  background: var(--background-primary);
+  opacity: 0;
+}
+
+.ffc-minimap:hover .ffc-minimap-hide,
+.ffc-minimap-hide:focus-visible,
+.is-mobile .ffc-minimap-hide {
+  opacity: 1;
+}
+
+/* The collapsed state is core's own control group, like the layers button above it. */
+.ffc-minimap-show {
+  position: absolute;
+  bottom: var(--size-4-2);
+  left: var(--size-4-2);
+  z-index: var(--layer-cover);
+}
+
+.ffc-minimap-open {
+  --ffc-minimap-reserve: var(--ffc-minimap-height);
+}
+
+
+/* ── Presentation ────────────────────────────────────────────────────────── */
+
+/*
+ * While presenting, only the canvas shows: no editing menus, and no panels, which leaves the whole view to fit a stop
+ * in. Core's controls go too: their lock would turn editing back on mid-presentation, and save that for the file.
+ */
+.ffc-presenting .ffc-layers-panel,
+.ffc-presenting .ffc-layers-show,
+.ffc-presenting .ffc-minimap,
+.ffc-presenting .ffc-minimap-show,
+.ffc-presenting .ffc-side-column,
+.ffc-presenting .ffc-tab-panels,
+.ffc-presenting .ffc-tray,
+.ffc-presenting .ffc-comments,
+.ffc-presenting .ffc-panel-add,
+.ffc-presenting .canvas-card-menu,
+.ffc-presenting .canvas-controls,
+.ffc-presenting .canvas-menu-container {
+  display: none;
+}
+
+/* Anchors and frames mark the stops while editing; the presentation itself shows only what they frame. */
+.ffc-presenting .canvas-node[data-ffc-kind="anchor"] {
+  visibility: hidden;
+}
+
+/* Core's control group, laid out in a row where the card menu sits while editing. */
+.ffc-presentation-bar {
+  position: absolute;
+  bottom: var(--size-4-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--layer-cover);
+  flex-direction: row;
+}
+
+/* Core divides a column of controls with bottom borders; a row is divided between its items instead. */
+.ffc-presentation-bar .canvas-control-item {
+  border-bottom: none;
+}
+
+.ffc-presentation-bar .canvas-control-item:not(:last-child) {
+  border-inline-end: 1px solid var(--background-modifier-border);
+}
+
+.is-mobile .ffc-presentation-bar .canvas-control-item {
+  border: none;
+}
+
+/* The count is a control like the arrows (it opens the menu of stops). Tabular figures keep the bar from changing width. */
+.ffc-presentation-bar .ffc-presentation-count {
+  min-width: 4em;
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Canvas focus: the canvas fills the window. The ribbons, sidebars, tab bars and status bar are hidden, as are
+ * the other tabs and splits beside it; the split it is in then grows to fill the space. Tab panels on the canvas
+ * hold leaves of their own, so nothing inside the canvas is touched. Everything beside the root split goes, so
+ * ribbons other plugins add (Commander's right ribbon) go too; they style theirs strongly, hence the !important.
+ */
+body.ffc-canvas-focus .workspace > :not(.workspace-split.mod-root) {
+  display: none !important;
+}
+
+body.ffc-canvas-focus .status-bar,
+body.ffc-canvas-focus .mobile-navbar,
+body.ffc-canvas-focus .workspace-tab-header-container:not(.ffc-focus-leaf *),
+body.ffc-canvas-focus .workspace-tab-container > .workspace-tab-header:not(.ffc-focus-leaf *),
+body.ffc-canvas-focus .workspace-leaf-resize-handle:not(.ffc-focus-leaf *),
+body.ffc-canvas-focus .workspace-split.mod-root .workspace-split:not(:has(.ffc-focus-leaf)):not(.ffc-focus-leaf *),
+body.ffc-canvas-focus .workspace-split.mod-root .workspace-tabs:not(:has(.ffc-focus-leaf)):not(.ffc-focus-leaf *),
+body.ffc-canvas-focus .workspace-split.mod-root .workspace-leaf:not(:has(.ffc-focus-leaf)):not(.ffc-focus-leaf *) {
+  display: none;
+}
+
+/* With the tab bar gone, the view header makes room for the window's own buttons, as the tab bar did. */
+body.ffc-canvas-focus.is-hidden-frameless:not(.is-fullscreen).mod-macos .ffc-focus-leaf > .view-header {
+  padding-inline-start: 80px;
+}
+
+body.ffc-canvas-focus.is-hidden-frameless:not(.is-fullscreen):not(.mod-macos) .ffc-focus-leaf > .view-header {
+  padding-inline-end: calc(var(--size-4-2) + var(--frame-right-space));
+}
+
+/* And it moves the window, as the tab bar did, everywhere but its buttons and title. */
+body.ffc-canvas-focus.is-frameless .ffc-focus-leaf > .view-header,
+body.ffc-canvas-focus.is-frameless .ffc-focus-leaf > .view-header > .view-header-title-container {
+  -webkit-app-region: drag;
+}
+
+body.ffc-canvas-focus.is-frameless .ffc-focus-leaf > .view-header > .view-header-left,
+body.ffc-canvas-focus.is-frameless .ffc-focus-leaf > .view-header > .view-header-title-container > *,
+body.ffc-canvas-focus.is-frameless .ffc-focus-leaf > .view-header > .view-actions {
+  -webkit-app-region: no-drag;
+}
+
+/* Tab panels */
+.ffc-tab-panels {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-cover);
+  pointer-events: none;
+}
+
+/*
+ * A panel's place and size, read by the panel alone. Custom properties are inherited by default, so changing
+ * them on every step of a drag restyled everything the panel shows: a long note made dragging lag.
+ */
+@property --ffc-panel-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ffc-panel-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ffc-panel-w { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ffc-panel-h { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ffc-panel-z { syntax: '<integer>'; inherits: false; initial-value: 1; }
+
+/* Placed with a transform, not left and top, so a move doesn't lay the panel out again. */
+.ffc-tab-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(var(--ffc-panel-x), var(--ffc-panel-y));
+  z-index: var(--ffc-panel-z, 1);
+  width: var(--ffc-panel-w);
+  height: var(--ffc-panel-h);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-l);
+}
+
+.ffc-tab-panel .view-header {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Over the tray while it's dragged: let go and it goes in. */
+.ffc-tab-panel.is-over-target {
+  opacity: 0.5;
+}
+
+.ffc-tab-panel.is-moving .view-header {
+  cursor: grabbing;
+}
+
+.ffc-tab-panel .nav-header {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ffc-tab-panel.is-moving .nav-header {
+  cursor: grabbing;
+}
+
+.ffc-tab-panel-close.mod-nav {
+  position: absolute;
+  top: var(--size-4-2);
+  right: var(--size-4-2);
+}
+
+.ffc-tab-panel-close.mod-floating {
+  position: absolute;
+  top: var(--size-4-1);
+  right: var(--size-4-1);
+  z-index: 2;
+}
+
+.ffc-tab-panel-split {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+}
+
+.ffc-tab-panel-split > .workspace-leaf {
+  width: 100%;
+  height: 100%;
+}
+
+/* A web page would swallow the pointer mid-drag, in the panel being dragged or one it passes over. */
+.ffc-tab-panels:has(.is-moving, .is-resizing) .ffc-tab-panel-split {
+  pointer-events: none;
+}
+
+/* Its own layer while it moves, so each step is only a move on screen. */
+.ffc-tab-panel.is-moving {
+  will-change: transform;
+}
+
+.ffc-tab-panel-resize {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+  --ffc-grip: 6px;
+}
+
+.ffc-tab-panel-resize.mod-n,
+.ffc-tab-panel-resize.mod-s { left: var(--ffc-grip); right: var(--ffc-grip); height: var(--ffc-grip); cursor: ns-resize; }
+.ffc-tab-panel-resize.mod-e,
+.ffc-tab-panel-resize.mod-w { top: var(--ffc-grip); bottom: var(--ffc-grip); width: var(--ffc-grip); cursor: ew-resize; }
+.ffc-tab-panel-resize.mod-n { top: calc(var(--ffc-grip) / -2); }
+.ffc-tab-panel-resize.mod-s { bottom: calc(var(--ffc-grip) / -2); }
+.ffc-tab-panel-resize.mod-e { right: calc(var(--ffc-grip) / -2); }
+.ffc-tab-panel-resize.mod-w { left: calc(var(--ffc-grip) / -2); }
+
+.ffc-tab-panel-resize.mod-ne,
+.ffc-tab-panel-resize.mod-nw,
+.ffc-tab-panel-resize.mod-se,
+.ffc-tab-panel-resize.mod-sw { width: calc(var(--ffc-grip) * 2); height: calc(var(--ffc-grip) * 2); }
+.ffc-tab-panel-resize.mod-ne { top: calc(var(--ffc-grip) / -2); right: calc(var(--ffc-grip) / -2); cursor: nesw-resize; }
+.ffc-tab-panel-resize.mod-sw { bottom: calc(var(--ffc-grip) / -2); left: calc(var(--ffc-grip) / -2); cursor: nesw-resize; }
+.ffc-tab-panel-resize.mod-nw { top: calc(var(--ffc-grip) / -2); left: calc(var(--ffc-grip) / -2); cursor: nwse-resize; }
+.ffc-tab-panel-resize.mod-se { bottom: calc(var(--ffc-grip) / -2); right: calc(var(--ffc-grip) / -2); cursor: nwse-resize; }
+
+
+.ffc-panel-dock {
+  display: none;
+  flex-direction: column;
+}
+
+.ffc-panel-dock.is-shown {
+  display: flex;
+}
+
+/* Holding things, it is core's own button group, with only a shadow added: the tray strip's. Dashed while something is dragged. */
+.ffc-panel-dock:not(.is-empty) {
+  box-shadow: var(--shadow-s);
+}
+
+/* While something is dragged it is the tray strip's drop zone: white, with a dashed outline all the way round. */
+.ffc-panel-dock:not(.is-empty).is-dragging {
+  background: var(--background-primary);
+  border-style: dashed;
+  border-color: var(--background-modifier-border-hover);
+}
+
+
+.ffc-panel-dock-items {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * A line between every button. Core draws one under each button except the last in its group, but the dock's buttons are
+ * in two lists (panels, then the tray's things) and the last of each would go without: draw the line above instead, on
+ * every button that has one before it, in its list or in the list above.
+ */
+.ffc-panel-dock .canvas-control-item {
+  border-bottom: none;
+}
+
+.ffc-panel-dock-items > .canvas-control-item + .canvas-control-item,
+.ffc-panel-dock-items:not(:empty) ~ .ffc-panel-dock-items > .canvas-control-item:first-child {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Tinted like the tray's card for the same thing. */
+.ffc-panel-dock .ffc-panel-dock-item.has-color {
+  color: var(--ffc-tray-color);
+  background: color-mix(in srgb, var(--ffc-tray-color) 16%, var(--background-secondary));
+}
+
+.ffc-panel-dock-item {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+/* While a panel is dragged it is a drop zone: room for it, outlined, and lit when the pointer is over it. */
+/* As wide as core's buttons above it: an icon and its padding. */
+.ffc-panel-dock-hint {
+  display: none;
+  box-sizing: border-box;
+  width: calc(var(--icon-s) + 2 * var(--size-4-2));
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--icon-s) * 6);
+  color: var(--text-faint);
+  border: 1px dashed var(--background-modifier-border-hover);
+  border-radius: var(--radius-m);
+}
+
+.ffc-panel-dock.is-dragging .ffc-panel-dock-hint {
+  display: flex;
+}
+
+/* Holding things, the drop area is just room under them, inside the box's own dashed outline: no icon, no second border. */
+.ffc-panel-dock:not(.is-empty) .ffc-panel-dock-hint {
+  min-height: calc(var(--icon-s) * 3);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ffc-panel-dock:not(.is-empty) .ffc-panel-dock-hint .svg-icon {
+  visibility: hidden;
+}
+
+.ffc-panel-dock.is-target .ffc-panel-dock-hint {
+  color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+}
+
+/* ── Tray ────────────────────────────────────────────────────────────────── */
+
+/* Opens just above the bottom toolbar, centred on it, and above the pen colours while those show. */
+.ffc-tray {
+  position: absolute;
+  bottom: calc(100% + var(--size-4-2));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(48em, 90vw);
+  pointer-events: none;
+}
+
+.canvas-card-menu:has(> .ffc-pen-colors:not([style*="display: none"])) > .ffc-tray {
+  bottom: calc(100% + var(--size-4-2) * 2 + 40px);
+}
+
+/* Without the toolbar to join, it floats where the toolbar would be, with the button beside it. */
+.ffc-tray.mod-floating {
+  bottom: var(--size-4-2);
+  z-index: var(--layer-cover);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--size-4-2);
+}
+
+.ffc-tray-toggle,
+.ffc-tray-strip {
+  pointer-events: auto;
+}
+
+.ffc-tray-strip {
+  display: none;
+  position: relative;
+  min-width: 18em;
+  height: 48px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+}
+
+.ffc-tray.is-shown .ffc-tray-strip {
+  display: flex;
+}
+
+.ffc-tray-items {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-width: 0;
+  padding: 0 var(--size-4-2);
+  overflow-x: auto;
+}
+
+.ffc-tray-card {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--size-2-3);
+  max-width: 14em;
+  height: 32px;
+  padding: 0 var(--size-4-2) 0 var(--size-2-3);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.ffc-tray-card:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.ffc-tray-card.has-color {
+  background: color-mix(in srgb, var(--ffc-tray-color) 16%, var(--background-secondary));
+  border-color: color-mix(in srgb, var(--ffc-tray-color) 55%, var(--background-modifier-border));
+}
+
+.ffc-tray-card.has-color .ffc-tray-card-icon {
+  color: var(--ffc-tray-color);
+}
+
+.ffc-tray-card-icon {
+  display: flex;
+  flex: none;
+  color: var(--text-muted);
+  --icon-size: var(--icon-s);
+}
+
+.ffc-tray-card-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ffc-tray-card-count {
+  flex: none;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Placeholder while the tray is empty, whether it's open or shown for a drag. */
+.ffc-tray-hint-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  --icon-size: var(--icon-s);
+}
+
+.ffc-tray-hint {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-2-3);
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: var(--font-ui-small);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ffc-tray.is-empty .ffc-tray-hint {
+  display: flex;
+}
+
+.ffc-tray.is-dragging .ffc-tray-strip {
+  border-style: dashed;
+  border-color: var(--background-modifier-border-hover);
+}
+
+.ffc-tray-strip.is-target {
+  background: var(--background-primary-alt);
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px var(--interactive-accent), var(--shadow-s);
+}
+
+.ffc-tray-strip.is-target .ffc-tray-hint {
+  color: var(--text-accent);
+}
+
+/* Over a drop zone, its dashed outline takes the accent colour. */
+.ffc-tray.is-dragging .ffc-tray-strip.is-target,
+.ffc-panel-dock:not(.is-empty).is-dragging.is-target {
+  border-color: var(--interactive-accent);
+}
+
+/*
+ * Empty, the tray and the dock are a soft shadow with a few words on it, like the empty state of a notification list,
+ * not a box, with the layered look of core's shadow and its shadow colour. Over it, the shadow takes the accent colour.
+ */
+.ffc-tray.is-empty .ffc-tray-strip,
+.ffc-tray.is-empty .ffc-tray-strip.is-target,
+.ffc-panel-dock.is-empty {
+  overflow: visible;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ffc-tray.is-empty .ffc-tray-strip::before,
+.ffc-panel-dock.is-empty .ffc-panel-dock-hint::before {
+  /* The shape is moved out of sight and its shadow moved back by as much, so only the shadow shows. */
+  --ffc-shadow-shift: 10000px;
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(-1 * var(--ffc-shadow-shift)));
+  /* Core's large shadow (--shadow-l, in its dark theme's sizes): three layers, further down and wider each, in its shadow colour. */
+  box-shadow:
+    var(--ffc-shadow-shift) 1.8px 7.3px var(--background-modifier-box-shadow),
+    var(--ffc-shadow-shift) 6.3px 24.7px var(--background-modifier-box-shadow),
+    var(--ffc-shadow-shift) 30px 90px var(--background-modifier-box-shadow);
+  pointer-events: none;
+  transition: box-shadow var(--anim-duration-fast) ease-out;
+}
+
+.ffc-tray.is-empty .ffc-tray-hint,
+.ffc-panel-dock.is-empty .ffc-panel-dock-hint {
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+  text-shadow: 0 0 var(--size-4-2) var(--background-primary);
+}
+
+.ffc-panel-dock.is-empty .ffc-panel-dock-hint {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+}
+
+.ffc-tray.is-empty .ffc-tray-strip.is-target::before,
+.ffc-panel-dock.is-empty.is-target .ffc-panel-dock-hint::before {
+  box-shadow:
+    var(--ffc-shadow-shift) 0 30px 4px color-mix(in srgb, var(--interactive-accent) 40%, transparent),
+    var(--ffc-shadow-shift) 6.3px 24.7px var(--background-modifier-box-shadow),
+    var(--ffc-shadow-shift) 30px 90px var(--background-modifier-box-shadow);
+}
+
+.ffc-tray.is-empty .ffc-tray-strip.is-target .ffc-tray-hint,
+.ffc-panel-dock.is-empty.is-target .ffc-panel-dock-hint {
+  color: var(--text-accent);
+}
+
+
+/* The pin that comments and pinned nodes share. Its size is on screen: see watchPinScale for how a pin in the canvas keeps it. */
+body {
+  --ffc-pin-size: var(--size-4-8);
+}
+
+.ffc-pin-bubble {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ffc-pin-size);
+  height: var(--ffc-pin-size);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+}
+
+.ffc-pin-bubble .svg-icon {
+  --icon-size: var(--icon-s);
+}
+
+/*
+ * Nodes shown as a pin: the shared bubble with the node's icon. The node is as big as the pin is at 100% zoom, and the
+ * bubble sits on its bottom-left corner, scaled back to its size on screen. The node's content stays in the node,
+ * hidden until the pin is hovered, when it opens beside the pin at the size it had.
+ */
+.canvas-node[data-ffc-pin] {
+  --ffc-pin-gap: var(--size-2-2);
+  /* The bubble's size in canvas units, and where its top edge falls. */
+  --ffc-pin-extent: calc(var(--ffc-pin-size) * var(--ffc-pin-scale, 1));
+}
+
+/* Above the other nodes, which core raises by giving them inline layers: only !important beats those. */
+.canvas-node[data-ffc-pin] {
+  z-index: var(--ffc-pin-z, 1) !important;
+}
+
+.canvas-node[data-ffc-pin]:hover {
+  z-index: calc(var(--ffc-pin-z, 1) + 1) !important;
+}
+
+.ffc-node-pin {
+  /* A group lets presses through until it is selected: the pin on one still takes them. */
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: scale(var(--ffc-pin-scale, 1));
+  transform-origin: 0 100%;
+  color: var(--ffc-pin-color, var(--text-muted));
+}
+
+.ffc-node-pin.has-color {
+  background: color-mix(in srgb, var(--ffc-pin-color) 16%, var(--background-primary));
+  border-color: color-mix(in srgb, var(--ffc-pin-color) 55%, var(--background-modifier-border));
+}
+
+.canvas-node[data-ffc-pin].is-selected .ffc-node-pin,
+.canvas-node[data-ffc-pin].is-focused .ffc-node-pin {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-border-accent);
+}
+
+/* The content waits at its own size beside the pin, unseen, so showing it doesn't relayout anything. */
+.canvas-node[data-ffc-pin] .canvas-node-container {
+  position: absolute;
+  top: calc(var(--ffc-pin-size) - var(--ffc-pin-extent));
+  left: calc(var(--ffc-pin-extent) + var(--ffc-pin-gap));
+  width: var(--ffc-pin-width);
+  height: var(--ffc-pin-height);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--anim-duration-fast) ease-out;
+}
+
+.canvas-node[data-ffc-pin]:hover:not(.ffc-pin-quiet) .canvas-node-container {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Keeps the hover from dropping while the pointer crosses the gap between the pin and its content. */
+.canvas-node[data-ffc-pin]:hover:not(.ffc-pin-quiet)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--ffc-pin-size) - var(--ffc-pin-extent));
+  left: var(--ffc-pin-extent);
+  width: var(--ffc-pin-gap);
+  height: var(--ffc-pin-extent);
+}
+
+.ffc-pin-contents {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ffc-pin-contents > .canvas-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ffc-w);
+  height: var(--ffc-h);
+  transform: translate(var(--ffc-dx), var(--ffc-dy));
+}
+
+/* In the panel, which is not the size of the group: the same layout, scaled to fit. */
+.ffc-pin-viewer-body .ffc-pin-contents {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: var(--ffc-pin-width);
+  height: var(--ffc-pin-height);
+  transform: scale(var(--ffc-pin-fit, 1));
+  transform-origin: 0 0;
+}
+
+.canvas-node[data-ffc-pin-hidden],
+.ffc-pin-hidden {
+  display: none;
+}
+
+.canvas-node[data-ffc-pin] .canvas-node-label,
+.canvas-node[data-ffc-pin] .canvas-node-placeholder {
+  display: none;
+}
+
+/* No resize or connection handles: a pin is too small to hold them. */
+.canvas-node-interaction-layer.ffc-for-pin {
+  display: none;
+}
+
+/* Comment pins */
+.ffc-comments {
+  --ffc-comment-avatar: var(--size-4-7);
+  --ffc-comment-width: 20em;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Under the tab panels, which share the cover layer and come first in the document. */
+  z-index: calc(var(--layer-cover) - 1);
+}
+
+/* An open thread rises above the panels so it can be read and typed into. */
+.ffc-comments:has(.is-open) {
+  z-index: calc(var(--layer-cover) + 1);
+}
+
+.ffc-comment {
+  position: absolute;
+  left: var(--ffc-x, 0);
+  top: var(--ffc-y, 0);
+  transform: translateY(-100%);
+  pointer-events: auto;
+}
+
+.ffc-comment:hover,
+.ffc-comment.is-open {
+  z-index: 2;
+}
+
+.ffc-comment.is-resolved:not(:hover):not(.is-open) {
+  opacity: 0.45;
+}
+
+.ffc-comment-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ffc-comment-avatar);
+  height: var(--ffc-comment-avatar);
+  margin-top: var(--size-2-1);
+  color: var(--text-muted);
+  border-radius: 50%;
+}
+
+.ffc-comment-avatar .svg-icon {
+  --icon-size: var(--icon-s);
+  --icon-stroke: var(--icon-s-stroke-width);
+}
+
+.ffc-comment.is-open .ffc-comment-bubble {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* Hover: the first message grows out of the bubble. */
+.ffc-comment-preview {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  align-items: flex-start;
+  gap: var(--size-4-2);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: var(--ffc-pin-size);
+  max-width: calc(var(--ffc-comment-width) * 0.9);
+  padding: var(--size-4-2) var(--size-4-4) var(--size-4-2) var(--size-4-3);
+  background: var(--background-primary);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-s);
+  cursor: pointer;
+}
+
+.ffc-comment:hover:not(.is-open) .ffc-comment-preview {
+  display: flex;
+}
+
+.ffc-comment-preview .ffc-comment-body {
+  padding: var(--size-2-1) 0;
+}
+
+.ffc-comment-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ffc-comment-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+.ffc-comment-author {
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+.ffc-comment-time {
+  color: var(--text-faint);
+}
+
+.ffc-comment-text {
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ffc-comment-preview .ffc-comment-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ffc-comment-replies {
+  margin-top: var(--size-2-1);
+  font-size: var(--font-ui-smaller);
+  color: var(--interactive-accent);
+}
+
+/* Click: the whole thread, under the pin. */
+.ffc-comment-pop,
+.ffc-comment.is-draft .ffc-comment-compose {
+  position: absolute;
+  top: calc(100% + var(--size-4-2));
+  left: 0;
+  width: var(--ffc-comment-width);
+  max-width: 80vw;
+  background: var(--background-primary);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+
+.ffc-comment-pop {
+  overflow: hidden;
+}
+
+.ffc-comment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-1);
+  padding: var(--size-4-2) var(--size-4-2) var(--size-4-2) var(--size-4-4);
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+}
+
+.ffc-comment-title {
+  flex: 1;
+  font-weight: var(--font-semibold);
+}
+
+.ffc-comment-action.is-active {
+  color: var(--interactive-accent);
+}
+
+.ffc-comment-head .ffc-comment-action {
+  margin-left: auto;
+}
+
+.ffc-comment-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  max-height: calc(var(--ffc-comment-width) * 0.8);
+  padding: var(--size-4-4);
+  overflow-y: auto;
+}
+
+.ffc-comment-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+}
+
+.ffc-comment-compose {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2);
+}
+
+.ffc-comment-compose.is-reply {
+  padding: 0 var(--size-4-4) var(--size-4-4);
+}
+
+.ffc-comment-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--input-height);
+  max-height: 8em;
+  padding: var(--size-2-3) var(--size-4-3);
+  resize: none;
+  field-sizing: content;
+  background: var(--background-modifier-form-field);
+  border: var(--input-border-width) solid var(--interactive-accent);
+  border-radius: var(--input-radius);
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+.ffc-comment.is-draft .ffc-comment-input {
+  background: transparent;
+  border-color: transparent;
+}
+
+.ffc-comment-send {
+  flex: none;
+  width: var(--size-4-6);
+  height: var(--size-4-6);
+  justify-content: center;
+  background: var(--background-modifier-border);
+  color: var(--text-on-accent);
+  border-radius: 50%;
+}
+
+.ffc-comment-send.is-ready {
+  background: var(--interactive-accent);
+}
+
+.ffc-comment.is-dragging {
+  opacity: 0.85;
+}
+
+.ffc-comment.is-dragging .ffc-comment-bubble,
+.ffc-comment.is-dragging .ffc-comment-preview {
+  cursor: grabbing;
+}
+
+.canvas-node.ffc-comment-target .canvas-node-container {
+  outline: var(--size-2-1) solid var(--interactive-accent);
+  outline-offset: var(--size-2-1);
+}
+
+/* Diagram cards: Pele's drawing replaces the node's own text, and takes its colours from the theme. */
+.canvas-node[data-ffc-diagram] .canvas-node-container > :not(.ffc-diagram) {
+  display: none;
+}
+
+.ffc-diagram {
+  --pele-bg: transparent;
+  --pele-fg: var(--text-normal);
+  --pele-muted: var(--text-muted);
+  --pele-line: var(--text-muted);
+  --pele-surface: var(--background-secondary);
+  --pele-surface-alt: var(--background-modifier-hover);
+  --pele-border: var(--background-modifier-border);
+  --pele-accent: var(--interactive-accent);
+  --pele-font: var(--font-interface);
+  --pele-series-1: var(--color-blue);
+  --pele-series-2: var(--color-orange);
+  --pele-series-3: var(--color-green);
+  --pele-series-4: var(--color-purple);
+  --pele-series-5: var(--color-red);
+  --pele-series-6: var(--color-cyan);
+  --pele-series-7: var(--color-yellow);
+  --pele-series-8: var(--color-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--size-4-2);
+  overflow: hidden;
+}
+
+.ffc-diagram svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.ffc-diagram-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+}
+
+.modal.ffc-diagram-editor {
+  /* No Obsidian variable is as wide as a source editor and its preview side by side. */
+  width: min(960px, 92vw);
+}
+
+.ffc-diagram-editor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--size-4-3);
+  /* Tall enough for a diagram to read in the preview, never taller than the window. */
+  height: min(60vh, 520px);
+}
+
+.ffc-diagram-source {
+  height: 100%;
+  resize: none;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.ffc-diagram-preview {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+@media (max-width: 700px) {
+  .ffc-diagram-editor-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+/* Node colours for mindmaps: `:::ffc-c-<name>` under a node in the source. The shapes take the colour, and a bare label takes it as its text. */
+.ffc-diagram .pele-node.ffc-c-red :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-red);
+  fill-opacity: 0.22;
+  stroke: var(--color-red);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-red .pele-label {
+  fill: var(--color-red);
+}
+
+.ffc-diagram .pele-node.ffc-c-orange :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-orange);
+  fill-opacity: 0.22;
+  stroke: var(--color-orange);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-orange .pele-label {
+  fill: var(--color-orange);
+}
+
+.ffc-diagram .pele-node.ffc-c-yellow :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-yellow);
+  fill-opacity: 0.22;
+  stroke: var(--color-yellow);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-yellow .pele-label {
+  fill: var(--color-yellow);
+}
+
+.ffc-diagram .pele-node.ffc-c-green :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-green);
+  fill-opacity: 0.22;
+  stroke: var(--color-green);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-green .pele-label {
+  fill: var(--color-green);
+}
+
+.ffc-diagram .pele-node.ffc-c-cyan :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-cyan);
+  fill-opacity: 0.22;
+  stroke: var(--color-cyan);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-cyan .pele-label {
+  fill: var(--color-cyan);
+}
+
+.ffc-diagram .pele-node.ffc-c-blue :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-blue);
+  fill-opacity: 0.22;
+  stroke: var(--color-blue);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-blue .pele-label {
+  fill: var(--color-blue);
+}
+
+.ffc-diagram .pele-node.ffc-c-purple :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-purple);
+  fill-opacity: 0.22;
+  stroke: var(--color-purple);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-purple .pele-label {
+  fill: var(--color-purple);
+}
+
+.ffc-diagram .pele-node.ffc-c-pink :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--color-pink);
+  fill-opacity: 0.22;
+  stroke: var(--color-pink);
+}
+
+.ffc-diagram .pele-node.pele-shape-text.ffc-c-pink .pele-label {
+  fill: var(--color-pink);
+}
+
+/* The colour in the toolbar's swatches. */
+.ffc-mm-swatch.ffc-c-red { background: var(--color-red); }
+.ffc-mm-swatch.ffc-c-orange { background: var(--color-orange); }
+.ffc-mm-swatch.ffc-c-yellow { background: var(--color-yellow); }
+.ffc-mm-swatch.ffc-c-green { background: var(--color-green); }
+.ffc-mm-swatch.ffc-c-cyan { background: var(--color-cyan); }
+.ffc-mm-swatch.ffc-c-blue { background: var(--color-blue); }
+.ffc-mm-swatch.ffc-c-purple { background: var(--color-purple); }
+.ffc-mm-swatch.ffc-c-pink { background: var(--color-pink); }
+
+.ffc-mm-swatch {
+  display: inline-block;
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  border-radius: 50%;
+}
+
+.ffc-mm-pop {
+  position: absolute;
+  bottom: calc(100% + var(--size-4-1));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-3);
+  padding: var(--size-2-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  white-space: nowrap;
+}
+
+.ffc-mm-bar.is-below .ffc-mm-pop {
+  bottom: auto;
+  top: calc(100% + var(--size-4-1));
+}
+.ffc-mm-branch {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  padding: 0 var(--size-2-2);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.ffc-mm-bar {
+  position: absolute;
+  left: var(--ffc-mm-left);
+  top: var(--ffc-mm-top);
+  /* One layer below the canvas's own selection menu (6), so that menu covers this one where they meet. */
+  z-index: 5;
+  pointer-events: auto;
+}
+
+/* The buttons of the canvas's own selection menu, from Obsidian's size variables: a 16px icon with 6px 8px padding (32 x 28), and 8px corners. */
+.ffc-mm-bar {
+  /* Near the card's edge there is less room than the buttons need; they keep their size and the bar overflows. */
+  width: max-content;
+}
+
+.ffc-mm-bar .clickable-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  padding: var(--size-2-3) var(--size-4-2);
+  border-radius: var(--radius-m);
+}
+
+.ffc-mm-bar .clickable-icon svg {
+  flex: none;
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+/* A node colour of the user's own: the drawing gives the node its colour as `--ffc-mm-color`. */
+.ffc-diagram .pele-node[class*="ffc-hex-"] :is(rect, circle, ellipse, path, polygon) {
+  fill: var(--ffc-mm-color);
+  fill-opacity: 0.22;
+  stroke: var(--ffc-mm-color);
+}
+
+.ffc-diagram .pele-node.pele-shape-text[class*="ffc-hex-"] .pele-label {
+  fill: var(--ffc-mm-color);
+}
+
+.ffc-mm-swatch.is-custom {
+  background: var(--ffc-mm-color);
+}
+
+/* Mindmap editing in a diagram card: the node that keys act on, and the field a rename is typed in. */
+.ffc-diagram {
+  position: relative;
+}
+
+/* The outline is the node's own shape: not the icon, status marker or priority bar drawn inside a kanban card. */
+.ffc-diagram .pele-node.ffc-mm-active :is(rect, circle, ellipse, path, polygon):not(.pele-icon *, .ffc-kb-state *, .pele-priority) {
+  stroke: var(--interactive-accent);
+  /* Drawn in the diagram's own units, which no CSS variable measures. */
+  stroke-width: 2.5;
+}
+
+.ffc-diagram .pele-node.ffc-mm-active .pele-label {
+  fill: var(--interactive-accent);
+}
+
+/* A node can be picked once its card is selected: say so with the pointer and a hover outline. */
+.canvas-node.is-selected .ffc-diagram .pele-node {
+  cursor: pointer;
+}
+
+.canvas-node.is-selected .ffc-diagram .pele-node:hover :is(rect, circle, ellipse, path, polygon):not(.pele-icon *, .ffc-kb-state *, .pele-priority) {
+  stroke: var(--interactive-accent);
+  stroke-width: 2;
+}
+
+.ffc-mm-tools {
+  position: absolute;
+  inset: 0;
+  /* With the toolbar: one layer below the canvas's own selection menu (6). */
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* With a node picked, its toolbar replaces the card's. */
+.ffc-mm-node-picked .canvas-menu-container,
+.ffc-fc-node-picked .canvas-menu-container,
+.ffc-kb-picked .canvas-menu-container {
+  display: none;
+}
+
+/* Mindmaps, flowcharts and kanbans have no card outline of their own: it shows only while the card itself is selected, by its empty space. */
+.canvas-node:is([data-ffc-mindmap], [data-ffc-flowchart], [data-ffc-kanban]):not(.is-selected):not(.is-focused) .canvas-node-container,
+.canvas-node:is([data-ffc-mindmap], [data-ffc-flowchart], [data-ffc-kanban])[data-ffc-picked] .canvas-node-container {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+.ffc-mm-dot {
+  position: absolute;
+  left: var(--ffc-mm-left);
+  top: var(--ffc-mm-top);
+  pointer-events: auto;
+}
+
+/* The dots round a node, as in FigJam: one click adds a node that way. */
+.ffc-mm-dot {
+  box-sizing: border-box;
+  width: var(--size-4-3);
+  height: var(--size-4-3);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  box-shadow: none;
+  color: var(--text-on-accent);
+  font-size: 0;
+  line-height: var(--size-4-3);
+  text-align: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: width var(--anim-duration-superfast) ease-out, height var(--anim-duration-superfast) ease-out;
+}
+
+.ffc-mm-dot:hover {
+  width: var(--icon-m);
+  height: var(--icon-m);
+  font-size: var(--font-ui-small);
+  line-height: var(--icon-m);
+}
+
+.ffc-mm-dot:hover::before {
+  content: "+";
+}
+
+
+.ffc-mm-input {
+  position: absolute;
+  left: var(--ffc-mm-left);
+  top: var(--ffc-mm-top);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  /* Grow with the text, round its middle, so a long name or a line break doesn't move it. */
+  field-sizing: content;
+  box-sizing: content-box;
+  min-width: 2ch;
+  margin: 0;
+  padding: 0 var(--size-2-2);
+  resize: none;
+  overflow: hidden;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-s);
+  outline: var(--size-2-1) solid var(--interactive-accent);
+  box-shadow: none;
+  background: transparent;
+  color: var(--ffc-mm-text-color, var(--text-normal));
+  font-family: var(--ffc-mm-font-family, inherit);
+  font-size: var(--ffc-mm-font-size, inherit);
+  font-weight: var(--ffc-mm-font-weight, inherit);
+  line-height: 1.3;
+  text-align: center;
+  white-space: pre;
+}
+
+.ffc-mm-input:focus,
+.ffc-mm-input:active {
+  border: none;
+  box-shadow: none;
+}
+
+/* The node's own text steps aside while its field is over it. */
+.ffc-diagram .pele-node.ffc-mm-editing .pele-label,
+.ffc-diagram .pele-node.ffc-mm-editing .pele-icon,
+.ffc-diagram .pele-edge-label.ffc-mm-editing text {
+  visibility: hidden;
+}
+
+
+/* Dragging a mindmap node among its siblings: the node fades, and a line shows where it will land. */
+.ffc-diagram .pele-node {
+  user-select: none;
+}
+
+.ffc-diagram .pele-node.ffc-mm-dragging {
+  opacity: 0.5;
+  pointer-events: none;
+  translate: var(--ffc-mm-drag, 0 0);
+}
+
+.ffc-mm-drop {
+  position: absolute;
+  left: var(--ffc-mm-left);
+  top: var(--ffc-mm-top);
+  width: var(--ffc-mm-width);
+  height: var(--size-2-2);
+  transform: translateY(-50%);
+  border-radius: var(--radius-s);
+  background: var(--interactive-accent);
+  pointer-events: none;
+}
+
+.ffc-mm-drop.is-vertical {
+  width: var(--size-2-2);
+  height: var(--ffc-mm-height);
+  transform: translateX(-50%);
+}
+
+.ffc-mm-drop.is-hidden {
+  display: none;
+}
+
+.ffc-diagram .pele-node.ffc-mm-drop-target :is(rect, circle, ellipse, path, polygon):not(.pele-icon *, .ffc-kb-state *, .pele-priority) {
+  stroke: var(--interactive-accent);
+  /* Drawn in the diagram's own units, which no CSS variable measures. */
+  stroke-width: 3;
+}
+
+.ffc-diagram .pele-node.ffc-mm-drop-target .pele-label {
+  fill: var(--interactive-accent);
+}
+
+
+/* Kanban editing in a diagram card: a column is picked, renamed and dropped on like a card is. */
+.canvas-node.is-selected .ffc-diagram .pele-column {
+  cursor: pointer;
+}
+
+.canvas-node.is-selected .ffc-diagram .pele-column:hover:not(:has(.pele-card:hover)) > rect {
+  stroke: var(--interactive-accent);
+  stroke-width: 2;
+}
+
+.ffc-diagram .pele-column.ffc-mm-active > rect {
+  stroke: var(--interactive-accent);
+  /* Drawn in the diagram's own units, which no CSS variable measures. */
+  stroke-width: 2.5;
+}
+
+.ffc-diagram .pele-column.ffc-mm-active > .pele-cluster-label {
+  fill: var(--interactive-accent);
+}
+
+.ffc-diagram .pele-column.ffc-mm-editing > .pele-cluster-label {
+  visibility: hidden;
+}
+
+.ffc-diagram .pele-column.ffc-kb-drop-column > rect {
+  stroke: var(--interactive-accent);
+  stroke-width: 2;
+}
+
+
+/* The stand-in for a canvas card that is dragged out of a kanban: it follows the pointer over the canvas. */
+.ffc-kb-ghost {
+  position: absolute;
+  left: var(--ffc-kb-left);
+  top: var(--ffc-kb-top);
+  z-index: var(--layer-popover);
+  max-width: 20em;
+  padding: var(--size-4-1) var(--size-4-3);
+  overflow: hidden;
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+
+/* The colour picker's panels are core's `canvas-submenu`; ours only lays them out under or over the toolbar. */
+.ffc-mm-pop.is-colors {
+  gap: var(--size-2-2);
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.ffc-mm-submenu {
+  position: static;
+  inset: auto;
+  width: max-content;
+}
+
+/* A wikilink in a mindmap node: the text of its name, as a link; Cmd or Ctrl and click opens it. */
+.ffc-diagram .ffc-mm-link {
+  fill: var(--link-color);
+  text-decoration: underline;
+}
+
+/* Flowcharts: the wider path that takes the clicks on an edge draws nothing. */
+.ffc-diagram .ffc-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: var(--size-4-3);
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.ffc-diagram .pele-edge.ffc-mm-active path:not(.ffc-edge-hit) {
+  stroke: var(--interactive-accent);
+}
+
+.ffc-diagram .pele-edge.ffc-mm-active .pele-marker {
+  fill: var(--interactive-accent);
+}
+
+.ffc-diagram .pele-edge-label {
+  cursor: pointer;
+}
+
+/* The line drawn from a dot to the node it is being joined to. */
+.ffc-connector {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--layer-cover);
+  pointer-events: none;
+}
+
+.ffc-connector line {
+  stroke: var(--interactive-accent);
+  stroke-width: var(--size-2-1);
+  stroke-linecap: round;
+}
+
+/*
+ * While choosing where a signpost leads, the cursor is a crosshair over everything on the canvas. It is forced
+ * because core and the diagram cards each set their own (a grab hand on objects, a pointer on diagram nodes) on
+ * selectors that are hard to match one by one.
+ */
+.canvas-wrapper.ffc-signpost-picking,
+.canvas-wrapper.ffc-signpost-picking * {
+  cursor: crosshair !important;
+}
+
+/* What a click would pick is outlined: an object, or a node inside a diagram card. */
+.ffc-signpost-picking .canvas-node.ffc-signpost-hover .canvas-node-container {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 var(--size-2-1) var(--interactive-accent);
+}
+
+.ffc-signpost-picking .ffc-diagram .pele-node.ffc-signpost-hover :is(rect, circle, ellipse, path, polygon) {
+  stroke: var(--interactive-accent);
+  /* Drawn in the diagram's own units, which no CSS variable measures. */
+  stroke-width: 2.5;
+}
+
+.ffc-context-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  margin-top: var(--size-4-2);
+}
+
+.ffc-context-mark-icon {
+  display: inline-flex;
+}
+
+.ffc-context-mark-icon .svg-icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* A widget node: the view fills the card, and takes presses only while the node is selected. */
+.ffc-widget {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--background-primary);
+  pointer-events: none;
+}
+
+.canvas-node.is-selected .ffc-widget,
+.canvas-node.is-focused .ffc-widget {
+  pointer-events: auto;
+}
+
+.ffc-widget-missing {
+  padding: var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* An HTML file shown in a frame: it fills its tab or canvas card. */
+.ffc-html-view {
+  padding: 0;
+}
+
+.ffc-html-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Pages assume a light page unless they paint their own, so the frame stays light in a dark theme. */
+  color-scheme: light;
+}
+
+.ffc-html-embed {
+  height: 100%;
+}
+
+/* In a canvas card the frame takes presses only while the node is selected, so an unselected node can still be dragged. */
+.canvas-node .ffc-html-frame {
+  pointer-events: none;
+}
+
+.canvas-node.is-selected .ffc-html-frame,
+.canvas-node.is-focused .ffc-html-frame {
+  pointer-events: auto;
+}
+
+/* Handles for a multiple selection: a dot on each selected node, carried onto another to swap their places. */
+.ffc-handles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: calc(var(--layer-cover) - 1);
+}
+
+.ffc-presenting .ffc-handles {
+  display: none;
+}
+
+.ffc-handle {
+  position: absolute;
+  left: var(--ffc-x, 0);
+  top: var(--ffc-y, 0);
+  width: var(--size-4-3);
+  height: var(--size-4-3);
+  transform: translate(-50%, -50%);
+  border: var(--border-width) solid var(--background-primary);
+  border-radius: 50%;
+  background-color: var(--interactive-accent);
+  box-shadow: var(--shadow-s);
+  cursor: grab;
+  pointer-events: auto;
+  /* Without it a touch drag pans the page and the drag is cancelled. */
+  touch-action: none;
+}
+
+.ffc-handle:hover,
+.ffc-handle.is-dragging {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.ffc-handle.is-dragging {
+  cursor: grabbing;
+}
+
+/* The shadow of the node being carried, centred on the pointer. */
+.ffc-handle-ghost {
+  position: absolute;
+  left: var(--ffc-x, 0);
+  top: var(--ffc-y, 0);
+  width: var(--ffc-w);
+  height: var(--ffc-h);
+  transform: translate(-50%, -50%);
+  border: var(--border-width) solid var(--interactive-accent);
+  border-radius: var(--radius-m);
+  background-color: var(--interactive-accent);
+  opacity: 0.3;
+  display: none;
+}
+
+.ffc-handle-ghost.is-shown {
+  display: block;
+}
+
+/* ── Card border: solid is the canvas's own; dashed and none are chosen from the selection menu ── */
+
+/*
+ * Dashed is drawn by a mask over the card's edge rather than `border-style: dashed`, whose dashes and gaps are fixed by
+ * the border's width (about 3px each at 1px) and can't be spaced out. The line takes the colour core gives the border.
+ */
+.canvas-node[data-ffc-border="dashed"] .canvas-node-container,
+.canvas-node[data-ffc-border="none"] .canvas-node-container {
+  border-color: transparent;
+}
+
+.canvas-node[data-ffc-border="dashed"] .canvas-node-container {
+  /* Core's soft shadow draws a faint solid line round the dashes, and no variable has a shadow that falls below only (the negative spread). */
+  box-shadow: 0 1px 1px -0.5px var(--background-modifier-box-shadow);
+  /* The dashes are drawn on the card's edge, where core's 1px border is, so the line is as thick as a solid one. */
+  border-width: 0;
+}
+
+.canvas-node[data-ffc-border="dashed"] .canvas-node-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Core's plain grey border is too light to read as dashes, so uncoloured cards use a stronger one. */
+  background-color: var(--text-faint);
+  /* A 1px line (2px centred on the box's edge, half of it outside), the dashes fitted by card-border.ts. */
+  /* Without the mask (it is set from code) nothing is drawn, rather than a solid fill over the card. */
+  mask: var(--ffc-dash-mask, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat;
+}
+
+.canvas-node[data-ffc-border="dashed"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-border="dashed"].is-focused .canvas-node-container {
+  /* Core's ring round a picked card, outside the dashes, so the selection reads as it does on any card. */
+  box-shadow: var(--shadow-border-accent);
+}
+
+.canvas-node[data-ffc-border="dashed"].is-selected.is-themed .canvas-node-container,
+.canvas-node[data-ffc-border="dashed"].is-focused.is-themed .canvas-node-container {
+  box-shadow: var(--shadow-border-themed);
+}
+
+.canvas-node[data-ffc-border="dashed"].is-themed .canvas-node-container::after {
+  background-color: rgb(var(--canvas-color));
+}
+
+.canvas-node[data-ffc-border="dashed"].is-selected .canvas-node-container::after,
+.canvas-node[data-ffc-border="dashed"].is-focused .canvas-node-container::after {
+  background-color: var(--color-accent);
+}
+
+.canvas-node[data-ffc-border="dashed"].is-selected.is-themed .canvas-node-container::after,
+.canvas-node[data-ffc-border="dashed"].is-focused.is-themed .canvas-node-container::after {
+  background-color: rgb(var(--canvas-color));
+}
+
+/* None keeps the border's space, so the text doesn't move, and only draws it where it shows the card is picked or hovered. */
+.canvas-node[data-ffc-border="none"]:not(.is-selected):not(.is-focused) .canvas-node-container {
+  box-shadow: var(--shadow-stationary);
+}
+
+.canvas-node[data-ffc-border="none"]:hover .canvas-node-container {
+  border-color: var(--background-modifier-border);
+}
+
+.canvas-node[data-ffc-border="none"].is-selected .canvas-node-container,
+.canvas-node[data-ffc-border="none"].is-focused .canvas-node-container {
+  border-color: var(--interactive-accent);
+}
+
+/* ── Edge line ───────────────────────────────────────────────────────────── */
+
+/*
+ * Dashed edges. Core draws the line with `path.canvas-display-path` and scales its width with the zoom, so the dashes
+ * scale the same way and keep their look at any zoom. 8px on, 6px off matches the dashed card border.
+ */
+.canvas-edges g[data-ffc-line="dashed"] path.canvas-display-path {
+  stroke-dasharray: calc(8px * var(--zoom-multiplier)) calc(6px * var(--zoom-multiplier));
+}

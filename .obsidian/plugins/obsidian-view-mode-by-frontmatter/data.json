@@ -1,0 +1,17 @@
+{
+  "debounceTimeout": 300,
+  "ignoreOpenFiles": true,
+  "ignoreForceViewAll": false,
+  "folders": [
+    {
+      "folder": "z_Templates",
+      "viewMode": "obsidianEditingMode: live"
+    }
+  ],
+  "files": [
+    {
+      "filePattern": "",
+      "viewMode": ""
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "runId": "2026-10-17T18-21-16-880_3e7e97",
+  "timestamp": 1792261276880,
+  "querySnapshot": {
+    "id": "gmvcq117o1",
+    "logic": "AND",
+    "children": [
+      {
+        "id": "rmvcq23lw3",
+        "field": "path",
+        "op": "contains",
+        "value": "JGRAY 2026-10-16"
+      },
+      {
+        "id": "rmvcq2i0t4",
+        "field": "path",
+        "op": "contains",
+        "value": "Raw"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "kind": "fm-set",
+      "key": "publish",
+      "value": "",
+      "valueType": "string"
+    }
+  ],
+  "files": [
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Are any Cyberpunk TTRPG books lost media.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Are any Cyberpunk TTRPG books lost media.md",
+      "hashBefore": "b1e4b4bc",
+      "hashAfter": "bdfaff25"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Are any Night City politicians or corporate executives exotics.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Are any Night City politicians or corporate executives exotics.md",
+      "hashBefore": "82f752e7",
+      "hashAfter": "6b4bf168"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Are edgerunners meant to overcome RED's scarcity economy or just survive it.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Are edgerunners meant to overcome RED's scarcity economy or just survive it.md",
+      "hashBefore": "69514265",
+      "hashAfter": "99802cb4"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Are heavy bulletproof shields considered thick cover for the sake of tech weapons.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Are heavy bulletproof shields considered thick cover for the sake of tech weapons.md",
+      "hashBefore": "01977dc5",
+      "hashAfter": "db4f3e2c"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Are there any benchmarks you use to judge when an aspect of technology is ;too sci-fi; for cyberpunk.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Are there any benchmarks you use to judge when an aspect of technology is ;too sci-fi; for cyberpunk.md",
+      "hashBefore": "5e24b525",
+      "hashAfter": "db222d9c"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 2.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 2.md",
+      "hashBefore": "7c8254c6",
+      "hashAfter": "3413be45"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 3.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 3.md",
+      "hashBefore": "92956bef",
+      "hashAfter": "091d700c"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 4.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 4.md",
+      "hashBefore": "7a395dcc",
+      "hashAfter": "51543c97"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 5.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Bad Question 5.md",
+      "hashBefore": "32fd360e",
+      "hashAfter": "5dcce319"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can a Killer Black ICE ambush enemy Black ICE following a Netrunner.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can a Killer Black ICE ambush enemy Black ICE following a Netrunner.md",
+      "hashBefore": "ab971f5f",
+      "hashAfter": "dbf1d8c2"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can cyberware enhancements be installed in ACPAs.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can cyberware enhancements be installed in ACPAs.md",
+      "hashBefore": "21baec06",
+      "hashAfter": "36f7ea3f"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can multiple Techs shorten fabrication time for super luxury builds.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can multiple Techs shorten fabrication time for super luxury builds.md",
+      "hashBefore": "b1e03cbd",
+      "hashAfter": "4db95756"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can players obtain Pyro's incendiary missiles, and what would they cost.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can players obtain Pyro's incendiary missiles, and what would they cost.md",
+      "hashBefore": "a5ce2c02",
+      "hashAfter": "909115e3"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can Power Rebuild ricochets around corners or from behind be evaded.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can Power Rebuild ricochets around corners or from behind be evaded.md",
+      "hashBefore": "c505a359",
+      "hashAfter": "0b4cee68"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can two Techs share one HQ Workbench at the same time.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can two Techs share one HQ Workbench at the same time.md",
+      "hashBefore": "bf590c53",
+      "hashAfter": "d87e7e76"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Can you attach Martial Art style 'special moves' to cyberware or gear.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Can you attach Martial Art style 'special moves' to cyberware or gear.md",
+      "hashBefore": "66d821ef",
+      "hashAfter": "f4f475a0"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Could extra cyberlegs make someone a cybercentaur.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Could extra cyberlegs make someone a cybercentaur.md",
+      "hashBefore": "76ca3a24",
+      "hashAfter": "733fd5cf"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Did Cyberpunk's legends begin as developers' player characters.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Did Cyberpunk's legends begin as developers' player characters.md",
+      "hashBefore": "2ba71fa3",
+      "hashAfter": "cbfc86fe"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Do megacorps use shell companies to operate in regions under different names.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Do megacorps use shell companies to operate in regions under different names.md",
+      "hashBefore": "887f69c5",
+      "hashAfter": "ceb1b0f4"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Do people fear getting trapped in braindance games like Sword Art Online.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Do people fear getting trapped in braindance games like Sword Art Online.md",
+      "hashBefore": "43cd7eff",
+      "hashAfter": "defd9524"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Do Rocklin Skydrivers' cover damage bonus apply to vehicles and human shields.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Do Rocklin Skydrivers' cover damage bonus apply to vehicles and human shields.md",
+      "hashBefore": "9db84555",
+      "hashAfter": "22de78c8"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Do you have any advice on how to make netrunning easier and more fluid to run.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Do you have any advice on how to make netrunning easier and more fluid to run.md",
+      "hashBefore": "cbbc37d5",
+      "hashAfter": "6aedb948"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Do you lose humanity every time you install a skill chip or only for the first installation.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Do you lose humanity every time you install a skill chip or only for the first installation.md",
+      "hashBefore": "9f4f27b7",
+      "hashAfter": "07dd947a"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does Continental Brands sell real luxury food.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does Continental Brands sell real luxury food.md",
+      "hashBefore": "e8541023",
+      "hashAfter": "3c00f8b4"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does JGray currently play any TTRPGs besides Cyberpunk.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does JGray currently play any TTRPGs besides Cyberpunk.md",
+      "hashBefore": "17c7f956",
+      "hashAfter": "17148165"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does JGray have Halloween or October traditions.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does JGray have Halloween or October traditions.md",
+      "hashBefore": "7923d3d1",
+      "hashAfter": "8f680ef0"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does removing cyberware restore the Humanity maximum reduced by it.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does removing cyberware restore the Humanity maximum reduced by it.md",
+      "hashBefore": "7062b07c",
+      "hashAfter": "710233f9"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does RTal weigh in on the Edgerunners anime or is that fully in CDPR's court.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does RTal weigh in on the Edgerunners anime or is that fully in CDPR's court.md",
+      "hashBefore": "5f6b2fe2",
+      "hashAfter": "d21b0621"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Does the Zoo charge extra for complicated exotic designs.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Does the Zoo charge extra for complicated exotic designs.md",
+      "hashBefore": "230881a7",
+      "hashAfter": "f7d240b5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray dropped a cool rule because it required excessive bookkeeping.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray dropped a cool rule because it required excessive bookkeeping.md",
+      "hashBefore": "bc2482c3",
+      "hashAfter": "e4b4aef2"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray ever been unable to make an item or concept work in a TTRPG.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray ever been unable to make an item or concept work in a TTRPG.md",
+      "hashBefore": "5386c3d1",
+      "hashAfter": "222b049a"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray run a game at mercenary power level.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has JGray run a game at mercenary power level.md",
+      "hashBefore": "39910c3a",
+      "hashAfter": "a5f13ead"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has RTal explored more light melee weapons or tools for them.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has RTal explored more light melee weapons or tools for them.md",
+      "hashBefore": "0cf236e4",
+      "hashAfter": "98420024"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has RTG tried marketing CPR at furry cons.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has RTG tried marketing CPR at furry cons.md",
+      "hashBefore": "d6044555",
+      "hashAfter": "ea9a8fce"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Has the RTal Crew gotten a chance to watch Edgerunners Season 2 yet.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Has the RTal Crew gotten a chance to watch Edgerunners Season 2 yet.md",
+      "hashBefore": "f2f85964",
+      "hashAfter": "3c4560f5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How are professional sports leagues divided by gender and cyberware.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How are professional sports leagues divided by gender and cyberware.md",
+      "hashBefore": "d415e40d",
+      "hashAfter": "5a9049c5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How can a GM harden existing mook and lieutenant statblocks.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How can a GM harden existing mook and lieutenant statblocks.md",
+      "hashBefore": "5ebe3566",
+      "hashAfter": "20394999"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How can player decisions matter and create an overarching plot.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How can player decisions matter and create an overarching plot.md",
+      "hashBefore": "bce59948",
+      "hashAfter": "2d3d0b1c"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How common is the red sky effect outside of Night City.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How common is the red sky effect outside of Night City.md",
+      "hashBefore": "925010a2",
+      "hashAfter": "f3e57a8b"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How did you first get to know about the Cyberpunk RPGs.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How did you first get to know about the Cyberpunk RPGs.md",
+      "hashBefore": "15998fed",
+      "hashAfter": "20f8e0ba"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How do people react to someone with a Beta linear frame.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How do people react to someone with a Beta linear frame.md",
+      "hashBefore": "3bce0e9b",
+      "hashAfter": "4d3a2c4e"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How does cyberpsychosis affect people who already see themselves as outside humanity.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How does cyberpsychosis affect people who already see themselves as outside humanity.md",
+      "hashBefore": "992ab529",
+      "hashAfter": "b7e5d5a0"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How does Initiative work when encountering an enemy Netrunner.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How does Initiative work when encountering an enemy Netrunner.md",
+      "hashBefore": "ce2244eb",
+      "hashAfter": "8a439ef6"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How does sanctioned martial arts competition work in the Time of the RED.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How does sanctioned martial arts competition work in the Time of the RED.md",
+      "hashBefore": "f9e0d9ed",
+      "hashAfter": "65dbe154"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/How far do you feel exotic cosmetic augmentations can go before gang bosses stop taking an edgerunner seriously.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/How far do you feel exotic cosmetic augmentations can go before gang bosses stop taking an edgerunner seriously.md",
+      "hashBefore": "43340db8",
+      "hashAfter": "9fc48369"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is NorCal or any other Pacifica Confederation member at war in 2045.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is NorCal or any other Pacifica Confederation member at war in 2045.md",
+      "hashBefore": "a788946b",
+      "hashAfter": "1cec4a4e"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is older-edition technology still canon if it has not been re-released.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is older-edition technology still canon if it has not been re-released.md",
+      "hashBefore": "9aeaa7da",
+      "hashAfter": "bdf39f7d"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is requiring a higher roll to dodge an explosion intentional.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is requiring a higher roll to dodge an explosion intentional.md",
+      "hashBefore": "ddfef081",
+      "hashAfter": "5b3a55a6"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is RTal involved with Weirdco's Cyberpunk TCG, and could it include RED.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is RTal involved with Weirdco's Cyberpunk TCG, and could it include RED.md",
+      "hashBefore": "2e5ba3a1",
+      "hashAfter": "005a2c7a"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is Segotari the only gamingcorp.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is Segotari the only gamingcorp.md",
+      "hashBefore": "23184225",
+      "hashAfter": "bfceeac2"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Is there elitism between Zoo package clients and people with only bodysculpts.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Is there elitism between Zoo package clients and people with only bodysculpts.md",
+      "hashBefore": "00366954",
+      "hashAfter": "4237e8b7"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/So what happened to the sea mines by the 2070’s; They ever fix that.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/So what happened to the sea mines by the 2070’s; They ever fix that.md",
+      "hashBefore": "a7648abc",
+      "hashAfter": "43f31ff0"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What are good ways to maintain a consistent feel while worldbuilding.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What are good ways to maintain a consistent feel while worldbuilding.md",
+      "hashBefore": "33b58497",
+      "hashAfter": "33dacd50"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What are Night City's 2070s temperatures, and how do residents cope with heat.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What are Night City's 2070s temperatures, and how do residents cope with heat.md",
+      "hashBefore": "2bb57b5c",
+      "hashAfter": "b65d8c47"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What are the general public opinions of exotics in the time of the Red.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What are the general public opinions of exotics in the time of the Red.md",
+      "hashBefore": "a46d9778",
+      "hashAfter": "55602929"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What design element or product was the hardest to finalize for RED and why.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What design element or product was the hardest to finalize for RED and why.md",
+      "hashBefore": "fa34e77d",
+      "hashAfter": "4cc2093a"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What else is known about boxing and Cyberweight competition.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What else is known about boxing and Cyberweight competition.md",
+      "hashBefore": "90d8a6a3",
+      "hashAfter": "ec72cddc"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What is one aspect you think the video game improved over the table top version.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What is one aspect you think the video game improved over the table top version.md",
+      "hashBefore": "ef85ac63",
+      "hashAfter": "cbdb1f9a"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What is your favourite non RTAL ttrpg expansion book design;themewise.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What is your favourite non RTAL ttrpg expansion book design;themewise.md",
+      "hashBefore": "b72b8159",
+      "hashAfter": "d167fc66"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What kinds of experts does RTal consult during research.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What kinds of experts does RTal consult during research.md",
+      "hashBefore": "23209997",
+      "hashAfter": "39deff48"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What miniatures and battle maps does RTal recommend for Cyberpunk.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What miniatures and battle maps does RTal recommend for Cyberpunk.md",
+      "hashBefore": "9a03433f",
+      "hashAfter": "62610196"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What movie scenes would you say would be good to make gigs or jobs.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What movie scenes would you say would be good to make gigs or jobs.md",
+      "hashBefore": "7ab75a6c",
+      "hashAfter": "a9fa64bb"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What Nomad Vehicle Upgrade would JGray want IRL.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What Nomad Vehicle Upgrade would JGray want IRL.md",
+      "hashBefore": "21174f74",
+      "hashAfter": "d94ad939"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What non-cyberpunk material inspires Cyberpunk games.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What non-cyberpunk material inspires Cyberpunk games.md",
+      "hashBefore": "c8346cb1",
+      "hashAfter": "c798fdda"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What's a go-to inspiration for writing gigs and missions for Cyberpunk.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What's a go-to inspiration for writing gigs and missions for Cyberpunk.md",
+      "hashBefore": "8fca8e06",
+      "hashAfter": "28eb01f5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What's a good SP for a 'poor quality' vehicle chassis.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What's a good SP for a 'poor quality' vehicle chassis.md",
+      "hashBefore": "d04ef432",
+      "hashAfter": "6078c405"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/What's good advice for a new GM (repeat).md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/What's good advice for a new GM (repeat).md",
+      "hashBefore": "3a9e9644",
+      "hashAfter": "a2619f89"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/When you cook, is there a recipe;dish you return to regularly; if yes, what is it and why.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/When you cook, is there a recipe;dish you return to regularly; if yes, what is it and why.md",
+      "hashBefore": "8451ef54",
+      "hashAfter": "2ff3ada5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which cyberware should a GM disable with EMP effects.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which cyberware should a GM disable with EMP effects.md",
+      "hashBefore": "9b3bc615",
+      "hashAfter": "fdcdc876"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which district would the Exotic Furcon of Night City be held.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which district would the Exotic Furcon of Night City be held.md",
+      "hashBefore": "6681932e",
+      "hashAfter": "1f99d6d7"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which features or mechanics are underutilized or less well known.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which features or mechanics are underutilized or less well known.md",
+      "hashBefore": "eb69d245",
+      "hashAfter": "140a1d82"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which features or mechanics proved more popular than expected.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which features or mechanics proved more popular than expected.md",
+      "hashBefore": "fd97a0b2",
+      "hashAfter": "241951c5"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which official characters would be most or least pleasant to play.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which official characters would be most or least pleasant to play.md",
+      "hashBefore": "b4cd573d",
+      "hashAfter": "2fbac7fc"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Which RED gang do you think is underrated or underutilized.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Which RED gang do you think is underrated or underutilized.md",
+      "hashBefore": "e3241d28",
+      "hashAfter": "a09e3ca3"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Who is the third major European weapons corporation besides Sternmeyer and Rheinmetal.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Who is the third major European weapons corporation besides Sternmeyer and Rheinmetal.md",
+      "hashBefore": "356e83bb",
+      "hashAfter": "51b57eb8"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Why are 2077's healing drugs absent from the Edgerunners Mission Kit.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Why are 2077's healing drugs absent from the Edgerunners Mission Kit.md",
+      "hashBefore": "83e58966",
+      "hashAfter": "efdd026f"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Why do the Long Barrel Shotgun DVs increase, decrease, then increase.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Why do the Long Barrel Shotgun DVs increase, decrease, then increase.md",
+      "hashBefore": "c86a52db",
+      "hashAfter": "a8d6ffda"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Why does RED cyberware work immediately after installation when 2020 had a surgical recovery period.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Why does RED cyberware work immediately after installation when 2020 had a surgical recovery period.md",
+      "hashBefore": "cb3e2097",
+      "hashAfter": "27ca6a70"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Why does RTal give away so much material in free DLCs.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Why does RTal give away so much material in free DLCs.md",
+      "hashBefore": "a0b18490",
+      "hashAfter": "2c7ddf1d"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Why is losing a Turn to a Spinal Injury acceptable compared with 2020's Stun.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Why is losing a Turn to a Spinal Injury acceptable compared with 2020's Stun.md",
+      "hashBefore": "2d5cd154",
+      "hashAfter": "5257cb1b"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Will RTal consolidate AMA and Mayor's Desk rulings into an official index.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Will RTal consolidate AMA and Mayor's Desk rulings into an official index.md",
+      "hashBefore": "045d77de",
+      "hashAfter": "4abf5368"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Will the Laser weapons from 2020 ever make their way to Red.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Will the Laser weapons from 2020 ever make their way to Red.md",
+      "hashBefore": "15376fba",
+      "hashAfter": "bd549905"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Will there be a second CEMK or other 2077 books.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Will there be a second CEMK or other 2077 books.md",
+      "hashBefore": "a7c4e5ad",
+      "hashAfter": "a49771f2"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Will there be more cyberware enhancements beyond those in CEMK.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Will there be more cyberware enhancements beyond those in CEMK.md",
+      "hashBefore": "a3e8c478",
+      "hashAfter": "9b1cbf9d"
+    },
+    {
+      "path": "FAQs/Discord/Raw Questions/JGray 2026-10-16/Would you happen to know how directly the Segotari Discovery Zone takes its inspiration from the real life chain.md",
+      "backupPath": ".obsidian/plugins/mass-editor/backups/2026-10-17T18-21-16-880_3e7e97/files/FAQs/Discord/Raw Questions/JGray 2026-10-16/Would you happen to know how directly the Segotari Discovery Zone takes its inspiration from the real life chain.md",
+      "hashBefore": "2a635376",
+      "hashAfter": "a2a678bf"
+    }
+  ]
+}
