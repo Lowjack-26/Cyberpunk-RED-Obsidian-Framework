@@ -47,3 +47,6 @@ Credits.md
 /.obsidian/plugins/obsidian-charts/
 /.obsidian/plugins/obsidian-view-mode-by-frontmatter/
 /.obsidian/plugins/supercharged-links-obsidian/
+
+# Local Mass Editor backup history
+/.obsidian/plugins/mass-editor/backups/
