@@ -50,3 +50,6 @@ Credits.md
 
 # Local Mass Editor backup history
 /.obsidian/plugins/mass-editor/backups/
+
+# Local Obsidian workspace layout
+/.obsidian/workspace.json
