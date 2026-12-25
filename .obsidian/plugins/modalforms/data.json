@@ -115,6 +115,714 @@
     },
     {
       "title": "New Location",
+      "name": "new-generic-location",
+      "fields": [
+        {
+          "name": "PlaceName",
+          "label": "Name",
+          "description": "Name for this location?",
+          "isRequired": true,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "SelectLocationUse",
+          "label": "What's this area's function?",
+          "description": "See Location Structure. Can use multiple categories or free enter.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Medical",
+              "Bars-Clubs",
+              "Shop",
+              "Security",
+              "Business",
+              "Brothels-Strip Clubs",
+              "Casinos",
+              "Braindance",
+              "Racing",
+              "Industrial",
+              "Transportation"
+            ],
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "Source",
+          "label": "Source",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterDescription",
+          "label": "Description",
+          "description": "Add any description you'd like pre-loaded in the note.",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        }
+      ],
+      "version": "1"
+    },
+    {
+      "title": "New Character",
+      "name": "new-character",
+      "fields": [
+        {
+          "name": "Name",
+          "label": "Name",
+          "description": "",
+          "isRequired": true,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "CharType",
+          "label": "Character Type",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "select",
+            "source": "fixed",
+            "options": [
+              {
+                "value": "PC",
+                "label": "Player Character"
+              },
+              {
+                "value": "NPC",
+                "label": "NPC"
+              },
+              {
+                "value": "Everyday",
+                "label": "Everyday"
+              },
+              {
+                "value": "Mook",
+                "label": "Mook"
+              },
+              {
+                "value": "Hardened Mook",
+                "label": "Hardened Mook"
+              },
+              {
+                "value": "LT",
+                "label": "LT"
+              },
+              {
+                "value": "Hardened LT",
+                "label": "Hardened LT"
+              },
+              {
+                "value": "Miniboss",
+                "label": "Miniboss"
+              },
+              {
+                "value": "Hardened Miniboss",
+                "label": "Hardened Miniboss"
+              },
+              {
+                "value": "Boss",
+                "label": "Boss"
+              },
+              {
+                "value": "Hardened Boss",
+                "label": "Hardened Boss"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Age",
+          "label": "Age",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "Gender",
+          "label": "Gender",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Male",
+              "Female",
+              "Nonbinary"
+            ],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
+          "name": "CharRole",
+          "label": "Role Ranks",
+          "description": "List as \"Role #\", one string. Enter multiple roles separately.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
+          "name": "LocatedIn",
+          "label": "Located In",
+          "description": "Where is this character located? Keep it to their MAIN location (residence/work).",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()",
+            "allowUnknownValues": false,
+            "multi_select_options": []
+          }
+        },
+        {
+          "name": "AssociatedGroups",
+          "label": "Associated Groups",
+          "description": "What groups is this character a member of or associated with?",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()",
+            "allowUnknownValues": true,
+            "multi_select_options": []
+          }
+        },
+        {
+          "name": "Source",
+          "label": "Source",
+          "description": "Enter \"Book Abbreviation pg#\", i.e. \"Core pg17\" or \"DGD pg92\". If homebrew, leave blank or give the name of the homebrew/campaign.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
+          "name": "boolStatblock",
+          "label": "Build statblock?",
+          "description": "Display advanced options for the Fantasy Stablock plugin",
+          "isRequired": false,
+          "input": {
+            "type": "toggle",
+            "hidden": false
+          }
+        },
+        {
+          "name": "selectLayout",
+          "label": "Statblock Layout",
+          "description": "Select which Fantasy Statblocks layout to be used in the character sheet (this can be changed later)",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "select",
+            "source": "fixed",
+            "options": [
+              {
+                "value": "simple",
+                "label": "Simple"
+              },
+              {
+                "value": "full",
+                "label": "Full"
+              }
+            ]
+          }
+        },
+        {
+          "name": "combatNumber",
+          "label": "Combat Number",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "isExactly",
+            "value": "simple"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statInitiative",
+          "label": "Initiative",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "isExactly",
+            "value": "simple"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statINT",
+          "label": "Intelligence Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statREF",
+          "label": "Reflex Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statBOD",
+          "label": "Body Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statDEX",
+          "label": "Dexterity Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statTECH",
+          "label": "Tech Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statCOOL",
+          "label": "Cool Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "contains",
+            "value": "l"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statWILL",
+          "label": "Willpower Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "startsWith",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statLUCK",
+          "label": "Luck Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "isExactly",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statMOVE",
+          "label": "Move Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "contains",
+            "value": "l"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "statEMP",
+          "label": "Empathy Stat",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "selectLayout",
+            "type": "isExactly",
+            "value": "full"
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "HP",
+          "label": "Hitpoints",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "Wounded",
+          "label": "Seriously Wounded",
+          "description": "The seriously wounded threshold",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "DeathSave",
+          "label": "Death Save",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "Reputation",
+          "label": "Reputation",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "charSkills",
+          "label": "Important Skills",
+          "description": "List out important skill bases comma separated (\"Accounting 6, Bureaucracy 9, Riding 3\")",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "boolGear",
+          "label": "Add weapons and armor?",
+          "description": "Add weapons/armor to statblock",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "toggle",
+            "hidden": false
+          }
+        },
+        {
+          "name": "charCyberware",
+          "label": "Cyberware",
+          "description": "List installed cyberware, comma separated.",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "charGear",
+          "label": "Gear",
+          "description": "List out gear and carried items, comma separated",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon1",
+          "label": "Weapon/Attack 1",
+          "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon1DMG",
+          "label": "Weapon 1 Damage",
+          "description": "Xd6",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "weapon1",
+            "type": "isSet"
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon2",
+          "label": "Weapon/Attack 2",
+          "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "weapon1DMG",
+            "type": "isSet"
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon2DMG",
+          "label": "Weapon 2 Damage",
+          "description": "Xd6",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "weapon2",
+            "type": "isSet"
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon3",
+          "label": "Weapon/Attack 3",
+          "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "weapon2DMG",
+            "type": "isSet"
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "weapon3DMG",
+          "label": "Weapon 3 Damage",
+          "description": "Xd6",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "weapon3",
+            "type": "isSet"
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "armorBody",
+          "label": "Body armor",
+          "description": "What kind?",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "armorBodySP",
+          "label": "Body armor SP",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "armorHead",
+          "label": "Head armor",
+          "description": "What kind?",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "armorHeadSP",
+          "label": "Head armor SP",
+          "description": "",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolGear",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterNotes",
+          "label": "Notes",
+          "description": "Notes that'll appear on their statblock. Useful for modifiers (\"+1 to Aimed Shot from Targeting Scope\"), behaviors, or Role Ability ranks.",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "boolStatblock",
+            "type": "boolean",
+            "value": true
+          },
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        }
+      ],
+      "version": "1"
+    },
+    {
+      "title": "New Location",
       "name": "new-location",
       "fields": [
         {
@@ -131,7 +839,7 @@
           "name": "SelectLocationContainer",
           "label": "Where is this location?",
           "description": "Use the most direct parent location. For instance, \"Megabuilding H10\" is in Watson, not Night City.",
-          "isRequired": true,
+          "isRequired": false,
           "input": {
             "type": "dataview",
             "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
@@ -272,8 +980,371 @@
       "version": "1"
     },
     {
-      "title": "New Character",
-      "name": "new-character",
+      "title": "New NCART Location",
+      "name": "new-ncart-location",
+      "fields": [
+        {
+          "name": "PlaceName",
+          "label": "Name",
+          "description": "Name for this location?",
+          "isRequired": true,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "SelectLocationContainer",
+          "label": "Where is this NCART Station?",
+          "description": "Use the most direct parent location. For instance, \"Megabuilding H10\" is in Watson, not Night City.",
+          "isRequired": true,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "selectLocationType",
+          "label": "What location type is this?",
+          "description": "Usually a standalone Building or a Place inside of another building.",
+          "isRequired": true,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Area",
+              "Building",
+              "Place"
+            ],
+            "allowUnknownValues": false
+          }
+        },
+        {
+          "name": "ncartLine",
+          "label": "What NCART line is this station on?",
+          "description": "Multiple allowed (for hubs)",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Red",
+              "Green",
+              "Blue",
+              "Orange",
+              "Black",
+              "Exec Monorail"
+            ],
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "ncartConnections",
+          "label": "What are the adjacent/connected stations?",
+          "description": "It doesn't matter if it's on multiple lines; list all direct/next stops.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location/NCART').file.name.distinct().array().sort()",
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "SelectLocationOwnerGroup",
+          "label": "Does a corp, gang, or other group (besides NCART) own or run this station?",
+          "description": "EX: \"The Avengers\" operate Stark Tower. Leave blank if independent or not specifically affiliated.",
+          "isRequired": false,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "SelectLocationOwner",
+          "label": "Does a specific person run, manage, or own this station?",
+          "description": "Ex: \"Tony Stark\" owns Stark Tower. Leave blank if no one specific",
+          "isRequired": false,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('(\"Worlds\" and #Character) and !#Generic').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "SecurityIntensity",
+          "label": "Security Intensity",
+          "description": "What's the level of security provided?",
+          "isRequired": false,
+          "input": {
+            "type": "select",
+            "source": "fixed",
+            "options": [
+              {
+                "value": "Light",
+                "label": "Light"
+              },
+              {
+                "value": "Hardened Light",
+                "label": "Hardened Light"
+              },
+              {
+                "value": "Medium",
+                "label": "Medium"
+              },
+              {
+                "value": "Hardened Medium",
+                "label": "Hardened Medium"
+              },
+              {
+                "value": "Heavy",
+                "label": "Heavy"
+              },
+              {
+                "value": "Hardened Heavy",
+                "label": "Hardened Heavy"
+              }
+            ]
+          }
+        },
+        {
+          "name": "SelectSecurity",
+          "label": "Security Provider",
+          "description": "Who provides security for this station?",
+          "isRequired": false,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "SecurityCode",
+          "label": "Security Code",
+          "description": "What's the general Security Code for this location?",
+          "isRequired": false,
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "UtilityCode",
+          "label": "Utility Code",
+          "description": "What's the general Utility Code for this location?",
+          "isRequired": false,
+          "input": {
+            "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "Source",
+          "label": "Source",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterDescription",
+          "label": "Description",
+          "description": "Add any description you'd like pre-loaded in the note.",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        }
+      ],
+      "version": "1"
+    },
+    {
+      "title": "New Organization",
+      "name": "new-organization",
+      "fields": [
+        {
+          "name": "OrgName",
+          "label": "Name",
+          "description": "Name for this organization?",
+          "isRequired": true,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterAliases",
+          "label": "Aliases",
+          "description": "What other names does this group go by?",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "SelectOrgType",
+          "label": "What kind of organization is this?",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "select",
+            "source": "fixed",
+            "options": [
+              {
+                "value": "Gang",
+                "label": "Gang"
+              },
+              {
+                "value": "Corporation",
+                "label": "Corp"
+              },
+              {
+                "value": "CrimeGroup",
+                "label": "Organized Crime"
+              },
+              {
+                "value": "Government",
+                "label": "Government"
+              },
+              {
+                "value": "Nomad",
+                "label": "Nomad"
+              },
+              {
+                "value": "Group",
+                "label": "Other Group"
+              }
+            ]
+          }
+        },
+        {
+          "name": "SelectOrgActivities",
+          "label": "What does this organization do?",
+          "description": "List primary activities",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Security",
+              "Mercenary",
+              "Smuggling",
+              "Extortion",
+              "Partying",
+              "Petty Theft",
+              "Scavving",
+              "Racing",
+              "Drugs",
+              "Random Violence",
+              "Targeted Violence",
+              "Megaviolence",
+              "Terrorism",
+              "Espionage",
+              "Sex Work",
+              "Gambling",
+              "Courier",
+              "Hanging Out",
+              "Protection",
+              "Survival",
+              "Pranking",
+              "Vigilante Justice",
+              "Blackmail",
+              "Bloodsport",
+              "Mutual Aid",
+              "Piracy",
+              "Counterfeiting",
+              "Money Laundering",
+              "Embezzlement",
+              "Construction",
+              "Energy",
+              "Finance",
+              "Cybernetics",
+              "Electronics",
+              "Agribusiness",
+              "Communications",
+              "Military Industrial",
+              "Food",
+              "Transportation",
+              "Logistics",
+              "Medical",
+              "Robotics",
+              "Matrix"
+            ],
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "SelectOrgLeader",
+          "label": "Who runs this organization?",
+          "description": "If the leader is EXPLICITLY unknown, write \"Unknown.\" If no specific leader, leave blank.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Character').file.name.distinct().array().sort()",
+            "allowUnknownValues": true
+          }
+        },
+        {
+          "name": "SelectOrgPartOf",
+          "label": "Is this organization part of another one?",
+          "description": "List the larger, \"parent\" group it's part of, otherwise leave blank.",
+          "isRequired": false,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "SelectHQLocation",
+          "label": "Where is this organization's HQ?",
+          "description": "Use the primary location. If the HQ is unknown, list \"Unknown.\" If there isn't one, enter \"None.\"",
+          "isRequired": true,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "SelectOperatingArea",
+          "label": "Where does this organization operate?",
+          "description": "NOT for locations owned/operated; should be hangouts (gangs) or general area of operations (usually neighborhoods/districts/cities).",
+          "isRequired": true,
+          "input": {
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "Source",
+          "label": "Source",
+          "description": "",
+          "isRequired": false,
+          "input": {
+            "type": "text",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterDescription",
+          "label": "Description",
+          "description": "Add any description you'd like pre-loaded in the note.",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        }
+      ],
+      "version": "1"
+    },
+    {
+      "title": "New Mook",
+      "name": "new-mook",
       "fields": [
         {
           "name": "Name",
@@ -294,8 +1365,7 @@
             "type": "multiselect",
             "source": "fixed",
             "multi_select_options": [],
-            "allowUnknownValues": true,
-            "query": ""
+            "allowUnknownValues": true
           }
         },
         {
@@ -307,10 +1377,6 @@
             "type": "select",
             "source": "fixed",
             "options": [
-              {
-                "value": "PC",
-                "label": "Player Character"
-              },
               {
                 "value": "Mook",
                 "label": "Mook"
@@ -324,7 +1390,7 @@
                 "label": "LT"
               },
               {
-                "value": "LT",
+                "value": "Hardened LT",
                 "label": "Hardened LT"
               },
               {
@@ -347,40 +1413,15 @@
           }
         },
         {
-          "name": "Age",
-          "label": "Age",
-          "description": "",
-          "isRequired": false,
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "Gender",
-          "label": "Gender",
-          "description": "",
-          "isRequired": false,
-          "input": {
-            "type": "multiselect",
-            "source": "fixed",
-            "multi_select_options": [
-              "Male",
-              "Female",
-              "Nonbinary"
-            ],
-            "allowUnknownValues": true,
-            "query": ""
-          }
-        },
-        {
           "name": "LocatedIn",
           "label": "Located In",
           "description": "Where is this character located? Keep it to their MAIN location (residence/work).",
           "isRequired": false,
           "input": {
-            "type": "dataview",
-            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()",
+            "allowUnknownValues": false
           }
         },
         {
@@ -389,8 +1430,10 @@
           "description": "What groups is this character a member of or associated with?",
           "isRequired": false,
           "input": {
-            "type": "dataview",
-            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()"
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()",
+            "allowUnknownValues": false
           }
         },
         {
@@ -402,75 +1445,24 @@
             "type": "multiselect",
             "source": "fixed",
             "multi_select_options": [],
-            "allowUnknownValues": true,
-            "query": ""
+            "allowUnknownValues": true
           }
         },
         {
-          "name": "boolStatblock",
-          "label": "Build statblock?",
-          "description": "Display advanced options for the Fantasy Stablock plugin",
-          "isRequired": false,
-          "input": {
-            "type": "toggle",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statINT",
-          "label": "Intelligence Stat",
+          "name": "combatNumber",
+          "label": "Combat Number",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
           }
         },
         {
-          "name": "statREF",
-          "label": "Reflex Stat",
+          "name": "statInitiative",
+          "label": "Initiative",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statDEX",
-          "label": "Dexterity Stat",
-          "description": "",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statTECH",
-          "label": "Tech Stat",
-          "description": "",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
@@ -478,89 +1470,19 @@
         },
         {
           "name": "statCOOL",
-          "label": "Cool Stat",
+          "label": "COOL Stat",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
           }
         },
         {
-          "name": "statWILL",
-          "label": "Willpower Stat",
-          "description": "",
+          "name": "statMOV",
+          "label": "MOVE Stat",
+          "description": "Include any cyberware modifiers",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statLUCK",
-          "label": "Luck Stat",
-          "description": "",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statMOVE",
-          "label": "Move Stat",
-          "description": "",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "statEMP",
-          "label": "Empathy Stat",
-          "description": "",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "combatNumber",
-          "label": "Combat Number",
-          "description": "For NPCs",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
@@ -571,26 +1493,6 @@
           "label": "Hitpoints",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "input": {
-            "type": "number",
-            "hidden": false
-          }
-        },
-        {
-          "name": "Wounded",
-          "label": "Seriously Wounded",
-          "description": "The seriously wounded threshold",
-          "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
@@ -599,13 +1501,8 @@
         {
           "name": "DeathSave",
           "label": "Death Save",
-          "description": "The seriously wounded threshold",
+          "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
@@ -615,31 +1512,40 @@
           "name": "Reputation",
           "label": "Reputation",
           "description": "",
-          "input": {
-            "type": "number",
-            "allowUnknownValues": false,
-            "hidden": false
-          },
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
-          },
-          "isRequired": false
-        },
-        {
-          "name": "boolGear",
-          "label": "Add weapons and armor?",
-          "description": "Add weapons/armor to statblock",
           "isRequired": false,
           "input": {
-            "type": "toggle",
+            "type": "number",
             "hidden": false
-          },
-          "condition": {
-            "dependencyName": "boolStatblock",
-            "type": "boolean",
-            "value": true
+          }
+        },
+        {
+          "name": "charSkills",
+          "label": "Important Skills",
+          "description": "List out important skill bases comma separated (\"Accounting 6, Bureaucracy 9, Riding 3\")",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "charGear",
+          "label": "Gear",
+          "description": "List out gear and carried items, comma separated",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "charCyberware",
+          "label": "Cyberware",
+          "description": "List installed cyberware, comma separated.",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
           }
         },
         {
@@ -647,11 +1553,6 @@
           "label": "Weapon/Attack 1",
           "description": "Enter the name of the weapon or attack (i.e \"EQ Shotgun\" or \"Brawling\")",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "text",
             "hidden": false
@@ -662,11 +1563,6 @@
           "label": "Weapon 1 Damage",
           "description": "Xd6",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "text",
             "hidden": false
@@ -692,8 +1588,8 @@
           "description": "Xd6",
           "isRequired": false,
           "condition": {
-            "type": "isSet",
-            "dependencyName": "weapon1"
+            "dependencyName": "weapon1",
+            "type": "isSet"
           },
           "input": {
             "type": "text",
@@ -731,13 +1627,8 @@
         {
           "name": "armorBody",
           "label": "Body armor",
-          "description": "",
+          "description": "What kind?",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "text",
             "hidden": false
@@ -748,11 +1639,6 @@
           "label": "Body armor SP",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "number",
             "hidden": false
@@ -761,13 +1647,8 @@
         {
           "name": "armorHead",
           "label": "Head armor",
-          "description": "",
+          "description": "What kind?",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": true
-          },
           "input": {
             "type": "text",
             "hidden": false
@@ -778,13 +1659,28 @@
           "label": "Head armor SP",
           "description": "",
           "isRequired": false,
-          "condition": {
-            "dependencyName": "boolGear",
-            "type": "boolean",
-            "value": false
-          },
           "input": {
             "type": "number",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterDescription",
+          "label": "Description",
+          "description": "Narrative description that'll appear outside their statblock",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
+            "hidden": false
+          }
+        },
+        {
+          "name": "EnterNotes",
+          "label": "Notes",
+          "description": "Notes that'll appear on their statblock. Useful for modifiers (\"+1 to Aimed Shot from Targeting Scope\"), behaviors, or Role Ability ranks.",
+          "isRequired": false,
+          "input": {
+            "type": "textarea",
             "hidden": false
           }
         }

@@ -1,3 +1,19 @@
+---
+aliases: []
+tags:
+  - Location
+locatedIn:
+locationType:
+locationUse: []
+locationOwner: []
+SecurityProvider: []
+SecurityCode:
+UtilityCode:
+image:
+imageToken: z_Assets/Icons/position-marker.svg
+Source: []
+---
+
 > [!caption | right wsmall]
 > `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
@@ -10,13 +26,13 @@
 >> - [I] **Source:** `=this.Source`
 
 # Description
-
 {{description}}
 
-# Points of Interest
-
-![[Locations.base]]
+# Locations
+![[Locations.base#Located Here (All)]]
 
 # People
+![[Characters.base#Located Here]]
 
-![[Characters.base]]
+# Organizations 
+![[Organizations.base#Associated]]

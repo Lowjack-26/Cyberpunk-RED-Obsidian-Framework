@@ -1,99 +1,44 @@
 ---
-aliases:
+aliases: []
 tags:
   - Location/Building
+locatedIn: "[[Worlds/Test World/Locations/Area/Test Area|Test Area]]"
 locationType: Building
-locatedIn: "[[Test Area 1]]"
 locationUse:
+  - Medical
 locationOwner:
-  - 
-SecurityCode:
+  - "[[Test Gang]]"
+  - "[[Test Gangboss]]"
 SecurityProvider:
-  - 
-  - 
-UtilityCode:
+  - "[[Test Gang]]"
+  - Hardened Medium
+SecurityCode: 9
+UtilityCode: 1
+image:
+imageToken: z_Assets/Icons/hospital.svg
 Source:
-imageToken:
+  - Test
 ---
-%% Banner image %%
 
-%% Infobox %%
-> [!caption | right] 
-> ![[z_Assets/Icons/modern-city.svg | wsmall]]
-> Caption for token image 
+> [!caption | right wsmall]
+> `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [E] **Type:** `=this.locationUse` 
+>> - [E] **Use:** `=this.locationUse`
 >> - [@] **Owner:** `=this.locationOwner`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
->> - [I] **Source:** `=this.Source` 
-
----
+>> - [I] **Source:** `=this.Source`
 
 # Description
-Insert description here
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-# Points of Interest
-![[Locations.base]]
+# Locations
+![[Locations.base#Located Here (All)]]
 
 # People
-```base
-filters:
-  and:
-    - file.hasTag("Category/Character")
-    - '!file.tags.contains("Homebrew")'
-    - '!locationType.contains("Generic")'
-formulas:
-  LinkedDirectly: |
-    list(locatedIn).contains(this) 
-  LinkedbyPlace: |
-    list(locatedIn).filter(
-        file(value) && 
-        list(file(value).properties.locatedIn).contains(this))
-        .length > 0
-properties:
-  file.name:
-    displayName: Name
-  note.charOrg:
-    displayName: Affiliation
-  note.charRole:
-    displayName: Role
-  note.locatedIn:
-    displayName: Location
-views:
-  - type: cards
-    name: Everyone - Cards
-    filters:
-      and:
-        - file.inFolder("World/")
-        - or:
-            - formula.LinkedDirectly
-            - formula.LinkedbyPlace
-    order:
-      - file.name
-      - locatedIn
-      - charRole
-      - formula.LinkedbyPlace
-      - formula.LinkedDirectly
-    image: note.imageToken
-    imageAspectRatio: 1
-    cardSize: 150
-    imageFit: contain
-  - type: table
-    name: Everyone - Table
-    filters:
-      and:
-        - file.inFolder("World")
-        - or:
-            - formula.LinkedDirectly
-            - formula.LinkedbyPlace
-    order:
-      - file.name
-      - locatedIn
-      - charRole
+![[Characters.base#Located Here]]
 
-```
-
-
+# Organizations 
+![[Organizations.base#Associated]]

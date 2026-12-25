@@ -10,17 +10,6 @@ associatedGroup:
 image: z_Assets/icons/Person.svg
 imageToken: z_Assets/icons/Person.svg
 Source:
-StatsLine1:
-StatsLine2:
-CombatNumber:
-charReputation: 
-HitPoints: 
-SeriouslyWounded: 
-DeathSave: 
-charBodyArmor:
-charBodySP:
-charHeadArmor:
-charHeadSP:
 ---
 
 %% 
@@ -33,7 +22,7 @@ Statsline 2: WILL LUCK MOVE BODY EMP
 >
 > > [!blank|text-center]
 > > `VIEW[!\[\[{imageToken}| cover hsmall\]\]][text(renderMarkdown)]`
-> > `VIEW[\[\[{image}|Show to Players\]\]][text(renderMarkdown)]` ([Art Credit]())
+> > `VIEW[\[\[{image}|Full Art\]\]][text(renderMarkdown)]` ([Credit](https://www.artstation.com))
 >
 > ###### Basic Information
 > Type |  Stat |
@@ -47,42 +36,54 @@ Statsline 2: WILL LUCK MOVE BODY EMP
 ## Summary
 Lorem Ipsum
 
-## Background
-
 <div style="clear: both;"></div>
 
-## Associated Places 
+## Places 
 ![[Locations.base#Associated]]
 
 ## Organizations
 ![[Organizations.base#Associated]]
 
-## Associated People 
+## People 
 ![[Characters.base#Associated]]
 
 ## Statblock
+%% 
+Statsline 1: INT REF DEX TECH COOL
+Statsline 2: WILL LUCK MOVE BODY EMP
+
+Skills, gear, and cyberware must be formatted as:
+skills:
+- name: Important Skills
+  desc: (Plaintext list of skills)
+cyberware:
+- name: Cyberware
+  desc: (list cyberware)
+gear:
+- name: Gear
+  desc: (list gear)
+%% 
+
 ```statblock
 layout: Cyberpunk RED Full
-note: "filepath here"
-name:
-Weapon1: Brawling (ROF2)
-Weapon1Dmg: 2d6
-Weapon2: Heavy Pistol (ROF2)
-Weapon2Dmg: 3d6
-ArmorBody: Kevlar
-ArmorHead: Kevlar
-ArmorBodySP: 7
-ArmorHeadSP: 7
+note: 
+name: 
+StatsLine1: 
+StatsLine2:
+Weapon1: 
+Weapon1Dmg: 
+Weapon2: 
+Weapon2Dmg: 
+ArmorBody: 
+ArmorHead: 
+ArmorBodySP: 
+ArmorHeadSP: 
 skills:
-  - name: Important Skill Bases
-    desc: 
+
 gear: 
-  - name: Gear
-    desc: 
+
 cyberware:
-  - name: Cyberware
-    desc: 
+
 notes: Lorem Ipsum
 ```
-
 

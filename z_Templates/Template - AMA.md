@@ -17,3 +17,7 @@ publish: false
 | Date    |     |
 | URL     |     |
 | Summary |     |
+|         |     |
+
+>[!lowjacknote | center wm-tl] Important Disclaimer
+>All AMA answers and information are **unofficial until printed** and should be considered "well informed opinions" unless explicitly stated otherwise.

@@ -2596,6 +2596,35 @@
       "blocks": [
         {
           "type": "inline",
+          "id": "58bb294a8b69",
+          "properties": [],
+          "nested": [
+            {
+              "type": "group",
+              "id": "ba3aea39683b",
+              "properties": [],
+              "nested": []
+            },
+            {
+              "type": "image",
+              "id": "283b3ab8cb39",
+              "properties": [
+                "imageToken"
+              ],
+              "fallback": "",
+              "conditioned": true,
+              "hasRule": false
+            },
+            {
+              "type": "group",
+              "id": "291b5b1be8d9",
+              "properties": [],
+              "nested": []
+            }
+          ]
+        },
+        {
+          "type": "inline",
           "id": "5b2859290959",
           "properties": [],
           "nested": [
@@ -2682,7 +2711,7 @@
               "type": "table",
               "id": "cb7989a8db1b",
               "properties": [
-                "StatsLine"
+                "MookStatsLine"
               ],
               "headers": [
                 "Combat #",
@@ -2704,7 +2733,8 @@
             "skills"
           ],
           "fallback": "-",
-          "heading": ""
+          "heading": "",
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2760,7 +2790,8 @@
               "display": "Dmg: ",
               "conditioned": true
             }
-          ]
+          ],
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2787,7 +2818,8 @@
               "display": "Dmg:",
               "conditioned": true
             }
-          ]
+          ],
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2815,7 +2847,8 @@
               "conditioned": true
             }
           ],
-          "heading": "Armor"
+          "heading": "Armor",
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2844,18 +2877,8 @@
             }
           ],
           "heading": "",
-          "hasRule": true
-        },
-        {
-          "type": "property",
-          "id": "b8fb4aea8b3a",
-          "properties": [
-            "SkillBases"
-          ],
-          "fallback": "-",
-          "display": "Important Skill Bases:",
-          "conditioned": true,
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2868,10 +2891,12 @@
               "properties": [
                 "gear"
               ],
-              "fallback": "-"
+              "fallback": "-",
+              "conditioned": true
             }
           ],
-          "heading": "Important Gear & Cyberware"
+          "heading": "Important Gear & Cyberware",
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -2884,10 +2909,12 @@
               "properties": [
                 "cyberware"
               ],
-              "fallback": "-"
+              "fallback": "-",
+              "conditioned": true
             }
           ],
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         },
         {
           "type": "property",
@@ -2898,15 +2925,6 @@
           "fallback": "-",
           "hasRule": true,
           "display": "Notes:",
-          "conditioned": true
-        },
-        {
-          "type": "image",
-          "id": "283b3ab8cb39",
-          "properties": [
-            "image"
-          ],
-          "fallback": "",
           "conditioned": true
         }
       ],
@@ -2938,8 +2956,8 @@
         "traitsFontStyle": "italic",
         "sectionHeadingFontColor": "primaryColor",
         "sectionHeadingBorderColor": "ruleColor",
-        "imageWidth": "33",
-        "imageHeight": "33"
+        "imageWidth": "100px",
+        "imageHeight": "100px"
       }
     },
     {
@@ -2984,7 +3002,8 @@
                   "separator": ", ",
                   "conditioned": true
                 }
-              ]
+              ],
+              "conditioned": true
             },
             {
               "type": "image",
@@ -3075,7 +3094,8 @@
               ]
             }
           ],
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -3148,7 +3168,8 @@
               "display": "Dmg: ",
               "conditioned": true
             }
-          ]
+          ],
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -3175,7 +3196,8 @@
               "display": "Dmg:",
               "conditioned": true
             }
-          ]
+          ],
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -3203,7 +3225,8 @@
               "conditioned": true
             }
           ],
-          "heading": "Armor"
+          "heading": "Armor",
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -3232,7 +3255,8 @@
             }
           ],
           "heading": "",
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         },
         {
           "type": "group",
@@ -3245,7 +3269,8 @@
               "properties": [
                 "skills"
               ],
-              "fallback": "-"
+              "fallback": "-",
+              "conditioned": true
             },
             {
               "type": "traits",
@@ -3253,7 +3278,8 @@
               "properties": [
                 "gear"
               ],
-              "fallback": "-"
+              "fallback": "-",
+              "conditioned": true
             },
             {
               "type": "traits",
@@ -3261,11 +3287,13 @@
               "properties": [
                 "cyberware"
               ],
-              "fallback": "-"
+              "fallback": "-",
+              "conditioned": true
             }
           ],
           "heading": "Skills & Gear",
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         },
         {
           "type": "inline",
@@ -3284,7 +3312,8 @@
             }
           ],
           "heading": "",
-          "hasRule": true
+          "hasRule": true,
+          "conditioned": true
         }
       ],
       "name": "Cyberpunk RED Full",
@@ -3323,14 +3352,14 @@
   "useDice": false,
   "renderDice": false,
   "export": true,
-  "showAdvanced": true,
+  "showAdvanced": false,
   "version": {
     "major": 4,
     "minor": 10,
     "patch": 3
   },
   "paths": [
-    "World/Characters/Mooks and Grunts"
+    "Worlds/Baseline/Characters"
   ],
   "autoParse": true,
   "disableSRD": true,

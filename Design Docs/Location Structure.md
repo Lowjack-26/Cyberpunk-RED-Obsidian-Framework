@@ -11,11 +11,13 @@ Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 
 It is important that there be **no more than one** object in this field. Best case, it breaks certain views and formulas. Worst case, you cause a recursion loop that will crash Obsidian.
 
+Not used by Generic Locations.
+
 ## locationType
 **Type:** String List
 This defines the taxonomical type of the location. 
 
-The template for new locationTypes is reflected by subfolders within $WorldModule/Locations, so any custom locationType should be reflected with its own subfolder using a title that exactly matches the value. For instance, instead of making a folder for "Locations/Space Stations", it should be "Location/Space Station".
+The template for new locationTypes is reflected by subfolders within `$WorldModule/Locations`, so any custom locationType should be reflected with its own subfolder using a title that exactly matches the value. For instance, if you have a new locationType "Space Station," it should be in "Locations/Space Station", not "Location/Space Stations".
 
 ### Higher locationTypes
 These are broader geographic boundaries used as containers for more distinct locations.
@@ -48,7 +50,6 @@ Subtypes of `locationUse` should be formatted as `locationUse/Subtype` Filters r
 | Medical                  |                                         |
 | - Clinic                 | For formal medical centers and services |
 | - Ripperdoc              | For... less formal medical services     |
-| Bars-Clubs               |                                         |
 | Shops                    |                                         |
 | - Armor                  |                                         |
 | - Bodegas                | For general goods                       |
@@ -60,6 +61,7 @@ Subtypes of `locationUse` should be formatted as `locationUse/Subtype` Filters r
 | Security                 |                                         |
 | Business                 |                                         |
 | Recreation               |                                         |
+| - Bar-Club               |                                         |
 | - Brothels & Strip Clubs |                                         |
 | - Casinos                |                                         |
 | - Braindance             |                                         |
@@ -72,10 +74,6 @@ Subtypes of `locationUse` should be formatted as `locationUse/Subtype` Filters r
 Defines who owns, operates, or otherwise controls a location. 
 - Should be a linked reference to a person or organization. 
 - `Public` for locations with no owner.
-
-## associatedGroup
-**Type:** Object List (Character, Organization) 
-Anyone who is associated with this location ()
 
 ## SecurityCode
 **Type:** Integer
@@ -98,6 +96,14 @@ For title abbreviations containing a colon `:`, replace with a dash `-`, i.e. `D
 
 For homebrew, format is `Homebrew`, `Title (Author)`, i.e. "Homebrew: RED Radiation (Lowjack)" or "Homebrew: Corgopolis 2077 Collection v3"
 
+## image
+**Type:** String (file path)
+For large art of the location, if any exists.
+
+Use the filepath from the vault folder (Right Click file -> Copy Path -> From Vault Folder). Conventionally, this should be `z_Assets/Images/$LocationName_Context.png`
+
 ## imageToken
 **Type:** String (file path)
-A string pointing to the icon for the image location, usually in z_Assets/Icons. This will be the image used for any Card views or external references. Usually, it should match the hard-coded image reference in the note itself.
+A string pointing to the icon for the image location. This will be the image used for any Card views or external references. 
+
+Use the filepath from the vault folder (Right Click file -> Copy Path -> From Vault Folder). Conventionally, this should be `z_Assets/Images/$LocationName_Token.png`

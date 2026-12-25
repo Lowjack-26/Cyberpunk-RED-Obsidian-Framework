@@ -28,6 +28,62 @@
       ],
       "icon": "map-pin-pen",
       "tooltip": "Click this to create a new location"
+    },
+    {
+      "label": "New Character",
+      "icon": "user-plus",
+      "style": "primary",
+      "tooltip": "Click this to create a new location",
+      "id": "button_character",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "runTemplaterFile",
+          "templateFile": "z_Templates/Templater/Templater-Create Character.md"
+        }
+      ]
+    },
+    {
+      "label": "New Mook",
+      "icon": "users",
+      "style": "primary",
+      "tooltip": "Create a generic character",
+      "id": "button_mook",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "runTemplaterFile",
+          "templateFile": "z_Templates/Templater/Templater-Create Mook.md"
+        }
+      ]
+    },
+    {
+      "label": "New NCART",
+      "icon": "tram-front",
+      "style": "primary",
+      "tooltip": "Click this to create a new NCART Station",
+      "id": "button_ncart",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "runTemplaterFile",
+          "templateFile": "z_Templates/Templater/Templater-Create NCART.md"
+        }
+      ]
+    },
+    {
+      "label": "New Organization",
+      "icon": "users",
+      "style": "primary",
+      "tooltip": "Click this to create a new organization",
+      "id": "button_organization",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "runTemplaterFile",
+          "templateFile": "z_Templates/Templater/Templater-Create Organization.md"
+        }
+      ]
     }
   ],
   "excludedFolders": []

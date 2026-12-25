@@ -1,8 +1,11 @@
 <%*
+// Run with "Templater: Insert template". Creates a location note
 const { vault, workspace } = tp.app;
+const duplicateSelections = [];
 const modalForm = tp.app.plugins.plugins.modalforms?.api;
 const dv = tp.app.plugins.plugins.dataview?.api;
 const asText = value => String(value ?? "").trim();
+
 const savedForm = modalForm.getFormByName?.("new-location");
 
 // Get the World Module the location goes into
@@ -45,9 +48,9 @@ if (!locationType) {
 }
 
 // Turn the Module + locationType into a filepath
-const worldSource = JSON.stringify(world.path);
+const worldSource = JSON.stringify("Worlds");
 const sources = {
-  SelectLocationContainer: JSON.stringify(locationsRoot) + " and #Location",
+  SelectLocationContainer: JSON.stringify("Worlds") + " and #Location",
   SelectLocationOwnerGroup: worldSource + " and #Organization",
   SelectLocationOwner: worldSource + " and #Character and !#Generic",
   SelectSecurity: worldSource + " and #Organization",
@@ -59,7 +62,7 @@ const placeTemplate = "z_Templates/World Objects/Locations/Template-Location.md"
 
 const templateByType = new Map([
   ["Place", placeTemplate],
-  // Add entries here when a type gets its own template
+  // Add entries here if a type gets its own template
 ]);
 const template = vault.getFileByPath(templateByType.get(locationType) ?? defaultTemplate);
 
@@ -68,21 +71,7 @@ if (!template) {
   return;
 }
 
-const form = {
-  ...savedForm,
-  fields: savedForm.fields.map(field => {
-    const source = sources[field.name];
-    if (field.input.type !== "dataview" || typeof source !== "string") return field;
-
-    return {
-      ...field,
-      input: {
-        ...field.input,
-        query: "dv.pages(" + JSON.stringify(source) + ").file.name.distinct().array().sort()"
-      }
-    };
-  })
-};
+const form = savedForm;
 
 const result = await modalForm.openForm(form);
 if (result?.status !== "ok") return;
@@ -109,7 +98,8 @@ function toWikilink(fieldName, label) {
     .filter(file => file.name.toLowerCase() === value.toLowerCase());
 
   if (matches.length > 1) {
-    throw new Error(label + ': More than one note is named "' + value + '". Use a full wikilink.');
+    duplicateSelections.push(label + ': ' + value);
+    return "Duplicate Selection";
   }
 
   const file = matches[0];
@@ -117,38 +107,84 @@ function toWikilink(fieldName, label) {
   return "[[" + file.path.replace(/\.md$/i, "") + "|" + file.name + "]]";
 }
 
-try {
-  const provider = toWikilink("SelectSecurity", "Security provider");
-  const uses = data.SelectLocationUse;
-  const source = asText(data.Source);
-
-  const frontmatter = {
-    aliases: [],
-    tags: locationType === "Generic Place"
-      ? ["Location/Place", "Generic"]
-      : ["Location/" + locationType.replace(/\s+/g, "-")],
-    locatedIn: toWikilink("SelectLocationContainer", "Parent location"),
-    locationType,
-    locationUse: (Array.isArray(uses) ? uses : [uses]).map(asText).filter(Boolean),
-    locationOwner: [
-      toWikilink("SelectLocationOwnerGroup", "Owner organization"),
-      toWikilink("SelectLocationOwner", "Owner character")
-    ].filter(Boolean),
-    SecurityProvider: provider ? [provider, asText(data.SecurityIntensity) || null] : [],
-    SecurityCode: Number(data.SecurityCode ?? 0),
-    UtilityCode: Number(data.UtilityCode ?? 0),
-    imageToken: "z_Assets/Icons/modern-city.svg",
-    Source: source ? [source] : []
+// Assign specific icons to certain locationUse values.
+function locationToken(type, uses) {
+  const normalize = value => String(value).trim().toLowerCase().replace(/\s+/g, " ");
+  const typeIcons = {
+    country: "flying-flag", region: "mesh-network", city: "modern-city",
+    district: "modern-city", area: "path-distance", building: "family-house",
+    place: "position-marker",
   };
+  const specificIcons = {
+    "shop/armor": "armor-blueprint", "shop/bodega": "shop",
+    "shop/clothing": "clothes", "shop/drugs": "medicines",
+    "shop/cyberware": "robot-leg", "shop/technology": "processor",
+    "shop/weapons": "machine-gun-magazine", clinic: "hospital", ripperdoc: "scalpel",
+    "medical/clinic": "hospital", "medical/ripperdoc": "scalpel",
+    "bar-club": "beer-stein", "bars-clubs": "beer-stein",
+    "brothel-strip club": "high-heel", "brothels-strip clubs": "high-heel",
+    casino: "slot-machine", casinos: "slot-machine", braindance: "vr-headset",
+    racing: "checkered-flag",
+  };
+  const broadIcons = { shop: "shop", medical: "hospital", industrial: "factory", transportation: "subway-train" };
+  const keys = uses.map(normalize);
+  const specific = keys.map(key => specificIcons[key] ||
+    (key.startsWith("recreation/") ? specificIcons[key.slice(11)] : undefined)).find(Boolean);
+  const broad = keys.map(key => broadIcons[key]).find(Boolean);
+  const icon = specific || broad || typeIcons[normalize(type ?? "")] || "position-marker";
+  return "z_Assets/Icons/" + icon + ".svg";
+}
 
-  const properties = Object.entries(frontmatter)
-    .map(([key, value]) => key + ": " + JSON.stringify(value))
-    .join("\n");
-  const body = (await vault.cachedRead(template))
+try {
+  const { getFrontMatterInfo, parseYaml, stringifyYaml } = tp.obsidian;
+  const templateText = await vault.cachedRead(template);
+  const info = getFrontMatterInfo(templateText);
+  if (!info.exists) {
+    throw new Error("Missing YAML frontmatter in " + template.path);
+  }
+  const frontmatter = parseYaml(info.frontmatter);
+  if (!frontmatter || typeof frontmatter !== "object" || Array.isArray(frontmatter)) {
+    throw new Error("Expected YAML properties in " + template.path);
+  }
+
+  // Keep the template's defaults wherever the form supplies no value.
+  if (locationType) {
+    frontmatter.locationType = locationType;
+    const tags = [frontmatter.tags].flat().filter(tag => tag && tag !== "Location");
+    tags.push("Location/" + locationType.replace(/\s+/g, "-"));
+    frontmatter.tags = [...new Set(tags)];
+  }
+
+  const parent = toWikilink("SelectLocationContainer", "Parent location");
+  if (parent) frontmatter.locatedIn = parent;
+
+  const uses = [data.SelectLocationUse].flat().map(asText).filter(Boolean);
+  if (uses.length) frontmatter.locationUse = uses;
+  frontmatter.imageToken = locationToken(locationType, uses);
+
+  const owners = [
+    toWikilink("SelectLocationOwnerGroup", "Owner organization"),
+    toWikilink("SelectLocationOwner", "Owner character")
+  ].filter(Boolean);
+  if (owners.length) frontmatter.locationOwner = owners;
+
+  const provider = toWikilink("SelectSecurity", "Security provider");
+  if (provider) frontmatter.SecurityProvider = [provider, asText(data.SecurityIntensity) || null];
+  for (const key of ["SecurityCode", "UtilityCode"]) {
+    if (asText(data[key])) frontmatter[key] = Number(data[key]);
+  }
+  const source = asText(data.Source);
+  if (source) frontmatter.Source = [source];
+
+  const properties = stringifyYaml(frontmatter).trimEnd();
+  const body = templateText.slice(info.contentStart)
     .trimStart()
     .replace("{{description}}", () => asText(data.EnterDescription));
 
   const note = await vault.create(path, "---\n" + properties + "\n---\n\n" + body);
+  if (duplicateSelections.length) new Notice(
+    'Note created with "Duplicate Selection" in ambiguous relationship fields. Please correct manually: '
+      + duplicateSelections.join('; '), 15000);
   await workspace.getLeaf(false).openFile(note);
 } catch (error) {
   new Notice(error.message);

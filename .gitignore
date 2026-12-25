@@ -25,3 +25,25 @@ Credits.md
 /.tmp.drivedownload/
 /.tmp.driveupload/
 [Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+
+# Local campaign material and Downlink content
+/AARs/
+/_Inbox/
+/_Personal/
+/Homebrew/
+/Worlds/Peregrine/
+/z_Assets/Misc/BuyMeACoffee Link.png
+
+# Local plugin migration backup
+/.obsidian/plugins/obsidian-text-format/data-backup-v3.1.0-to-v3.3.3.json
+
+# Community plugins disabled in the framework vault
+/.obsidian/plugins/breadcrumbs/
+/.obsidian/plugins/canvas-plus/
+/.obsidian/plugins/extended-graph/
+/.obsidian/plugins/find-unlinked-files/
+/.obsidian/plugins/folder-notes/
+/.obsidian/plugins/obsidian-banners/
+/.obsidian/plugins/obsidian-charts/
+/.obsidian/plugins/obsidian-view-mode-by-frontmatter/
+/.obsidian/plugins/supercharged-links-obsidian/

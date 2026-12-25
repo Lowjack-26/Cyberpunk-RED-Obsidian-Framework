@@ -1,178 +1,44 @@
 ---
-aliases:
+aliases: []
 tags:
   - Location/City
-locatedIn: "[[Test Country 1]]"
+locatedIn: "[[Worlds/Test World/Locations/Region/Test Region|Test Region]]"
 locationType: City
 locationUse:
+  - Free Port
 locationOwner:
-  - 
-SecurityCode:
+  - "[[Test City Council]]"
+  - "[[Test City Mayor]]"
 SecurityProvider:
-  - 
-  - 
-UtilityCode:
+  - "[[Test Police]]"
+  - Light
+SecurityCode: 5
+UtilityCode: 5
+image:
+imageToken: z_Assets/Icons/modern-city.svg
 Source:
-imageToken:
+  - Test
 ---
-%% Banner image %%
-%%![[ | banner]] %%
 
-
-%% Infobox %%
-> [!caption | right] 
-> ![[z_Assets/Icons/modern-city.svg | wsmall]]
-> Caption for token image 
+> [!caption | right wsmall]
+> `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [E] **Type:** `=this.locationUse` 
+>> - [E] **Use:** `=this.locationUse`
 >> - [@] **Owner:** `=this.locationOwner`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
->> - [I] **Source:** `=this.Source` 
-
----
+>> - [I] **Source:** `=this.Source`
 
 # Description
-Insert description here
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-# Points of Interest
-```base
-filters:
-  and:
-    - file.tags.contains("Location")
-    - '!file.tags.contains("Homebrew")'
-    - '!file.tags.contains("Generic")'
-properties:
-  file.name:
-    displayName: Name
-  note.SecurityRating:
-    displayName: Security Rating
-  note.locationType:
-    displayName: Location Type
-  note.locationOwner:
-    displayName: Owner / Operator
-views:
-  - type: cards
-    name: Locations
-    filters:
-      and:
-        - file.inFolder("World")
-        - and:
-            - list(locatedIn).contains(this)
-            - list(locatedIn).length < 2
-    order:
-      - file.name
-      - locationOwner
-    cardSize: 180
-    image: note.imageToken
-    imageAspectRatio: 0.5
-    imageFit: contain
-  - type: cards
-    name: All Sublocations
-    filters:
-      and:
-        - file.inFolder("World")
-        - list(locatedIn).contains(this)
-    order:
-      - file.name
-      - locationOwner
-      - SecurityRating
-    cardSize: 180
-    image: note.imageToken
-    imageAspectRatio: 0.5
-    imageFit: contain
-  - type: table
-    name: Locations (Table)
-    filters:
-      and:
-        - file.inFolder("World")
-        - and:
-            - list(locatedIn).contains(this)
-            - list(locatedIn).length < 2
-    order:
-      - file.name
-      - locationOwner
-      - SecurityRating
-    sort:
-      - property: file.name
-        direction: DESC
-    columnSize:
-      file.name: 182
-  - type: table
-    name: All Sublocations (Table)
-    filters:
-      and:
-        - file.inFolder("World")
-        - list(locatedIn).contains(this)
-    order:
-      - file.name
-      - locationOwner
-      - SecurityRating
-    sort:
-      - property: file.name
-        direction: DESC
-    columnSize:
-      file.name: 182
-
-```
+# Locations
+![[Locations.base#Located Here (All)]]
 
 # People
-```base
-filters: 
-	and:
-		- file.hasTag("Category/Character")
-	    - '!file.tags.contains("Homebrew")'
-	    - '!locationType.contains("Generic")'
-formulas:
-  LinkedDirectly: |
-    list(locatedIn).contains(this) 
-  LinkedbyPlace: |
-    list(locatedIn).filter(
-        file(value) && 
-        list(file(value).properties.locatedIn).contains(this))
-        .length > 0
-properties:
-  file.name:
-    displayName: Name
-  note.charOrg:
-    displayName: Affiliation
-  note.charRole:
-    displayName: Role
-  note.locatedIn:
-    displayName: Location
-views:
-  - type: cards
-    name: Everyone - Cards
-    filters:
-      and:
-        - file.inFolder("World")
-        - or:
-            - formula.LinkedDirectly
-            - formula.LinkedbyPlace
-    order:
-      - file.name
-      - locatedIn
-      - charRole
-    image: note.imageToken
-    imageAspectRatio: 1
-    cardSize: 150
-    imageFit: contain
-    
-  - type: table
-    name: Everyone - Table
-    filters:
-      and:
-        - file.inFolder("World")
-        - or:
-            - formula.LinkedDirectly
-            - formula.LinkedbyPlace
-    order:
-      - file.name
-      - locatedIn
-      - charRole
+![[Characters.base#Located Here]]
 
-```
-
-
+# Organizations 
+![[Organizations.base#Associated]]

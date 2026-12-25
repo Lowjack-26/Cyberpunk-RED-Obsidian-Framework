@@ -37,7 +37,7 @@ views:
       - locationType
       - tags
   - type: cards
-    name: Locations
+    name: Located Here (Direct)
     filters:
       and:
         - locatedIn == this
@@ -50,7 +50,7 @@ views:
     imageFit: contain
     imageAspectRatio: 0.5
   - type: cards
-    name: Sublocations
+    name: Located Here (All)
     filters:
       and:
         - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
@@ -63,7 +63,7 @@ views:
     imageFit: contain
     imageAspectRatio: 0.5
   - type: table
-    name: Generics
+    name: Generic Places
     filters:
       and:
         - file.hasTag("Generic")
@@ -74,8 +74,9 @@ views:
   - type: cards
     name: Associated
     filters:
-      and:
-        - file.hasLink(this)
+      or:
+        - file.hasLink(this.file)
+        - this.file.hasLink(file)
     order:
       - file.name
       - locatedIn

@@ -1,43 +1,45 @@
 ---
-aliases:
+aliases: []
 tags:
   - Location/District
-locatedIn: "[[Test Region 1 1]]"
+locatedIn: "[[Worlds/Test World/Locations/City/Test City|Test City]]"
 locationType: District
-locationUse: Rebuilding Urban Center
+locationUse:
+  - Industrial
+  - Residential
 locationOwner:
-  - "[[The District Manager]]"
-SecurityCode: "5"
+  - "[[Test Corporation]]"
+  - "[[Test District Manager]]"
 SecurityProvider:
-  - "[[Security Provider]]"
+  - "[[Test Police]]"
   - Light
-UtilityCode: "5"
-imageToken: z_Assets/Icons/modern-city.svg
+SecurityCode: 5
+UtilityCode: 5
+image:
+imageToken: z_Assets/Icons/factory.svg
 Source:
-  - Test Book pg42
+  - Test
 ---
-%% Banner image %%
-![[adrian-marc-amarc-night-city-v7.jpg| banner]]
 
-%% Right-side token image %%
-> [!caption | right] 
-> ![[z_Assets/Icons/modern-city.svg | wsmall]]
+> [!caption | right wsmall]
+> `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
-%% Statbox %%
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [@] **Leader:** `=this.locationOwner`
+>> - [E] **Use:** `=this.locationUse`
+>> - [@] **Owner:** `=this.locationOwner`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
 >> - [I] **Source:** `=this.Source`
 
 # Description
-Insert description here
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-# Points of Interest
-Insert filter/view instructions here
-![[Locations.base]]
+# Locations
+![[Locations.base#Located Here (All)]]
 
 # People
-Insert filter/view instructions here
-![[Characters.base]]
+![[Characters.base#Located Here]]
+
+# Organizations 
+![[Organizations.base#Associated]]

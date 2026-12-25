@@ -1,0 +1,59 @@
+filters:
+  and:
+    - file.inFolder("Worlds")
+    - file.tags.contains("Organization")
+formulas:
+  nestedloc1: if(locatedIn, file(locatedIn).properties.locatedIn)
+  nestedloc2: if(formula.nestedloc1, file(formula.nestedloc1).properties.locatedIn)
+  nestedloc3: if(formula.nestedloc2, file(formula.nestedloc2).properties.locatedIn)
+  nestedloc4: if(formula.nestedloc3, file(formula.nestedloc3).properties.locatedIn)
+  nestedloc5: if(formula.nestedloc4, file(formula.nestedloc4).properties.locatedIn)
+  orgDepth: |-
+    [0,1,2,3,4,5].reduce(
+        if(
+            acc.isType("number"),
+            acc,
+            if(
+                acc.contains(this.file.asLink()),
+                index,
+                acc.map(file(value.replace(/^\[\[(.*?)(?:\|.*)?\]\]$/g, "$1")).properties.orgPartOf)
+                    .flat()
+                    .unique()
+            )
+        ),
+        list(file.asLink())
+    )
+views:
+  - type: table
+    name: All Organizations
+  - type: cards
+    name: Subgroups
+    filters:
+      and:
+        - or:
+            - orgPartOf == this
+            - if(formula.orgDepth.isType("number"), formula.orgDepth > 0, false)
+        - '!file.tags.contains("Generic")'
+    order:
+      - file.name
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: cards
+    name: Associated
+    filters:
+      and:
+        - '!file.tags.contains("Generic")'
+        - or:
+            - file.hasLink(this.file)
+            - this.file.hasLink(file)
+    order:
+      - file.name
+    image: note.imageToken
+    imageFit: contain
+    imageAspectRatio: 0.5
+  - type: table
+    name: Generics
+    filters:
+      and:
+        - file.tags.contains("Generic")

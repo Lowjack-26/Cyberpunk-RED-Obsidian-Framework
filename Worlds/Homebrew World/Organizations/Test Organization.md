@@ -11,7 +11,7 @@ orgActivities:
   - Mugging
 orgLeader:
   - "[[Worlds/Baseline/Characters/Test Character 1]]"
-locatedIn: "[[Test District]]"
+locatedIn: "[[Test District (New Format)]]"
 orgHQ: "[[Worlds/Baseline/Locations/Places/Test Place]]"
 Source:
   - NC45 p48
