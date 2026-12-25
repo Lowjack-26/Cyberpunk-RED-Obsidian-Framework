@@ -48,11 +48,22 @@ Credits.md
 /.obsidian/plugins/obsidian-view-mode-by-frontmatter/
 /.obsidian/plugins/supercharged-links-obsidian/
 
-# Local Mass Editor backup history
-/.obsidian/plugins/mass-editor/backups/
-
-# Local Obsidian workspace layout
+# Personal Obsidian workspace state
 /.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
 
-# Local Various Complements autocomplete history
+# Personal publishing configuration
+/.obsidian/publish.json
+
+# Plugin-generated editing history
+/.obsidian/plugins/mass-editor/backups/
 /.obsidian/plugins/various-complements/histories.json
+
+# Google Drive document shortcuts
+*.gdoc
+*.gsheet
+*.gslides
+*.gshortcut
+
+# Local backups and discarded files
+/.trash/
