@@ -53,3 +53,6 @@ Credits.md
 
 # Local Obsidian workspace layout
 /.obsidian/workspace.json
+
+# Local Various Complements autocomplete history
+/.obsidian/plugins/various-complements/histories.json
