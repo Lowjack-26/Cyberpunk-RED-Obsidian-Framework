@@ -189,6 +189,20 @@
           }
         },
         {
+          "name": "Aliases",
+          "label": "Aliases",
+          "description": "Other names/abbreviations; used by Obisidian wikilinks.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "hidden": false,
+            "allowUnknownValues": true,
+            "query": "",
+            "multi_select_options": [],
+            "source": "fixed"
+          }
+        },
+        {
           "name": "CharType",
           "label": "Character Type",
           "description": "",
@@ -287,14 +301,11 @@
         {
           "name": "LocatedIn",
           "label": "Located In",
-          "description": "Where is this character located? Keep it to their MAIN location (residence/work).",
+          "description": "Where is this character located? Keep it to their MAIN location (residence/work). Manual entry allowed.",
           "isRequired": false,
           "input": {
-            "type": "multiselect",
-            "source": "dataview",
-            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()",
-            "allowUnknownValues": false,
-            "multi_select_options": []
+            "type": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
           }
         },
         {
@@ -838,11 +849,24 @@
         {
           "name": "SelectLocationContainer",
           "label": "Where is this location?",
-          "description": "Use the most direct parent location. For instance, \"Megabuilding H10\" is in Watson, not Night City.",
+          "description": "Use the most direct parent location. For instance, \"Megabuilding H10\" is in Watson, not Night City. Manual entry allowed.",
           "isRequired": false,
           "input": {
             "type": "dataview",
             "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+          }
+        },
+        {
+          "name": "Aliases",
+          "label": "Aliases",
+          "description": "Other names/abbreviations; used by Obisidian wikilinks.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -994,6 +1018,19 @@
           }
         },
         {
+          "name": "Aliases",
+          "label": "Aliases",
+          "description": "Other names/abbreviations; used by Obisidian wikilinks.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
           "name": "SelectLocationContainer",
           "label": "Where is this NCART Station?",
           "description": "Use the most direct parent location. For instance, \"Megabuilding H10\" is in Watson, not Night City.",
@@ -1016,7 +1053,8 @@
               "Building",
               "Place"
             ],
-            "allowUnknownValues": false
+            "allowUnknownValues": false,
+            "query": ""
           }
         },
         {
@@ -1035,7 +1073,8 @@
               "Black",
               "Exec Monorail"
             ],
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -1047,7 +1086,8 @@
             "type": "multiselect",
             "source": "dataview",
             "query": "dv.pages('\"Worlds\" and #Location/NCART').file.name.distinct().array().sort()",
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "multi_select_options": []
           }
         },
         {
@@ -1174,15 +1214,16 @@
           }
         },
         {
-          "name": "EnterAliases",
+          "name": "Aliases",
           "label": "Aliases",
-          "description": "What other names does this group go by?",
+          "description": "Other names/abbreviations; used by Obisidian wikilinks.",
           "isRequired": false,
           "input": {
             "type": "multiselect",
             "source": "fixed",
             "multi_select_options": [],
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -1274,7 +1315,8 @@
               "Robotics",
               "Matrix"
             ],
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -1286,7 +1328,8 @@
             "type": "multiselect",
             "source": "dataview",
             "query": "dv.pages('\"Worlds\" and #Character').file.name.distinct().array().sort()",
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "multi_select_options": []
           }
         },
         {
@@ -1357,6 +1400,19 @@
           }
         },
         {
+          "name": "Aliases",
+          "label": "Aliases",
+          "description": "Other names/abbreviations; used by Obisidian wikilinks.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
           "name": "CharRole",
           "label": "Role Ranks",
           "description": "List as \"Role #\", one string. Enter multiple roles separately.",
@@ -1365,7 +1421,8 @@
             "type": "multiselect",
             "source": "fixed",
             "multi_select_options": [],
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -1421,7 +1478,8 @@
             "type": "multiselect",
             "source": "dataview",
             "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()",
-            "allowUnknownValues": false
+            "allowUnknownValues": false,
+            "multi_select_options": []
           }
         },
         {
@@ -1433,7 +1491,8 @@
             "type": "multiselect",
             "source": "dataview",
             "query": "dv.pages('\"Worlds\" and #Organization').file.name.distinct().array().sort()",
-            "allowUnknownValues": false
+            "allowUnknownValues": false,
+            "multi_select_options": []
           }
         },
         {
@@ -1445,7 +1504,8 @@
             "type": "multiselect",
             "source": "fixed",
             "multi_select_options": [],
-            "allowUnknownValues": true
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {

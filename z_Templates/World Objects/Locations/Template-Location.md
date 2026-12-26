@@ -3,8 +3,6 @@ aliases: []
 tags:
   - Location
 locatedIn:
-locationType:
-locationUse: []
 locationOwner: []
 SecurityProvider: []
 SecurityCode:
@@ -19,7 +17,7 @@ Source: []
 
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [E] **Use:** `=this.locationUse`
+>> - [E] **Tags:** `=this.tags`
 >> - [@] **Owner:** `=this.locationOwner`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
@@ -28,6 +26,24 @@ Source: []
 # Description
 {{description}}
 
+```meta-bind
+INPUT[select(
+option(1, Locations),
+option(2, People),
+option(3, Organizations),
+class(tabbed))]
+```
+>[!tabbed-box]
+>> [!div]
+>> ![[Locations.base#Located Here (All)]]
+>
+>> [!div]
+>> ![[Characters.base#Located Here]]
+>
+>> [!div]
+>> ![[Organizations.base#Associated]]
+
+%% Old Format
 # Locations
 ![[Locations.base#Located Here (All)]]
 
@@ -36,3 +52,4 @@ Source: []
 
 # Organizations 
 ![[Organizations.base#Associated]]
+%%

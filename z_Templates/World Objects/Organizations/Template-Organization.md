@@ -2,8 +2,6 @@
 aliases:
 tags:
   - Organization
-orgType:
-orgActivities:
 orgLeader:
 orgPartOf:
 locatedIn:
@@ -19,14 +17,31 @@ imageToken: z_Assets/Icons/backup.svg
 > # `=this.file.name` (`=this.orgType`)
 >> - [c] **Location:** `=this.locatedIn` (HQ: `=this.orgHQ`)
 >> - [@] **Leader:** `=this.orgLeader`
->> - [d] **Activities:** `=this.orgActivities` 
+>> - [E] **Tags:** `=this.tags`
 >> - [I] **Source:** `=this.Source`
-
 
 # Overview
 
-# Group Relations
 
+```meta-bind
+INPUT[select(
+option(1, Locations),
+option(2, People),
+option(3, Associated Orgs),
+class(tabbed))]
+```
+>[!tabbed-box]
+>> [!div]
+>> ![[Locations.base#Associated]]
+>
+>> [!div]
+>> ![[Characters.base#Members]]
+>
+>> [!div]
+>> ![[Organizations.base#Associated]]
+
+%% Legacy view
+# Group Relations
 ![[Organizations.base#Associated]]
 
 # Locations
@@ -34,3 +49,4 @@ imageToken: z_Assets/Icons/backup.svg
 
 # Members
 ![[Characters.base#Members]]
+%%

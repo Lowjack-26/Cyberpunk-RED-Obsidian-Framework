@@ -126,7 +126,7 @@ function locationToken(type, uses) {
     casino: "slot-machine", casinos: "slot-machine", braindance: "vr-headset",
     racing: "checkered-flag",
   };
-  const broadIcons = { shop: "shop", medical: "hospital", industrial: "factory", transportation: "subway-train" };
+  const broadIcons = { shop: "shop", medical: "hospital", industrial: "factory", transportation: "subway-train", "radio station": "radio-tower" };
   const keys = uses.map(normalize);
   const specific = keys.map(key => specificIcons[key] ||
     (key.startsWith("recreation/") ? specificIcons[key.slice(11)] : undefined)).find(Boolean);
@@ -148,6 +148,8 @@ try {
   }
 
   // Keep the template's defaults wherever the form supplies no value.
+  const aliases = [...new Set([data.Aliases].flat().map(asText).filter(Boolean))];
+  if (aliases.length) frontmatter.aliases = aliases;
   if (locationType) {
     frontmatter.locationType = locationType;
     const tags = [frontmatter.tags].flat().filter(tag => tag && tag !== "Location");

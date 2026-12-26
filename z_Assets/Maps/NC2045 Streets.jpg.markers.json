@@ -1,0 +1,76 @@
+{
+  "size": {
+    "w": 6600,
+    "h": 10200
+  },
+  "layers": [
+    {
+      "id": "default",
+      "name": "Default",
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "markers": [
+    {
+      "type": "pin",
+      "id": "marker_i9xgee",
+      "x": 0.4021780303030303,
+      "y": 0.23708639705882353,
+      "layer": "default",
+      "link": "Test District",
+      "iconKey": "pinRed",
+      "tooltip": ""
+    }
+  ],
+  "bases": [
+    "z_Assets/Maps/NC2045 Streets.jpg"
+  ],
+  "overlays": [],
+  "activeBase": "z_Assets/Maps/NC2045 Streets.jpg",
+  "measurement": {
+    "displayUnit": "km",
+    "scales": {},
+    "customUnitPxPerUnit": {},
+    "travelTimePresetIds": [],
+    "travelDaysEnabled": false
+  },
+  "pinSizeOverrides": {},
+  "grids": [],
+  "panClamp": true,
+  "drawLayers": [],
+  "drawings": [],
+  "secondScreen": {
+    "markerRevealLayerIds": [],
+    "showGrids": true
+  },
+  "textLayers": [],
+  "deleted": [
+    {
+      "id": "undo_x10vuv",
+      "label": "Delete pin",
+      "createdAt": "2026-12-25T17:43:50.904Z",
+      "payload": {
+        "kind": "marker",
+        "marker": {
+          "type": "pin",
+          "id": "marker_4fpz5x",
+          "x": 0.45254297994269344,
+          "y": 0.4259072580645161,
+          "layer": "default",
+          "link": "Test City",
+          "iconKey": "pinRed",
+          "tooltip": "",
+          "anchorSpace": "viewport",
+          "hudX": 315.875,
+          "hudY": 237.65625,
+          "hudModeX": "left",
+          "hudModeY": "top",
+          "hudLastWidth": 698,
+          "hudLastHeight": 558
+        },
+        "index": 0
+      }
+    }
+  ]
+}

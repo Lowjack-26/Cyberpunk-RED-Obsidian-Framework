@@ -1,8 +1,7 @@
 ---
 tags:
-  - "#Character"
+  - "Character"
 charRole:
-charType: 
 Age: 
 Gender: 
 locatedIn: 
@@ -38,6 +37,24 @@ Lorem Ipsum
 
 <div style="clear: both;"></div>
 
+```meta-bind
+INPUT[select(
+option(1, Places),
+option(2, People),
+option(3, Organizations),
+class(tabbed))]
+```
+>[!tabbed-box]
+>> [!div]
+>> ![[Locations.base#Associated]]
+>
+>> [!div]
+>> ![[Characters.base#Associated]]
+>
+>> [!div]
+>> ![[Organizations.base#Associated]]
+
+%% Old View
 ## Places 
 ![[Locations.base#Associated]]
 
@@ -46,6 +63,7 @@ Lorem Ipsum
 
 ## People 
 ![[Characters.base#Associated]]
+%%
 
 ## Statblock
 %% 
@@ -67,9 +85,19 @@ gear:
 ```statblock
 layout: Cyberpunk RED Full
 note: 
-name: 
-StatsLine1: 
-StatsLine2:
+
+associatedGroup: 
+locatedIn:
+imageToken:
+charRole:
+
+name:
+StatsLine1: [INT, REF, DEX, TECH, COOL]
+StatsLine2: [WILL, LUCK, MOV, BOY, EMP]
+HitPoints:
+DeathSave:
+charReputation:
+
 Weapon1: 
 Weapon1Dmg: 
 Weapon2: 
@@ -79,11 +107,14 @@ ArmorHead:
 ArmorBodySP: 
 ArmorHeadSP: 
 skills:
-
+- name: Important Skills
+  desc: (Plaintext list of skills)
 gear: 
-
+- name: Cyberware
+  desc: (list cyberware)
 cyberware:
-
-notes: Lorem Ipsum
+- name: Gear
+  desc: (list gear)
+notes: 
 ```
 

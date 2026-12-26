@@ -18,7 +18,8 @@
     "chassis_callouts",
     "SailKite - TabsInObsidian",
     "NoPropertiesReadingMode",
-    "custom_callouts"
+    "custom_callouts",
+    "no-callout-indent"
   ],
   "nativeMenus": false,
   "baseFontSize": 16,

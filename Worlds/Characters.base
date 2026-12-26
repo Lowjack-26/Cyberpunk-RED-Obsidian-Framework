@@ -36,7 +36,8 @@ views:
         - '!file.tags.contains("Generic")'
     order:
       - file.name
-      - formula.locationDepth
+      - locatedIn
+      - charRole
     image: note.imageToken
     imageFit: contain
     imageAspectRatio: 0.5

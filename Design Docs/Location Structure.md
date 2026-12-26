@@ -5,6 +5,13 @@ Items in this folder represent distinct, clearly-bounded physical locations that
 **Type:** String List
 Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 
+## Tags
+All locations will use the following tags:
+- `#Location/(Type)`, as defined in [[Location Structure#locationType]]
+- Uses as defined in [[Tag Structure]]
+- `#Generic` if generic
+- `#Homebrew` if homebrew
+
 ## locatedIn
 **Type:** Object (Location Object)
 "Where is this?" Defines the *next highest* `Location` object that the given location is part of. In general, this means moving up the ladder `locationTypes`, i.e. a shop (place) is inside a building, which is inside a neighborhood (area), which inside a District, etc. There may be some edge cases where Places are located inside other Places ("Doc's Office is inside Doc's Shop"), Areas are inside of Buildings ("The Central Arena" is inside "The Coliseum"), or other tier-jumping associations.
@@ -14,10 +21,9 @@ It is important that there be **no more than one** object in this field. Best ca
 Not used by Generic Locations.
 
 ## locationType
-**Type:** String List
-This defines the taxonomical type of the location. 
+Store the physical type as a single structural tag, such as `#Location/Building`.
 
-The template for new locationTypes is reflected by subfolders within `$WorldModule/Locations`, so any custom locationType should be reflected with its own subfolder using a title that exactly matches the value. For instance, if you have a new locationType "Space Station," it should be in "Locations/Space Station", not "Location/Space Stations".
+The creation prompt uses the location subfolder name. A custom `Locations/Space Station` folder yields `#Location/Space-Station`. Use `#Generic` alongside the physical type for reusable locations.
 
 ### Higher locationTypes
 These are broader geographic boundaries used as containers for more distinct locations.
@@ -37,37 +43,6 @@ These are more discrete locations where people, places, and things can actually 
 | `Building`      | A single building or structure.                                                                                    | [[Forlorn Hope]], [[Megabuilding H10]], [[Burning Bright Bodega]]                                                                                                | Campuses or multi-building locations (Areas), or buildings "inside" of other buildings (Places)        |
 | `Place`         | Any location that does not fall in another category but has a defined, permanent location on a map.                | The ground floor of the [[Forlorn Hope]], a conapt inside [[Megabuilding H10]], one stall at [[Woodchipper's Market]]                                            | One-off locations (Generic Place)                                                                      |
 | `Generic Place` | An "instanced" location for random encounters and reusable assets, or which cannot be put at a set of coordinates. | A generic Oasis; a stretch of road; a nondescript patch of the Badlands                                                                                          | Any place you want the ability to revisit with continuity, OR any place inside of a non-generic place. |
-
-
-## locationUse
-**Type:** String List
-These categories define what a location is *used* for. The functional categories provided here are derived from [[Night City 2045]] and are hard-coded into existing table views. Multiple categories are supported, and you can add your own freely without breaking anything (though you'll have to set up your own filters to process them).
-
-Subtypes of `locationUse` should be formatted as `locationUse/Subtype` Filters referencing this property should use `contains()` for this reason.
-
-| Value                    | Notes                                   |
-| ------------------------ | --------------------------------------- |
-| Medical                  |                                         |
-| - Clinic                 | For formal medical centers and services |
-| - Ripperdoc              | For... less formal medical services     |
-| Shops                    |                                         |
-| - Armor                  |                                         |
-| - Bodegas                | For general goods                       |
-| - Clothing               |                                         |
-| - Drugs                  |                                         |
-| - Cyberware              |                                         |
-| - Technology             |                                         |
-| - Weapons                |                                         |
-| Security                 |                                         |
-| Business                 |                                         |
-| Recreation               |                                         |
-| - Bar-Club               |                                         |
-| - Brothels & Strip Clubs |                                         |
-| - Casinos                |                                         |
-| - Braindance             |                                         |
-| - Racing                 |                                         |
-| Industrial               |                                         |
-| Transportation           |                                         |
 
 ## locationOwner
 **Type:** Object (Character, Organization) / String ("Public"); can be list

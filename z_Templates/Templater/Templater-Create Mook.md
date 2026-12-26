@@ -74,7 +74,8 @@ const duplicateSelections = [];
           return "Duplicate Selection";
         }
         if (matches.length === 0) {
-          throw new Error(`${fieldName}: cannot uniquely resolve "${value}" across Worlds. Use a full-path wikilink to disambiguate.`);
+          // Preserve intentional links to notes that have not been created yet.
+          return link ? value : "[[" + value + "]]";
         }
         const file = matches[0];
         return "[[" + file.path.replace(/\.md$/i, "") + "|" + file.name + "]]";
@@ -101,7 +102,7 @@ const duplicateSelections = [];
     frontmatter.tags = [...new Set([...asList(frontmatter.tags).map(tag => tag.replace(/^#/, "")), "Character"])];
     if (generic) frontmatter.tags = [...new Set([...frontmatter.tags, "Generic"])];
     for (const [field, property] of Object.entries({
-      CharRole: "charRole", Gender: "Gender", Source: "Source",
+      Aliases: "aliases", CharRole: "charRole", Gender: "Gender", Source: "Source",
     })) {
       const values = asList(data[field]);
       if (values.length) frontmatter[property] = values;

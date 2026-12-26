@@ -104,6 +104,8 @@ try {
   }
 
   // Keep the template's defaults wherever the form supplies no value.
+  const aliases = [...new Set([data.Aliases].flat().map(asText).filter(Boolean))];
+  if (aliases.length) frontmatter.aliases = aliases;
   frontmatter.locationType = [locationType];
   frontmatter.tags = [...new Set([...[frontmatter.tags].flat().filter(Boolean), "Location/NCART"])];
   const lines = [data.ncartLine].flat().map(asText).filter(Boolean);

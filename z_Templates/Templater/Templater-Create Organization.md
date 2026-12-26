@@ -69,7 +69,7 @@ try {
   const fm = parseYaml(info.frontmatter);
   if (!fm || typeof fm !== "object" || Array.isArray(fm)) throw new Error("Invalid template frontmatter.");
   fm.tags = [...new Set([...list(fm.tags).map(tag => tag.replace(/^#/, "")), "Organization"])];
-  for (const [field, property] of Object.entries({ EnterAliases: "aliases", SelectOrgType: "orgType",
+  for (const [field, property] of Object.entries({ Aliases: "aliases", SelectOrgType: "orgType",
     SelectOrgActivities: "orgActivities", Source: "Source" })) {
     const values = list(data[field]);
     if (values.length) fm[property] = values;

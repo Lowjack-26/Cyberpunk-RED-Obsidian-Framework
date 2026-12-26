@@ -1,0 +1,91 @@
+{
+  "icons": [
+    {
+      "key": "modern-city-front",
+      "pathOrDataUrl": "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20style%3D%22height%3A%20512px%3B%20width%3A%20512px%3B%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cg%20class%3D%22%22%20style%3D%22%22%20transform%3D%22translate(0%2C0)%22%3E%3Cpath%20d%3D%22M217%2025v30h30V25h-30zm48%200v30h30V25h-30zm48%200v30h30V25h-30zm-96%2048v46h30V73h-30zm48%200v46h30V73h-30zm48%200v46h30V73h-30zm-96%2064v46h30v-46h-30zm48%200v46h30v-46h-30zm48%200v46h30v-46h-30zm174%206.508-94%2053.715V215h94v-71.492zM217%20201v46h30v-46h-30zm48%200v46h30v-46h-30zm48%200v46h30v-46h-30zm80%2032v110h94V233h-94zM39%20256v23h18v-23H39zm178%209v46h30v-46h-30zm48%200v46h30v-46h-30zm48%200v46h30v-46h-30zM37.562%20297l-7%2014h146.875l-7-14H37.563zM25%20329v158h23v-23h32v23h48v-23h32v23h23V329H25zm192%200v46h30v-46h-30zm48%200v46h30v-46h-30zm48%200v46h30v-46h-30zM48%20352h32v16H48v-16zm80%200h32v16h-32v-16zm265%209v126h31v-23h32v23h31V361h-94zM48%20384h32v16H48v-16zm80%200h32v16h-32v-16zm89%209v46h30v-46h-30zm48%200v46h30v-46h-30zm48%200v46h30v-46h-30zM48%20416h32v16H48v-16zm80%200h32v16h-32v-16zm89%2041v30h30v-30h-30zm48%200v30h30v-30h-30zm48%200v30h30v-30h-30z%22%20fill%3D%22%239a3232%22%20fill-opacity%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+      "size": 24,
+      "anchorX": 0,
+      "anchorY": 0,
+      "defaultLink": "",
+      "inCollections": true
+    },
+    {
+      "key": "pinRed",
+      "pathOrDataUrl": "data:image/svg+xml;charset=UTF-8,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%3Cpath%20fill%3D%22%23d23c3c%22%20d%3D%22M12%202a7%207%200%200%200-7%207c0%205.25%207%2013%207%2013s7-7.75%207-13a7%207%200%200%200-7-7m0%209.5A2.5%202.5%200%201%201%2012%206.5a2.5%202.5%200%200%201%200%205Z%22%2F%3E%0A%3C%2Fsvg%3E",
+      "size": 24,
+      "anchorX": 0,
+      "anchorY": 0,
+      "inCollections": true
+    },
+    {
+      "key": "pinBlue",
+      "pathOrDataUrl": "data:image/svg+xml;charset=UTF-8,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%3Cpath%20fill%3D%22%233c62d2%22%20d%3D%22M12%202a7%207%200%200%200-7%207c0%205.25%207%2013%207%2013s7-7.75%207-13a7%207%200%200%200-7-7m0%209.5A2.5%202.5%200%201%201%2012%206.5a2.5%202.5%200%200%201%200%205Z%22%2F%3E%0A%3C%2Fsvg%3E",
+      "size": 24,
+      "anchorX": 0,
+      "anchorY": 0,
+      "inCollections": true
+    }
+  ],
+  "defaultIconKey": "pinRed",
+  "wheelZoomFactor": 1.1,
+  "panMouseButton": "left",
+  "hoverMaxWidth": 360,
+  "applyHoverPopoverSizeGlobally": false,
+  "hoverMaxHeight": 260,
+  "showLinkFileNameInTooltip": false,
+  "presets": [],
+  "stickerPresets": [],
+  "defaultWidth": "100%",
+  "defaultHeight": "480px",
+  "defaultResizable": false,
+  "defaultResizeHandle": "right",
+  "forcePopoverWithoutModKey": true,
+  "measureLineColor": "var(--text-accent)",
+  "measureLineWidth": 2,
+  "storageDefault": "json",
+  "defaultWidthWrapped": "50%",
+  "baseCollections": [],
+  "pinPlaceOpensEditor": false,
+  "libraryFilePath": "ZoomMap/library.json",
+  "faFolderPath": "z_Assets/Maps",
+  "customUnits": [],
+  "travelTimePresets": [],
+  "travelPerDay": {
+    "value": 8,
+    "unit": "h"
+  },
+  "travelRulesPacks": [
+    {
+      "id": "trp-ozre4x",
+      "name": "Default travel rules",
+      "enabled": true,
+      "customUnits": [],
+      "terrains": [],
+      "travelTimePresets": [],
+      "travelPerDay": {
+        "value": 8,
+        "unit": "h"
+      }
+    }
+  ],
+  "defaultScaleLikeSticker": true,
+  "enableDrawing": false,
+  "drawingOverlaysFolder": "ZoomMap/draw-overlays",
+  "preferActiveLayerInEditor": true,
+  "enableTextLayers": false,
+  "enableMeasurePro": false,
+  "enableSessionImageCache": false,
+  "showZoomButtonsHud": false,
+  "sessionImageCacheMb": 512,
+  "keepOverlaysLoaded": false,
+  "preferCanvasImagesWhenCaching": false,
+  "svgRasterMaxScale": 8,
+  "showImageIconPreviewInSettings": false,
+  "enableGrid": false,
+  "middleClickOpensLinkInNewTab": false,
+  "normalizePinCursors": false,
+  "textPinStatesInSubmenu": false,
+  "enableSecondScreen": false,
+  "secondScreenFolder": "ZoomMap/SecondScreen",
+  "openZoomMapNotesInReadingMode": false
+}

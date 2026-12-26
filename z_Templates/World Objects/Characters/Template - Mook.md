@@ -2,7 +2,6 @@
 tags:
   - "#Character"
 charRole:
-charType: 
 locatedIn: 
 associatedGroup: 
 image: z_Assets/icons/Person.svg
@@ -30,46 +29,58 @@ gear:
 %% 
 ```statblock
 layout: Cyberpunk RED Simple
-note: "filepath here"
+note: 
+
+associatedGroup: 
+locatedIn:
+imageToken:
+charRole:
+
 name: Name
-MookStatsLine:
+MookStatsLine: [Combat Number, Initiative, COOL, MOVE]
 HitPoints: 
 DeathSave: 
 charReputation: 
 
 Weapon1: 
-Weapon1Note: 
-Weapon1Dmg:
+Weapon1Dmg: 
 Weapon2: 
-Weapon2Note:
 Weapon2Dmg: 
-Weapon3: 
-Weapon3Note: 
-Weapon3Dmg:
-BodyArmor:
-BodySP:
-HeadArmor:
-HeadSP:
-
+ArmorBody: 
+ArmorHead: 
+ArmorBodySP: 
+ArmorHeadSP: 
 
 skills:
-
+- name: Important Skill Bases
+  desc: (list of skills)
 gear: 
-
+- name: Cyberware
+  desc: (list cyberware)
 cyberware:
-
+- name: Gear
+  desc: (list gear)
 notes: 
 ```
-
-## Summary
-Lorem Ipsum
-
 <div style="clear: both;"></div>
 
-##  Places 
-![[Locations.base#Associated]]
+## Summary
+{{description}}
 
-##  Organizations
-![[Organizations.base#Associated]]
-
+```meta-bind
+INPUT[select(
+option(1, Places),
+option(2, People),
+option(3, Organizations),
+class(tabbed))]
+```
+>[!tabbed-box]
+>> [!div]
+>> ![[Locations.base#Associated]]
+>
+>> [!div]
+>> ![[Characters.base#Associated]]
+>
+>> [!div]
+>> ![[Organizations.base#Associated]]
 

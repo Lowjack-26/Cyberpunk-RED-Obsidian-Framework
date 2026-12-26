@@ -5,9 +5,13 @@ Organizations are groups of individuals sharing a functional purpose or defined 
 **Type:** String List
 Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 
+## Tags:
+Organizations have these tags:
+- `#Organization/(type)`, as listed in ![[#orgType]].
+- Activities, as defined in ![[Tag Structure]]
+
 ## orgType
-**Type:** String List
-The type of organization. Impacts properties and listing structures.
+Choose one structural tag using the category below, for example `#Organization/Gang`. See [[Tag Structure#Organizations]].
 
 | Category      | Use / Definition                                                                                    | Examples                                   | Don't use for...                                                                  |
 | ------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------- |
@@ -16,10 +20,9 @@ The type of organization. Impacts properties and listing structures.
 | `Gang`        | A group bound together in interest of power, territory, or identity.<br><br>As defined by NC2045.   | [[6th Street]], [[Bozos]]                  |                                                                                   |
 | `Criminal`    | An extended organization whose primary function is criminal enterprise.<br><br>As defined by NC2045 | [[The Consortium]], [[El Norte Cartel]]    | Corporations that do crimes (all of them, lol). Arbitrary size cutoff from gangs. |
 | `Nomad`       | Nomad nations, clans, families, etc.                                                                |                                            | Raffen Shiv are a Nomad org, but specific Raffen groups are Gangs.                |
-| `Group`       | Groups that don't fall within                                                                       |                                            |                                                                                   |
+| `Group`       | Other groups, such as neighborhood associations                                                                       |                                            |                                                                                   |
 ## orgActivities
-**Type:** String List
-The function of the organization or the activities it takes part in (mostly for criminals).
+Use shared subject tags such as `#Medical` or `#Extortion`. Repeat the selected activities on the **Activities** line as clickable tags. See [[Tag Structure#Activities and specialties]] and [[Tag Structure#Infoboxes]].
 
 ## orgLeader
 **Type:** `Character` Object
@@ -43,6 +46,7 @@ Defines where the organization operates.  This is **not** for locations owned or
 | `Gang`        | Lower                                                 |
 | `Nomad`       | Upper (Families), Lower (Packs/Clans)                 |
 | `Groups`      | Either                                                |
+
 ## orgHQ
 **Type:** `Location` Object
 A location that is the formal headquarters of an organization, if one exists.

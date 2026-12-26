@@ -3,19 +3,22 @@
 List (Strings)
 Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 
+## Tags
+See [[Tag Structure#Characters]] for identity, difficulty and shared subjects.
+- `#Character/PC` or `#Character/NPC`
+- For NPCs with a known tier, choose one
+	- `#Everyday`
+	- `#Mook`
+	- `#LT`
+	- `#Miniboss`
+	- `#Boss`
+- `#Hardened`, for qualifying PCs or NPCs
+- `#Generic`, if generic
+- `#Homebrew` if homebrew
+
 # charRole
 **Type:** String List
 Character Role and Level, if any, i.e. "Media 4" or "Solo 5." Each role and level should be a single string on the list.
-
-## charType
-**Type:** String
-- The PC's tagline or archetype (i.e. "Rogue Netwatch Agent")
-- The NPC's level (using Danger Gal Dossier ratings):
-	- Mook
-	- LT
-	- Miniboss
-	- Boss
-	- \+ Hardened modifier
 
 ## Age 
 **Type:** Number
