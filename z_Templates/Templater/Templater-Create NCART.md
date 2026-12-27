@@ -1,4 +1,29 @@
 <%*
+
+// Local tag handling; no Function/Activity classification or external script.
+function buildTags(defaults, identity, selections, mechanical = []) {
+  function values(input) {
+    if (typeof input === "string" && input.trim().startsWith("[")) input = JSON.parse(input);
+    return [input].flat().map(value => String(value ?? "").trim()
+      .replace(/^#+/, "").replace(/^(Function|Activity)\//i, "")
+      .replace(/\s*\/\s*/g, "/").replace(/\s+/g, "-")).filter(Boolean);
+  }
+  const tags = new Map();
+  function add(tag) {
+    if (!/^[\p{L}\p{M}\p{N}_-]+(?:\/[\p{L}\p{M}\p{N}_-]+)*$/u.test(tag)) throw new Error("Invalid tag: " + tag);
+    if (!tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+  }
+  add(identity);
+  for (const tag of values(mechanical)) add(tag);
+  for (const tag of values(defaults)) {
+    if (/^(Character|Location|Organization)(\/|$)/i.test(tag)) continue;
+    if (identity.startsWith("Character/") && /^(Everyday|Mook|LT|Miniboss|Boss|Hardened|Generic)$/i.test(tag)) continue;
+    add(tag);
+  }
+  for (const tag of values(selections)) add(tag);
+  return [...tags.values()];
+}
+
 const { vault, workspace } = tp.app;
 const duplicateSelections = [];
 const modalForm = tp.app.plugins.plugins.modalforms?.api;
@@ -30,7 +55,7 @@ const sources = {
   SelectLocationOwnerGroup: worldSource + " and #Organization",
   SelectLocationOwner: worldSource + " and #Character and !#Generic",
   SelectSecurity: worldSource + " and #Organization",
-  ncartConnections: worldSource + " and (#Location/NCART or #Category/Location/NCART)",
+  ncartConnections: worldSource + " and (#Location or #Category/Location)",
 };
 
 const template = vault.getFileByPath("z_Templates/World Objects/Locations/Template-NCART.md");
@@ -76,9 +101,19 @@ function toWikilink(fieldName, label) {
 
 function toWikilinkValue(value, fieldName, label) {
   if (!value) return null;
+  if (["SelectLocationOwnerGroup", "SelectLocationOwner"].includes(fieldName)
+      && /^(Unknown|None)$/i.test(value)) {
+    return /^unknown$/i.test(value) ? "Unknown" : "None";
+  }
+
   if (/^\[\[[^\[\]\r\n]+\]\]$/.test(value)) return value;
 
-  const matches = dv.pages(sources[fieldName]).file.array()
+  let pages = dv.pages(sources[fieldName]);
+  if (fieldName === "ncartConnections") {
+    pages = pages.where(page => [page.locationUse].flat().includes("Transportation/NCART") ||
+      page.file.tags.some(tag => ["#Location/NCART", "#Category/Location/NCART", "#Transportation/NCART", "#Function/Transportation/NCART"].includes(tag)));
+  }
+  const matches = pages.file.array()
     .filter(file => file.name.toLowerCase() === value.toLowerCase());
 
   if (matches.length > 1) {
@@ -106,8 +141,7 @@ try {
   // Keep the template's defaults wherever the form supplies no value.
   const aliases = [...new Set([data.Aliases].flat().map(asText).filter(Boolean))];
   if (aliases.length) frontmatter.aliases = aliases;
-  frontmatter.locationType = [locationType];
-  frontmatter.tags = [...new Set([...[frontmatter.tags].flat().filter(Boolean), "Location/NCART"])];
+  frontmatter.tags = buildTags(frontmatter.tags, "Location/" + locationType);
   const lines = [data.ncartLine].flat().map(asText).filter(Boolean);
   if (lines.length) frontmatter.ncartLine = [...new Set(lines)];
   const connections = [data.ncartConnections].flat().map(asText).filter(Boolean);
@@ -119,9 +153,6 @@ try {
 
   const parent = toWikilink("SelectLocationContainer", "Parent location");
   if (parent) frontmatter.locatedIn = parent;
-
-  const uses = [data.SelectLocationUse].flat().map(asText).filter(Boolean);
-  if (uses.length) frontmatter.locationUse = uses;
 
   const owners = [
     toWikilink("SelectLocationOwnerGroup", "Owner organization"),

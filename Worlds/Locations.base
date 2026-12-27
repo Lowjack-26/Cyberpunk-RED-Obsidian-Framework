@@ -1,9 +1,13 @@
 filters:
   and:
     - file.inFolder("Worlds")
-    - file.tags.contains("Location")
+    - file.hasTag("Location")
     - '!file.inFolder("Worlds/Test World")'
 formulas:
+  Type: |-
+    if(note.locationType && list(note.tags).filter(value.toString().replace(/^#/, "").lower().startsWith("location/")).length == 0,
+      note.locationType,
+      list(note.tags).filter(value.toString().replace(/^#/, "").lower().startsWith("location/")).map(value.toString().replace(/^#/, "").slice(9)))
   locationDepth: |-
     [0,1,2,3,4,5].reduce(
         if(
@@ -20,32 +24,31 @@ formulas:
         list(file.asLink())
     )
 properties:
+  note.locationUse:
+    displayName: Location Use
   formula.locationDepth:
     displayName: locationDepth
   note.locatedIn:
     displayName: Located In
-  note.locationUse:
-    displayName: Location Use
 views:
   - type: table
     name: All Locations
     order:
       - file.name
+      - formula.Type
       - locatedIn
       - locationUse
       - locationOwner
       - Source
-      - locationType
       - tags
   - type: cards
     name: Located Here (Direct)
     filters:
       and:
         - locatedIn == this
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
     order:
       - file.name
-      - locatedIn
       - locationUse
     image: note.imageToken
     imageFit: contain
@@ -55,7 +58,7 @@ views:
     filters:
       and:
         - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
     order:
       - file.name
       - locatedIn

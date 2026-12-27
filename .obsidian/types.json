@@ -60,6 +60,9 @@
     "StatsLine1": "multitext",
     "StatsLine2": "multitext",
     "charBodySP": "number",
-    "charHeadSP": "number"
+    "charHeadSP": "number",
+    "locationUse": "multitext",
+    "orgActivities": "multitext",
+    "UtilityCode": "text"
   }
 }

@@ -1,4 +1,29 @@
 <%*
+
+// Local tag handling; no Function/Activity classification or external script.
+function buildTags(defaults, identity, selections, mechanical = []) {
+  function values(input) {
+    if (typeof input === "string" && input.trim().startsWith("[")) input = JSON.parse(input);
+    return [input].flat().map(value => String(value ?? "").trim()
+      .replace(/^#+/, "").replace(/^(Function|Activity)\//i, "")
+      .replace(/\s*\/\s*/g, "/").replace(/\s+/g, "-")).filter(Boolean);
+  }
+  const tags = new Map();
+  function add(tag) {
+    if (!/^[\p{L}\p{M}\p{N}_-]+(?:\/[\p{L}\p{M}\p{N}_-]+)*$/u.test(tag)) throw new Error("Invalid tag: " + tag);
+    if (!tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+  }
+  add(identity);
+  for (const tag of values(mechanical)) add(tag);
+  for (const tag of values(defaults)) {
+    if (/^(Character|Location|Organization)(\/|$)/i.test(tag)) continue;
+    if (identity.startsWith("Character/") && /^(Everyday|Mook|LT|Miniboss|Boss|Hardened|Generic)$/i.test(tag)) continue;
+    add(tag);
+  }
+  for (const tag of values(selections)) add(tag);
+  return [...tags.values()];
+}
+
 const generic = true;
 // Run with "Templater: Insert template". Creates a separate character note.
   const { vault, workspace } = tp.app;
@@ -99,15 +124,23 @@ const duplicateSelections = [];
     if (!frontmatter || typeof frontmatter !== "object" || Array.isArray(frontmatter)) {
       throw new Error("Expected YAML properties in " + templatePath);
     }
-    frontmatter.tags = [...new Set([...asList(frontmatter.tags).map(tag => tag.replace(/^#/, "")), "Character"])];
-    if (generic) frontmatter.tags = [...new Set([...frontmatter.tags, "Generic"])];
+    const isPC = !generic && data.CharType === "PC";
+    const oldTier = asText(data.CharType).replace(/^Hardened /, "");
+    const tier = asText(data.CharDifficulty) || oldTier;
+    const mechanical = [];
+    if (generic) mechanical.push("Generic");
+    if (!isPC && ["Everyday", "Mook", "LT", "Miniboss", "Boss"].includes(tier)) {
+      mechanical.push(tier);
+    }
+    if (enabled(data.toggleHardened) || /^Hardened /.test(data.CharType)) mechanical.push("Hardened");
+    frontmatter.tags = buildTags(frontmatter.tags,
+      isPC ? "Character/PC" : "Character/NPC", data.CharTags, mechanical);
     for (const [field, property] of Object.entries({
       Aliases: "aliases", CharRole: "charRole", Gender: "Gender", Source: "Source",
     })) {
       const values = asList(data[field]);
       if (values.length) frontmatter[property] = values;
     }
-    if (asText(data.CharType)) frontmatter.charType = asText(data.CharType);
     const age = numberFor("Age");
     if (age !== null) frontmatter.Age = age;
     for (const [field, property] of Object.entries({

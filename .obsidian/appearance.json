@@ -19,7 +19,8 @@
     "SailKite - TabsInObsidian",
     "NoPropertiesReadingMode",
     "custom_callouts",
-    "no-callout-indent"
+    "no-callout-indent",
+    "Limit Base Height"
   ],
   "nativeMenus": false,
   "baseFontSize": 16,

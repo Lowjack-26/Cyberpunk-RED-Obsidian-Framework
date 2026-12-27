@@ -1,6 +1,7 @@
 ---
 tags:
-  - "#Character"
+  - Character/NPC
+  - Generic
 charRole:
 locatedIn: 
 associatedGroup: 
@@ -67,6 +68,8 @@ notes:
 ## Summary
 {{description}}
 
+---
+
 ```meta-bind
 INPUT[select(
 option(1, Places),
@@ -76,11 +79,11 @@ class(tabbed))]
 ```
 >[!tabbed-box]
 >> [!div]
->> ![[Locations.base#Associated]]
+>> ![[Locations.base#Associated|limit-base-height]]
 >
 >> [!div]
->> ![[Characters.base#Associated]]
+>> ![[Characters.base#Associated|limit-base-height]]
 >
 >> [!div]
->> ![[Organizations.base#Associated]]
+>> ![[Organizations.base#Associated|limit-base-height]]
 

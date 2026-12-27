@@ -44,13 +44,13 @@ Statsline 2: WILL LUCK MOVE BODY EMP
 <div style="clear: both;"></div>
 
 ## Places 
-![[Locations.base#Associated]]
+![[Locations.base#Associated|limit-base-height]]
 
 ## Organizations
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 
 ## People 
-![[Characters.base#Associated]]
+![[Characters.base#Associated|limit-base-height]]
 
 ## Statblock
 %% 

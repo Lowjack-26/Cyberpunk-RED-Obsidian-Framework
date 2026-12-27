@@ -1,7 +1,38 @@
 <%*
+
+// Local tag handling; no Function/Activity classification or external script.
+function buildTags(defaults, identity, selections, mechanical = []) {
+  function values(input) {
+    if (typeof input === "string" && input.trim().startsWith("[")) input = JSON.parse(input);
+    return [input].flat().map(value => String(value ?? "").trim()
+      .replace(/^#+/, "").replace(/^(Function|Activity)\//i, "")
+      .replace(/\s*\/\s*/g, "/").replace(/\s+/g, "-")).filter(Boolean);
+  }
+  const tags = new Map();
+  function add(tag) {
+    if (!/^[\p{L}\p{M}\p{N}_-]+(?:\/[\p{L}\p{M}\p{N}_-]+)*$/u.test(tag)) throw new Error("Invalid tag: " + tag);
+    if (!tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+  }
+  add(identity);
+  for (const tag of values(mechanical)) add(tag);
+  for (const tag of values(defaults)) {
+    if (/^(Character|Location|Organization)(\/|$)/i.test(tag)) continue;
+    if (identity.startsWith("Character/") && /^(Everyday|Mook|LT|Miniboss|Boss|Hardened|Generic)$/i.test(tag)) continue;
+    add(tag);
+  }
+  for (const tag of values(selections)) add(tag);
+  return [...tags.values()];
+}
+
 const generic = false;
 // Run with "Templater: Insert template". Creates a separate character note.
   const { vault, workspace } = tp.app;
+const inboxNote = tp.config.template_file?.path === "z_Templates/Templater/Templater-Inbox Router.md" ? tp.config.target_file : null;
+if (inboxNote && (inboxNote.parent?.path !== "_Inbox" || (await vault.read(inboxNote)).trim())) {
+  new Notice("Inbox routing requires a blank note directly in _Inbox.");
+  return;
+}
+
 const duplicateSelections = [];
   const asText = value => String(value ?? "").trim();
   const asList = value => [...new Set([value].flat().map(asText).filter(Boolean))];
@@ -48,7 +79,7 @@ const duplicateSelections = [];
           { value: "Full", label: "Full" }, { value: "Simple", label: "Simple" }
         ] } });
     }
-    const result = await modalForm.openForm(form);
+    const result = await modalForm.openForm(form, inboxNote ? { values: { Name: inboxNote.basename } } : undefined);
     if (result?.status !== "ok") return;
     const data = result.getData();
     if (!generic && enabled(data.boolStatblock)) { const selected = asText(data.selectLayout).toLowerCase() || "full"; layout = ({ full: "Full", simple: "Simple" })[selected]; }
@@ -61,7 +92,7 @@ const duplicateSelections = [];
     }
     const destination = `${world.path}/Characters${generic ? "/Generic" : asText(data.CharType) === "PC" ? "/Players" : ""}`;
     const path = `${destination}/${name}.md`;
-    if (vault.getAbstractFileByPath(path)) throw new Error("A file already exists at " + path);
+    if (vault.getAbstractFileByPath(path) && vault.getAbstractFileByPath(path) !== inboxNote) throw new Error("A file already exists at " + path);
 
     function linksFor(fieldName) {
       const files = dv.pages(sources[fieldName]).file.array();
@@ -100,15 +131,23 @@ const duplicateSelections = [];
     if (!frontmatter || typeof frontmatter !== "object" || Array.isArray(frontmatter)) {
       throw new Error("Expected YAML properties in " + templatePath);
     }
-    frontmatter.tags = [...new Set([...asList(frontmatter.tags).map(tag => tag.replace(/^#/, "")), "Character"])];
-    if (generic) frontmatter.tags = [...new Set([...frontmatter.tags, "Generic"])];
+    const isPC = !generic && data.CharType === "PC";
+    const oldTier = asText(data.CharType).replace(/^Hardened /, "");
+    const tier = asText(data.CharDifficulty) || oldTier;
+    const mechanical = [];
+    if (generic) mechanical.push("Generic");
+    if (!isPC && ["Everyday", "Mook", "LT", "Miniboss", "Boss"].includes(tier)) {
+      mechanical.push(tier);
+    }
+    if (enabled(data.toggleHardened) || /^Hardened /.test(data.CharType)) mechanical.push("Hardened");
+    frontmatter.tags = buildTags(frontmatter.tags,
+      isPC ? "Character/PC" : "Character/NPC", data.CharTags, mechanical);
     for (const [field, property] of Object.entries({
       Aliases: "aliases", CharRole: "charRole", Gender: "Gender", Source: "Source",
     })) {
       const values = asList(data[field]);
       if (values.length) frontmatter[property] = values;
     }
-    if (asText(data.CharType)) frontmatter.charType = asText(data.CharType);
     const age = numberFor("Age");
     if (age !== null) frontmatter.Age = age;
     for (const [field, property] of Object.entries({
@@ -182,13 +221,22 @@ const duplicateSelections = [];
     }
 
     // Recheck after form interaction; never overwrite an existing note.
-    if (vault.getAbstractFileByPath(path)) throw new Error("A file already exists at " + path);
+    if (vault.getAbstractFileByPath(path) && vault.getAbstractFileByPath(path) !== inboxNote) throw new Error("A file already exists at " + path);
     if (!vault.getFolderByPath(destination)) await vault.createFolder(destination);
-    const note = await vault.create(path, "---\n" + stringifyYaml(frontmatter).trimEnd() + "\n---\n\n" + body);
+    const markdown = "---\n" + stringifyYaml(frontmatter).trimEnd() + "\n---\n\n" + body;
+  let note;
+  if (inboxNote) {
+    if ((await vault.read(inboxNote)).trim()) throw new Error("Inbox note is no longer blank; creation canceled to preserve its contents.");
+    if (inboxNote.path !== path) await tp.app.fileManager.renameFile(inboxNote, path);
+    tR += markdown;
+    note = inboxNote;
+  } else {
+    note = await vault.create(path, markdown);
+  }
     if (duplicateSelections.length) new Notice(
     'Note created with "Duplicate Selection" in ambiguous relationship fields. Please correct manually: '
       + duplicateSelections.join('; '), 15000);
-  await workspace.getLeaf(false).openFile(note);
+  if (!inboxNote) await workspace.getLeaf(false).openFile(note);
   } catch (error) {
     console.error("Create Character:", error);
     new Notice(error.message ?? String(error));

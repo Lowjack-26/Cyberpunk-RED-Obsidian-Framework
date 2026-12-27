@@ -28,4 +28,4 @@ Source: []
 # Description
 {{description}}
 
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]

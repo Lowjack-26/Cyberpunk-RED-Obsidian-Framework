@@ -2,7 +2,7 @@
 aliases:
   - The Mad Doctors
 tags:
-  - Organization
+  - Organization/Gang
 orgType:
   - Gang
 orgActivities:
@@ -36,10 +36,10 @@ A group of TT medics gone rogue, doing crazy shit like "pro bono" work.
 
 # Group Relations
 
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 
 # Locations
-![[Locations.base#Associated]]
+![[Locations.base#Associated|limit-base-height]]
 
 # Members
-![[Characters.base#Members]]
+![[Characters.base#Members|limit-base-height]]

@@ -1,8 +1,12 @@
 filters:
   and:
     - file.inFolder("Worlds")
-    - file.tags.contains("Organization")
+    - file.hasTag("Organization")
 formulas:
+  Type: |-
+    if(note.orgType && list(note.tags).filter(value.toString().replace(/^#/, "").lower().startsWith("organization/")).length == 0,
+      note.orgType,
+      list(note.tags).filter(value.toString().replace(/^#/, "").lower().startsWith("organization/")).map(value.toString().replace(/^#/, "").slice(13)))
   nestedloc1: if(locatedIn, file(locatedIn).properties.locatedIn)
   nestedloc2: if(formula.nestedloc1, file(formula.nestedloc1).properties.locatedIn)
   nestedloc3: if(formula.nestedloc2, file(formula.nestedloc2).properties.locatedIn)
@@ -23,9 +27,19 @@ formulas:
         ),
         list(file.asLink())
     )
+properties:
+  note.orgActivities:
+    displayName: Activities
 views:
   - type: table
     name: All Organizations
+    order:
+      - file.name
+      - formula.Type
+      - orgActivities
+      - locatedIn
+      - orgHQ
+      - orgLeader
   - type: cards
     name: Subgroups
     filters:
@@ -33,7 +47,7 @@ views:
         - or:
             - orgPartOf == this
             - if(formula.orgDepth.isType("number"), formula.orgDepth > 0, false)
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
     order:
       - file.name
     image: note.imageToken
@@ -43,7 +57,7 @@ views:
     name: Associated
     filters:
       and:
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
         - or:
             - file.hasLink(this.file)
             - this.file.hasLink(file)
@@ -56,4 +70,4 @@ views:
     name: Generics
     filters:
       and:
-        - file.tags.contains("Generic")
+        - file.hasTag("Generic")

@@ -36,8 +36,8 @@ Insert description here
 
 # Points of Interest
 Insert filter/view instructions here
-![[Locations.base]]
+![[Locations.base|limit-base-height]]
 
 # People
 Insert filter/view instructions here
-![[Characters.base]]
+![[Characters.base|limit-base-height]]

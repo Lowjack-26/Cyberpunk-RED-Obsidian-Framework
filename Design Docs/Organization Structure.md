@@ -7,22 +7,75 @@ Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 
 ## Tags:
 Organizations have these tags:
-- `#Organization/(type)`, as listed in ![[#orgType]].
-- Activities, as defined in ![[Tag Structure]]
-
-## orgType
-Choose one structural tag using the category below, for example `#Organization/Gang`. See [[Tag Structure#Organizations]].
+- `#Organization/(type)`, as listed below.
+- `#Homebrew`, if homebrew
 
 | Category      | Use / Definition                                                                                    | Examples                                   | Don't use for...                                                                  |
 | ------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------- |
-| `Corporation` | An official corporation or business, regardless of size.                                            | [[Militech]], [[Arasaka]]                  | Primarily criminal organizations.<br><br>Meta Corp are Nomads.                    |
+| `Corporation` | An official corporation or business, regardless of size.                                            | [[Militech International]], [[Arasaka]]                  | Primarily criminal organizations.<br><br>Meta Corp are Nomads.                    |
 | `Government`  | Governments or institutions fulfilling government purposes                                          | [[Night City Council]], [[NUSA]], [[NCPD]] | Corporations or groups contracted for government jobs                             |
 | `Gang`        | A group bound together in interest of power, territory, or identity.<br><br>As defined by NC2045.   | [[6th Street]], [[Bozos]]                  |                                                                                   |
 | `Criminal`    | An extended organization whose primary function is criminal enterprise.<br><br>As defined by NC2045 | [[The Consortium]], [[El Norte Cartel]]    | Corporations that do crimes (all of them, lol). Arbitrary size cutoff from gangs. |
 | `Nomad`       | Nomad nations, clans, families, etc.                                                                |                                            | Raffen Shiv are a Nomad org, but specific Raffen groups are Gangs.                |
-| `Group`       | Other groups, such as neighborhood associations                                                                       |                                            |                                                                                   |
+| `Security` | A group built for security. |
+| `Group`       | Other groups, such as neighborhood associations                                                     |                                            |                                                                                   |
 ## orgActivities
-Use shared subject tags such as `#Medical` or `#Extortion`. Repeat the selected activities on the **Activities** line as clickable tags. See [[Tag Structure#Activities and specialties]] and [[Tag Structure#Infoboxes]].
+**Type:** String List
+Describes what the organization does; multiple entries allowed. For clarity, "legitimate" activities are listed separately below from criminal activities.
+
+| **Business**   | Notes |
+| -------------- | ----- |
+| Aerospace      |       |
+| Agriculture    |       |
+| Bioengineering |       |
+| Bodysculpting  |       |
+| Communications |       |
+| Construction   |       |
+| Courier        |       |
+| Cybernetics    |       |
+| Electronics    |       |
+| Energy         |       |
+| Engineering    |       |
+| Entertainment  |       |
+| Finance        |       |
+| NET Security   |       |
+| Media          |       |
+| Medical        |       |
+| Networking     |       |
+| Pharmaceutical |       |
+| Robotics       |       |
+| Transportation |       |
+
+| **Criminal**      | Notes                                     |
+| ----------------- | ----------------------------------------- |
+| Blackmail         |                                           |
+| Bloodsport        |                                           |
+| Counterfeiting    |                                           |
+| Courier           |                                           |
+| Drugs             |                                           |
+| Espionage         |                                           |
+| Extortion         |                                           |
+| Gambling          |                                           |
+| Hanging-Out       |                                           |
+| Megaviolence      |                                           |
+| Mercenary         |                                           |
+| Money-Laundering  |                                           |
+| Mugging           |                                           |
+| Mutual-Aid        |                                           |
+| Partying          |                                           |
+| Petty-Theft       |                                           |
+| Piracy            |                                           |
+| Pranking          |                                           |
+| Protection        | For protection gangs, not lawful security |
+| Racing            |                                           |
+| Random-Violence   |                                           |
+| Scavving          |                                           |
+| Sex Work          |                                           |
+| Smuggling         |                                           |
+| Survival          |                                           |
+| Targeted-Violence |                                           |
+| Terrorism         |                                           |
+| Vigilante         |                                           |
 
 ## orgLeader
 **Type:** `Character` Object
@@ -38,7 +91,7 @@ A property that captures if an organization is subordinate to another organizati
 **Type:** `Location` Object
 Defines where the organization operates.  This is **not** for locations owned or operated by the organization - that relationship is captured by the location note. As a general rule of thumb, all entries should only be one tier of location ([[Location Structure#Higher locationTypes |Higher]] or [[Location Structure#Lower locationTypes |Lower]]) at the lowest level that is useful for distinction (i.e. NCPD shouldn't list all the districts of Night City, nor should NCPD be operating in "NorCal").
 
-| orgType       | Uses locationType                                     |
+| Type          | Typically Uses                                        |
 | ------------- | ----------------------------------------------------- |
 | `Corporation` | Upper (Overall), Lower (Subsidiaries, specific teams) |
 | `Government`  | Upper                                                 |

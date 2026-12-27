@@ -1,6 +1,6 @@
 ---
 tags:
-  - "Character"
+  - Character/NPC
 charRole:
 Age: 
 Gender: 
@@ -10,11 +10,6 @@ image: z_Assets/icons/Person.svg
 imageToken: z_Assets/icons/Person.svg
 Source:
 ---
-
-%% 
-Statsline 1: INT REF DEX TECH COOL
-Statsline 2: WILL LUCK MOVE BODY EMP
-%% 
 
 > [!infobox]+
 > # `=this.file.name`
@@ -32,10 +27,11 @@ Statsline 2: WILL LUCK MOVE BODY EMP
 > Age | `VIEW[{Age}]` |
 
 # `=this.file.name`
-## Summary
 Lorem Ipsum
 
 <div style="clear: both;"></div>
+
+---
 
 ```meta-bind
 INPUT[select(
@@ -46,23 +42,23 @@ class(tabbed))]
 ```
 >[!tabbed-box]
 >> [!div]
->> ![[Locations.base#Associated]]
+>> ![[Locations.base#Associated|limit-base-height]]
 >
 >> [!div]
->> ![[Characters.base#Associated]]
+>> ![[Characters.base#Associated|limit-base-height]]
 >
 >> [!div]
->> ![[Organizations.base#Associated]]
+>> ![[Organizations.base#Associated|limit-base-height]]
 
 %% Old View
 ## Places 
-![[Locations.base#Associated]]
+![[Locations.base#Associated|limit-base-height]]
 
 ## Organizations
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 
 ## People 
-![[Characters.base#Associated]]
+![[Characters.base#Associated|limit-base-height]]
 %%
 
 ## Statblock

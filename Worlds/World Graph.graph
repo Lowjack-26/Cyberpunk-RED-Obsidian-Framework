@@ -1,0 +1,1584 @@
+{
+  "format": "graphs-plus",
+  "version": 1,
+  "mode": "vault",
+  "options": {
+    "collapse-filter": false,
+    "search": "path:Worlds/Baseline",
+    "showTags": false,
+    "showAttachments": false,
+    "hideUnresolved": false,
+    "showOrphans": true,
+    "collapse-color-groups": false,
+    "colorGroups": [
+      {
+        "query": "tag:#Location ",
+        "color": {
+          "a": 1,
+          "rgb": 12981525
+        }
+      },
+      {
+        "query": "tag:#Organization ",
+        "color": {
+          "a": 1,
+          "rgb": 14725458
+        }
+      },
+      {
+        "query": "tag:#Character ",
+        "color": {
+          "a": 1,
+          "rgb": 1500403
+        }
+      }
+    ],
+    "collapse-display": true,
+    "showArrow": false,
+    "textFadeMultiplier": 0,
+    "nodeSizeMultiplier": 1,
+    "lineSizeMultiplier": 1,
+    "collapse-forces": true,
+    "centerStrength": 0.3677419354838709,
+    "repelStrength": 10.6799443195203,
+    "linkStrength": 1,
+    "linkDistance": 124,
+    "scale": 0.09664826687030016,
+    "close": false
+  },
+  "camera": {
+    "scale": 0.09664826687030016,
+    "x": 627,
+    "y": 674.5
+  },
+  "positions": {
+    "100-0 G3 Gun Gal": [
+      1510.5,
+      576.5
+    ],
+    "96-1 Fever Dream": [
+      -1764.8,
+      16
+    ],
+    "Acme": [
+      1202.2,
+      2249.5
+    ],
+    "Adorable": [
+      1126.3,
+      1300.1
+    ],
+    "Albino Alligator Car Wash": [
+      172.5,
+      1460.2
+    ],
+    "Aldecaldo": [
+      38.7,
+      2135.6
+    ],
+    "Aldecaldo Family": [
+      90.2,
+      2767.6
+    ],
+    "Aldecaldo Peacekeepers HQ": [
+      -26.5,
+      2803.6
+    ],
+    "Amber Room": [
+      2857.8,
+      769
+    ],
+    "Andrea Lee": [
+      -1632.7,
+      2135.5
+    ],
+    "Andrew Scythe III": [
+      -2478.3,
+      73.5
+    ],
+    "Andy Mayberry": [
+      -687.1,
+      1858.6
+    ],
+    "Apex": [
+      -2026.1,
+      -1052.1
+    ],
+    "Arasaka": [
+      644.6,
+      638
+    ],
+    "Ascension Deck 3": [
+      930.8,
+      -753.4
+    ],
+    "Bar of Gold": [
+      -2550.1,
+      1739.2
+    ],
+    "Baron D": [
+      -7.2,
+      1323.5
+    ],
+    "Beloved Gaping Maw of the Gibbering Eye": [
+      -1678.7,
+      160.6
+    ],
+    "Bengal Khan": [
+      -1251.7,
+      70.7
+    ],
+    "Big Bruno": [
+      261.5,
+      1420.9
+    ],
+    "Biotechnica": [
+      -851,
+      -2109.7
+    ],
+    "Biotechnica Security": [
+      -793.5,
+      -2184.8
+    ],
+    "BloodGuts": [
+      -634.3,
+      177.7
+    ],
+    "Brainiacs": [
+      2974.1,
+      153.5
+    ],
+    "Bratva": [
+      2559.5,
+      817.2
+    ],
+    "Bread and Roses": [
+      774.8,
+      1501.9
+    ],
+    "Brick Coleman": [
+      -2155.6,
+      -892.6
+    ],
+    "Bruce McCain": [
+      -2145.6,
+      880.2
+    ],
+    "Burai": [
+      887.6,
+      335.7
+    ],
+    "COG Military Police Station": [
+      2776.9,
+      -1185.2
+    ],
+    "Calliope": [
+      -1475.6,
+      -1296.7
+    ],
+    "Calypso": [
+      2475,
+      1267.2
+    ],
+    "Canary": [
+      716.6,
+      1569.1
+    ],
+    "Captain Jennifer Quick": [
+      2638.1,
+      -1127.1
+    ],
+    "Captain Tommy Dominguez": [
+      -337.1,
+      932.9
+    ],
+    "Carrion": [
+      -2140,
+      -442
+    ],
+    "Castaways": [
+      542.3,
+      952.6
+    ],
+    "Chapel 'Titan' Suluku": [
+      2384.4,
+      -1845.4
+    ],
+    "Charter Hill": [
+      -107.5,
+      265.3
+    ],
+    "Chatelaine’s": [
+      -302.5,
+      1302.5
+    ],
+    "Chrome Cross": [
+      -571.7,
+      411
+    ],
+    "CitiNet": [
+      969.2,
+      -673.8
+    ],
+    "Club Atlantis": [
+      -1169.4,
+      -1874
+    ],
+    "Colonel Viola Basset": [
+      -1472.7,
+      -803.7
+    ],
+    "Consulate Causeway": [
+      -1396.6,
+      -679.1
+    ],
+    "Continental Brands": [
+      -883.5,
+      -2506.1
+    ],
+    "Continental Brands Security": [
+      -833.5,
+      -2560.2
+    ],
+    "Corpse Reviver": [
+      -851.8,
+      1672.8
+    ],
+    "Crawling Cobras": [
+      -1369.9,
+      -278.2
+    ],
+    "DV Rambling Rose": [
+      2763.2,
+      104.3
+    ],
+    "Danger Gal": [
+      -1278.7,
+      -1566
+    ],
+    "David Ling Po": [
+      -733,
+      1090.4
+    ],
+    "Diggers": [
+      -1368.7,
+      -156.5
+    ],
+    "Dillon Murphy": [
+      -1247.5,
+      -2353.8
+    ],
+    "Dorothy": [
+      699.6,
+      21.1
+    ],
+    "Downtown": [
+      -983.8,
+      316.2
+    ],
+    "Dream Forest Development": [
+      -409.5,
+      2109.8
+    ],
+    "Edwina 'Eddy' Sing": [
+      -970.6,
+      1242.9
+    ],
+    "Emerald City": [
+      715.2,
+      -67.4
+    ],
+    "Emilia Ortega": [
+      -318.6,
+      -1307.1
+    ],
+    "Exec Zone": [
+      -1285.1,
+      -665.7
+    ],
+    "Fax-Press Publishing": [
+      782.9,
+      -2396.3
+    ],
+    "Felicia Dixon": [
+      1906.4,
+      -772
+    ],
+    "Final Frontiers": [
+      464.3,
+      925.9
+    ],
+    "Fixie": [
+      2643.8,
+      130.6
+    ],
+    "Flowertown": [
+      -367,
+      1250.8
+    ],
+    "Forlorn Hope": [
+      -2484.2,
+      -442.4
+    ],
+    "Fort Sumter": [
+      -1733.6,
+      600.7
+    ],
+    "Frankie Sparks": [
+      1899.7,
+      259.1
+    ],
+    "FreeFall": [
+      -2173.7,
+      377.2
+    ],
+    "From the Ashes": [
+      -2579.8,
+      -695.2
+    ],
+    "Future BuildWorks": [
+      1533.5,
+      -977.5
+    ],
+    "General Donald Lundee": [
+      -174.7,
+      -192.6
+    ],
+    "Gomez": [
+      -2696.5,
+      396.1
+    ],
+    "Graceland Medical": [
+      -1133.4,
+      140.7
+    ],
+    "Greg": [
+      871,
+      -1895.1
+    ],
+    "Greta’s": [
+      -170.8,
+      1285.9
+    ],
+    "Guangbo Tower": [
+      -771.8,
+      1158.2
+    ],
+    "GunMart": [
+      3075.4,
+      230.6
+    ],
+    "HF&S Construction": [
+      -1303.7,
+      1881.8
+    ],
+    "HF&S Corporation": [
+      -1400.8,
+      1853.6
+    ],
+    "HTown": [
+      1756.6,
+      564.6
+    ],
+    "Haakensen Tower": [
+      -2493.8,
+      -28.5
+    ],
+    "Harbor Patrol HQ": [
+      2625.5,
+      1311
+    ],
+    "Hazumi Ihara": [
+      1447.9,
+      640.9
+    ],
+    "Helene Riese": [
+      -1341.6,
+      576.9
+    ],
+    "Heywood": [
+      540.4,
+      1739.2
+    ],
+    "Heywood Docks": [
+      -1512.7,
+      1875.4
+    ],
+    "Heywood Industrial Zone": [
+      2787.2,
+      488.2
+    ],
+    "Hichigo Kanzaki": [
+      1489.8,
+      -907.5
+    ],
+    "Hornet": [
+      -658.4,
+      35.5
+    ],
+    "Hot Zone": [
+      -1011.7,
+      -159
+    ],
+    "Ingenue": [
+      -2560.9,
+      -472.4
+    ],
+    "Isaiah \"Gunslinger\" Hurston": [
+      -1656.2,
+      776.9
+    ],
+    "Isaiah 'Gunslinger' Hurston": [
+      -1719.4,
+      679.1
+    ],
+    "Jade Blossom Spa": [
+      -969.9,
+      915.9
+    ],
+    "Japantown": [
+      1514.2,
+      -1091.2
+    ],
+    "Jenny Jett": [
+      -2631.3,
+      -645.4
+    ],
+    "Jenny Nails": [
+      1908.8,
+      94
+    ],
+    "Jesse James' Kosher Deli": [
+      -2179.3,
+      -795.9
+    ],
+    "Jimmy 'Dequiallo' Miles": [
+      1828.2,
+      506.9
+    ],
+    "John 'The Professor' Freeman": [
+      -2594.4,
+      -588.5
+    ],
+    "John Jones": [
+      2012.9,
+      -452.3
+    ],
+    "Johnny Rydell": [
+      -674,
+      -988.6
+    ],
+    "Kabuki": [
+      961.2,
+      534.4
+    ],
+    "Kennedys": [
+      584.6,
+      890.3
+    ],
+    "Kissy": [
+      -2536.1,
+      -748.3
+    ],
+    "La Perrera": [
+      2366.9,
+      -1633.9
+    ],
+    "Lazarus Regional HQ": [
+      -1347.6,
+      -955.1
+    ],
+    "Little China": [
+      -675.4,
+      748.9
+    ],
+    "Locals": [
+      735.7,
+      -2572.2
+    ],
+    "London": [
+      863.6,
+      -378.7
+    ],
+    "Lu Zho": [
+      -1035.6,
+      845.2
+    ],
+    "Lucy": [
+      -1521.9,
+      -1778.8
+    ],
+    "Lynn Skiv": [
+      -1477.6,
+      1745.1
+    ],
+    "Lys 'Refrain' Scharer": [
+      -606,
+      -1504.5
+    ],
+    "MAX-TAC HQ": [
+      896.9,
+      -1057.7
+    ],
+    "Macario Custodio": [
+      -126.9,
+      2748.8
+    ],
+    "Magnificent Curtis": [
+      852.8,
+      -234.4
+    ],
+    "Mario 'Corona' Fernandez": [
+      -2340.6,
+      1860.6
+    ],
+    "Max Hammerman": [
+      849.4,
+      -1140.6
+    ],
+    "Maxime Raunch": [
+      -239.6,
+      1326.4
+    ],
+    "May": [
+      972.6,
+      2947.3
+    ],
+    "Megabuilding H11": [
+      1440.7,
+      -1152.2
+    ],
+    "Megabuilding H4": [
+      -2425.8,
+      1997.5
+    ],
+    "Michiko Sanderson": [
+      -1125.4,
+      -1955.1
+    ],
+    "Militech Offices": [
+      -437.6,
+      899.3
+    ],
+    "Mister Rieper": [
+      2093.1,
+      2043.8
+    ],
+    "Molly Anderson": [
+      -878.8,
+      2225.1
+    ],
+    "Molly May": [
+      -1718.5,
+      747.4
+    ],
+    "Mrs. Suzuki": [
+      708,
+      2838.2
+    ],
+    "NCPD Precinct 1": [
+      239.7,
+      -1898
+    ],
+    "NCU": [
+      1341.1,
+      2147.8
+    ],
+    "NCU Administration Building": [
+      1567.4,
+      1909.8
+    ],
+    "NPCD": [
+      -1338.1,
+      -2245.9
+    ],
+    "Network 54 Plaza": [
+      -1478,
+      -872
+    ],
+    "New Libertine Tower": [
+      -1264.7,
+      654.6
+    ],
+    "New Westbrook": [
+      283.7,
+      910.8
+    ],
+    "Night City Co-Prosperity Sphere": [
+      680.8,
+      509.9
+    ],
+    "Night City Council": [
+      114.2,
+      -1095.6
+    ],
+    "Night City News Today!": [
+      -618.9,
+      -2186.5
+    ],
+    "Night City Plaza": [
+      -1297.8,
+      1107.4
+    ],
+    "Night City Symphony Hall": [
+      1288.6,
+      2223.3
+    ],
+    "Night City University": [
+      1500.9,
+      1988
+    ],
+    "Night Corp": [
+      -1026.8,
+      -1408.4
+    ],
+    "Nightingale Theater": [
+      -1413.7,
+      1027.2
+    ],
+    "Nomads": [
+      401.5,
+      264
+    ],
+    "None": [
+      110.3,
+      -2557.2
+    ],
+    "NorCal": [
+      2012.6,
+      -537.6
+    ],
+    "NorCal COG": [
+      2737.5,
+      -872.6
+    ],
+    "NorCal Government": [
+      1889.3,
+      -690.6
+    ],
+    "NorCal Marshal's Compound": [
+      1958.3,
+      -380.5
+    ],
+    "NorCal Military Base": [
+      2884.1,
+      -935.2
+    ],
+    "Norman": [
+      -373.9,
+      -1742.2
+    ],
+    "North California": [
+      564.2,
+      -808.7
+    ],
+    "North Heywood": [
+      -982.2,
+      -995.7
+    ],
+    "Old Combat Zone": [
+      -1751.5,
+      -496.2
+    ],
+    "Old Japantown": [
+      1.7,
+      193
+    ],
+    "Ophelia": [
+      -2733.6,
+      323.3
+    ],
+    "Pa Saddlefoot": [
+      733.6,
+      2998.1
+    ],
+    "Pacifica": [
+      -1029.4,
+      2177.2
+    ],
+    "Pacifica Playground": [
+      -415.8,
+      1448.3
+    ],
+    "Patrons": [
+      -312.6,
+      -3004.6
+    ],
+    "Playland by the Sea": [
+      -589.1,
+      1339.5
+    ],
+    "Populi": [
+      -338.1,
+      465
+    ],
+    "Port of Night City": [
+      2697.8,
+      1009.3
+    ],
+    "Princessland": [
+      1075.9,
+      1384.5
+    ],
+    "Raffen Shiv": [
+      459.4,
+      1730.3
+    ],
+    "Rancho Coronado": [
+      -35.6,
+      883.3
+    ],
+    "Raven Microcybernetics": [
+      -2182.5,
+      805.7
+    ],
+    "Raven Microcybernetics HQ": [
+      -2070.4,
+      914.7
+    ],
+    "Reclamation Zone": [
+      2195.7,
+      -1858.5
+    ],
+    "Redline": [
+      1895.2,
+      1.2
+    ],
+    "Renee Dorn": [
+      1562.3,
+      1801.4
+    ],
+    "Ricky Hamilton": [
+      -960.1,
+      2227.1
+    ],
+    "Rogue Amendiares": [
+      -2458.4,
+      -754.1
+    ],
+    "Roman Catholic Church": [
+      -1719.7,
+      -1951.2
+    ],
+    "Roxxi": [
+      -2619.8,
+      -523.3
+    ],
+    "Ruben Meza": [
+      -45.1,
+      2105
+    ],
+    "SK Securities HQ": [
+      -1534.7,
+      2189
+    ],
+    "SNC Volunteer Fire Station": [
+      -2188.6,
+      288.6
+    ],
+    "Salinas": [
+      375.8,
+      368.6
+    ],
+    "Salon de Valentino": [
+      115.9,
+      2121
+    ],
+    "Samuel Twist": [
+      950.8,
+      -591.7
+    ],
+    "San Luis Obispo": [
+      1490,
+      -608.2
+    ],
+    "San Luis Obispo County Sheriff's Station": [
+      1863.9,
+      -842.6
+    ],
+    "Santo Domingo": [
+      26.2,
+      2345.1
+    ],
+    "Sebastian 'Shakespeare' McBride": [
+      -1374.9,
+      1094.9
+    ],
+    "Segotari Discovery Zone": [
+      -234.5,
+      877.7
+    ],
+    "Seven Nations": [
+      330.6,
+      175.1
+    ],
+    "Shin Kanzaki": [
+      1372.4,
+      -1176.5
+    ],
+    "Shinobu the Second": [
+      699.6,
+      587.6
+    ],
+    "Snake Nation": [
+      -1584.4,
+      780
+    ],
+    "Solomon \"X\" Wright": [
+      -823.7,
+      -800.9
+    ],
+    "Solomon 'X' Wright": [
+      -609.9,
+      -679.6
+    ],
+    "Souls Respite": [
+      -1722.9,
+      -72.1
+    ],
+    "South Night City": [
+      -1989.8,
+      -42.5
+    ],
+    "Stallones": [
+      677.6,
+      855.5
+    ],
+    "TODO": [
+      133.7,
+      593.7
+    ],
+    "Tanson": [
+      -501.9,
+      2102.1
+    ],
+    "Tearjerker": [
+      -2108.4,
+      429.2
+    ],
+    "The Armory": [
+      -767.1,
+      -685.5
+    ],
+    "The Beloved Gaping Maw of the Gibbering Eye": [
+      -1750.5,
+      102.4
+    ],
+    "The Boneyard": [
+      -2726.5,
+      233.9
+    ],
+    "The Columbarium": [
+      2191.9,
+      1810.1
+    ],
+    "The Farnsworth Building": [
+      -1971.5,
+      -1117.4
+    ],
+    "The Glen": [
+      -1507.9,
+      273.5
+    ],
+    "The Master": [
+      1108.7,
+      2213.1
+    ],
+    "The NET": [
+      886,
+      -303.2
+    ],
+    "The Obituary": [
+      1862,
+      341.8
+    ],
+    "The Outskirts": [
+      604.8,
+      1696.9
+    ],
+    "The Underground": [
+      940,
+      2793.9
+    ],
+    "Thelas Nation": [
+      2597.2,
+      979.8
+    ],
+    "Theresa Valentino": [
+      176.6,
+      2067.4
+    ],
+    "Tim Ward": [
+      325.6,
+      -311
+    ],
+    "Totentanz": [
+      -301.9,
+      -428.1
+    ],
+    "Trauma Team Tower": [
+      -1427.4,
+      -925.1
+    ],
+    "Tyger Works Tower": [
+      888.7,
+      427.1
+    ],
+    "University District": [
+      1084,
+      1709.3
+    ],
+    "Unknown": [
+      68.1,
+      -2403.8
+    ],
+    "Upper Marina": [
+      -49.7,
+      520.4
+    ],
+    "Valya": [
+      2773.3,
+      663
+    ],
+    "Vicktor Vang": [
+      676.6,
+      786.8
+    ],
+    "Viktor Vang": [
+      641.5,
+      922.6
+    ],
+    "Vox": [
+      -482.9,
+      496.5
+    ],
+    "Vyriy": [
+      2601.1,
+      685.9
+    ],
+    "Ward Security HQ": [
+      271.7,
+      -435.5
+    ],
+    "Warlock": [
+      -525,
+      -327.4
+    ],
+    "Washington DC": [
+      -189.6,
+      -17.3
+    ],
+    "Watson Development": [
+      1405,
+      105.3
+    ],
+    "West Hill Church of God": [
+      -475.8,
+      -934.7
+    ],
+    "Woodland Park": [
+      -1485.7,
+      -1215.9
+    ],
+    "World Stock Exchange": [
+      -1460.7,
+      -733.3
+    ],
+    "Worlds/Baseline/Characters/3-Piece.md": [
+      -249.4,
+      -2883.3
+    ],
+    "Worlds/Baseline/Characters/80-20.md": [
+      -334.8,
+      -1639.2
+    ],
+    "Worlds/Baseline/Characters/Amanda Polishchuk.md": [
+      -216.6,
+      -1411.5
+    ],
+    "Worlds/Baseline/Characters/Artie Murdock.md": [
+      991.9,
+      -2012.9
+    ],
+    "Worlds/Baseline/Characters/Brain.md": [
+      -353.6,
+      -2907.7
+    ],
+    "Worlds/Baseline/Characters/Fast Eddie.md": [
+      -765.6,
+      -2599.8
+    ],
+    "Worlds/Baseline/Characters/Father Kevin.md": [
+      -1485.4,
+      -2013.4
+    ],
+    "Worlds/Baseline/Characters/Father Paul.md": [
+      -1618.8,
+      -1805.6
+    ],
+    "Worlds/Baseline/Characters/Generic/Neighborhood Tech.md": [
+      2447.6,
+      1676.3
+    ],
+    "Worlds/Baseline/Characters/Kate Mulvaney.md": [
+      -1326.9,
+      -2328
+    ],
+    "Worlds/Baseline/Characters/Leonardo Calvano.md": [
+      -228.5,
+      -2475
+    ],
+    "Worlds/Baseline/Characters/Lucy Paul.md": [
+      -1594.8,
+      -1901.2
+    ],
+    "Worlds/Baseline/Characters/Madame Zorina.md": [
+      995.4,
+      -2262.7
+    ],
+    "Worlds/Baseline/Characters/Polly.md": [
+      -322.1,
+      -2440.5
+    ],
+    "Worlds/Baseline/Characters/Rockaby Rozalyn.md": [
+      -347.6,
+      -2029.7
+    ],
+    "Worlds/Baseline/Characters/Ziggy 'Front' Page.md": [
+      -540.9,
+      -2014.4
+    ],
+    "Worlds/Baseline/Locations/Area/Biotechnica Reference Forest RF-14.md": [
+      -682.6,
+      -2026.9
+    ],
+    "Worlds/Baseline/Locations/Area/Bristol Business Park Park.md": [
+      222.7,
+      -2393.5
+    ],
+    "Worlds/Baseline/Locations/Area/Kaito Market.md": [
+      524.6,
+      -1777.8
+    ],
+    "Worlds/Baseline/Locations/Building/101-1 Killzone.md": [
+      -132.7,
+      -2111.5
+    ],
+    "Worlds/Baseline/Locations/Building/Bristol Business Park.md": [
+      404.1,
+      -2441
+    ],
+    "Worlds/Baseline/Locations/Building/Camden Court.md": [
+      -82.6,
+      -1754.4
+    ],
+    "Worlds/Baseline/Locations/Building/Chopper's.md": [
+      -221.7,
+      -1736.6
+    ],
+    "Worlds/Baseline/Locations/Building/Continental Brands Vertical Neighborhood.md": [
+      -720.8,
+      -2397.7
+    ],
+    "Worlds/Baseline/Locations/Building/Cube-A-Rama.md": [
+      -119.6,
+      -2311
+    ],
+    "Worlds/Baseline/Locations/Building/Danger Gal Housing Facility.md": [
+      -829.4,
+      -1795.7
+    ],
+    "Worlds/Baseline/Locations/Building/Danger Gal Offices.md": [
+      -904.4,
+      -1720.4
+    ],
+    "Worlds/Baseline/Locations/Building/Everything and More.md": [
+      -33.7,
+      -2098
+    ],
+    "Worlds/Baseline/Locations/Building/Fiddler's Green.md": [
+      -1156.6,
+      -2189.4
+    ],
+    "Worlds/Baseline/Locations/Building/Greta's Bar.md": [
+      -45.2,
+      -1899.3
+    ],
+    "Worlds/Baseline/Locations/Building/Holy Angels Church.md": [
+      -1355.1,
+      -1773.6
+    ],
+    "Worlds/Baseline/Locations/Building/Madame Zorina's.md": [
+      759.8,
+      -2188.9
+    ],
+    "Worlds/Baseline/Locations/Building/Night Corp HQ.md": [
+      -872.5,
+      -1362.7
+    ],
+    "Worlds/Baseline/Locations/Building/Old Saint Christopher Center.md": [
+      -104.5,
+      -1933.1
+    ],
+    "Worlds/Baseline/Locations/Building/Paradiso Terrestre.md": [
+      -222.3,
+      -2273.9
+    ],
+    "Worlds/Baseline/Locations/Building/Red Cab Company HQ.md": [
+      -286,
+      -1017.8
+    ],
+    "Worlds/Baseline/Locations/Building/Revere Courier Services HQ.md": [
+      86.3,
+      -1648.5
+    ],
+    "Worlds/Baseline/Locations/Building/Sagar Hair Saloon.md": [
+      430,
+      -1950.7
+    ],
+    "Worlds/Baseline/Locations/Building/Shady Oaks Elementary.md": [
+      -67.8,
+      -1977.2
+    ],
+    "Worlds/Baseline/Locations/Building/Short Circuit.md": [
+      -357.4,
+      -2741.4
+    ],
+    "Worlds/Baseline/Locations/City/Night City.md": [
+      401.8,
+      -819.4
+    ],
+    "Worlds/Baseline/Locations/District/Little Europe.md": [
+      -409.7,
+      -1826.5
+    ],
+    "Worlds/Baseline/Locations/Net/Brain Bar.md": [
+      -441.9,
+      -2964.3
+    ],
+    "Worlds/Baseline/Locations/Net/The Gauntlet.md": [
+      -481.5,
+      -2865.1
+    ],
+    "Worlds/Baseline/Locations/Place/Apocalypse Zone Tattooo.md": [
+      485.6,
+      -2009.4
+    ],
+    "Worlds/Baseline/Locations/Place/App Shack.md": [
+      540.1,
+      -1966.2
+    ],
+    "Worlds/Baseline/Locations/Place/Aural Experiences.md": [
+      292.6,
+      -2406
+    ],
+    "Worlds/Baseline/Locations/Place/Black Stone Gaming.md": [
+      545.6,
+      -2432.4
+    ],
+    "Worlds/Baseline/Locations/Place/Cheek Turn.md": [
+      757.5,
+      -1983.7
+    ],
+    "Worlds/Baseline/Locations/Place/Dewey, Cheatum, and Howe Taxe Accountancy.md": [
+      380.6,
+      -2237.7
+    ],
+    "Worlds/Baseline/Locations/Place/E-Z Cyberware.md": [
+      291.6,
+      -2485.2
+    ],
+    "Worlds/Baseline/Locations/Place/Fax-Press.md": [
+      581.8,
+      -2282.9
+    ],
+    "Worlds/Baseline/Locations/Place/Fifty Farms.md": [
+      487.4,
+      -1910.4
+    ],
+    "Worlds/Baseline/Locations/Place/Greg's Food Truck.md": [
+      653.8,
+      -1917.3
+    ],
+    "Worlds/Baseline/Locations/Place/Hotdesk Co-Op.md": [
+      571.2,
+      -2366.1
+    ],
+    "Worlds/Baseline/Locations/Place/Imported Goods 4 Cheap.md": [
+      784.7,
+      -1604.4
+    ],
+    "Worlds/Baseline/Locations/Place/Little Europe Communal Bathhouse.md": [
+      448,
+      -2239.5
+    ],
+    "Worlds/Baseline/Locations/Place/Night City Tourism.md": [
+      242.8,
+      -2289.1
+    ],
+    "Worlds/Baseline/Locations/Place/Software Solutions.md": [
+      317.4,
+      -2310
+    ],
+    "Worlds/Baseline/Locations/Place/Stone Mill.md": [
+      406.2,
+      -1875.8
+    ],
+    "Worlds/Baseline/Locations/Place/Taco Taco.md": [
+      366.8,
+      -1818.1
+    ],
+    "Worlds/Baseline/Locations/Region/Mainland.md": [
+      342.6,
+      -696.7
+    ],
+    "Worlds/Baseline/Locations/Region/North Side.md": [
+      514.9,
+      -715.7
+    ],
+    "Worlds/Baseline/Locations/Region/Outskirts.md": [
+      1339.9,
+      -676.3
+    ],
+    "Worlds/Baseline/Locations/Region/South Side.md": [
+      546.8,
+      -898.1
+    ],
+    "Worlds/Baseline/Locations/Region/The Island.md": [
+      -1,
+      -1325.6
+    ],
+    "Worlds/Baseline/Organizations/6th Street.md": [
+      -673.6,
+      -809.3
+    ],
+    "Worlds/Baseline/Organizations/Albino Aligators.md": [
+      157.3,
+      1264.7
+    ],
+    "Worlds/Baseline/Organizations/Aldecaldo Peacekeepers.md": [
+      -4.7,
+      2642.4
+    ],
+    "Worlds/Baseline/Organizations/Arzin Tynon.md": [
+      1667.9,
+      397.1
+    ],
+    "Worlds/Baseline/Organizations/Consortium.md": [
+      2707.3,
+      791.4
+    ],
+    "Worlds/Baseline/Organizations/Corporation/Red Cab Company.md": [
+      -82,
+      -741.4
+    ],
+    "Worlds/Baseline/Organizations/Corporation/Revere Courier Services.md": [
+      270.3,
+      -1287.8
+    ],
+    "Worlds/Baseline/Organizations/Culper Ring.md": [
+      2863.8,
+      -773.7
+    ],
+    "Worlds/Baseline/Organizations/Danger Gal Security.md": [
+      -1000.5,
+      -1829.5
+    ],
+    "Worlds/Baseline/Organizations/Deadwoods.md": [
+      -1566.3,
+      606.2
+    ],
+    "Worlds/Baseline/Organizations/Dirty Hippies.md": [
+      616.1,
+      1406.4
+    ],
+    "Worlds/Baseline/Organizations/Dragula Racers.md": [
+      1716.6,
+      233.6
+    ],
+    "Worlds/Baseline/Organizations/Eastern Tigers Triad.md": [
+      -893,
+      763.6
+    ],
+    "Worlds/Baseline/Organizations/Edgerunners Inc.md": [
+      -2014.5,
+      -777.6
+    ],
+    "Worlds/Baseline/Organizations/El Norte Cartel.md": [
+      41.9,
+      1953.1
+    ],
+    "Worlds/Baseline/Organizations/Eurotrashers.md": [
+      -449.4,
+      -1517.5
+    ],
+    "Worlds/Baseline/Organizations/Fixie's Couriers.md": [
+      2724.8,
+      259.1
+    ],
+    "Worlds/Baseline/Organizations/G3.md": [
+      1365.1,
+      475.5
+    ],
+    "Worlds/Baseline/Organizations/Generation RED.md": [
+      -1859.3,
+      -970.2
+    ],
+    "Worlds/Baseline/Organizations/Gold Dragons.md": [
+      -867.8,
+      1079
+    ],
+    "Worlds/Baseline/Organizations/Inquisitors.md": [
+      477.9,
+      -960.1
+    ],
+    "Worlds/Baseline/Organizations/Iron Sights.md": [
+      -522.6,
+      84.7
+    ],
+    "Worlds/Baseline/Organizations/Julliard Guild.md": [
+      -1254.8,
+      924.6
+    ],
+    "Worlds/Baseline/Organizations/Kanzaki Family.md": [
+      1359,
+      -1002
+    ],
+    "Worlds/Baseline/Organizations/Kill Krashers.md": [
+      -1984.7,
+      -488.8
+    ],
+    "Worlds/Baseline/Organizations/Kimen-Gumi.md": [
+      705.2,
+      383.2
+    ],
+    "Worlds/Baseline/Organizations/Lazarus.md": [
+      -1298.2,
+      -808.9
+    ],
+    "Worlds/Baseline/Organizations/Lightning Cats.md": [
+      -1118.9,
+      -5.2
+    ],
+    "Worlds/Baseline/Organizations/Los Perros Guardianes.md": [
+      2283.3,
+      -1746.2
+    ],
+    "Worlds/Baseline/Organizations/MAX-TAC.md": [
+      716.3,
+      -1008.8
+    ],
+    "Worlds/Baseline/Organizations/Maelstrom.md": [
+      -381.1,
+      -314.9
+    ],
+    "Worlds/Baseline/Organizations/McCain Security.md": [
+      -2004,
+      733.7
+    ],
+    "Worlds/Baseline/Organizations/Militech International.md": [
+      -289.6,
+      -112.4
+    ],
+    "Worlds/Baseline/Organizations/Militech Security.md": [
+      -345.1,
+      775.4
+    ],
+    "Worlds/Baseline/Organizations/Mudang Gumi.md": [
+      -436.4,
+      1923.5
+    ],
+    "Worlds/Baseline/Organizations/NCPD.md": [
+      259.7,
+      -2031.6
+    ],
+    "Worlds/Baseline/Organizations/NCU Campus Security.md": [
+      1410.4,
+      1851.5
+    ],
+    "Worlds/Baseline/Organizations/Netwatch Night City.md": [
+      785.8,
+      -655.9
+    ],
+    "Worlds/Baseline/Organizations/Netwatch.md": [
+      696.6,
+      -331
+    ],
+    "Worlds/Baseline/Organizations/NorCal COG Military Police.md": [
+      2756.1,
+      -1038.4
+    ],
+    "Worlds/Baseline/Organizations/NorCal Marshal Service.md": [
+      1831,
+      -497.5
+    ],
+    "Worlds/Baseline/Organizations/Philharmonic Vampyres.md": [
+      1195.1,
+      2078.8
+    ],
+    "Worlds/Baseline/Organizations/Piranhas.md": [
+      -758.6,
+      1517.5
+    ],
+    "Worlds/Baseline/Organizations/Prime-Time Players.md": [
+      492.1,
+      762
+    ],
+    "Worlds/Baseline/Organizations/Princesses of Justice.md": [
+      943.8,
+      1253
+    ],
+    "Worlds/Baseline/Organizations/Protective Lightning.md": [
+      -642.3,
+      1672.3
+    ],
+    "Worlds/Baseline/Organizations/Rat Kings.md": [
+      -2481.7,
+      1864
+    ],
+    "Worlds/Baseline/Organizations/Reckoners.md": [
+      -1595.8,
+      23.5
+    ],
+    "Worlds/Baseline/Organizations/Red Chrome Legion.md": [
+      -431.9,
+      355.6
+    ],
+    "Worlds/Baseline/Organizations/SK Securities.md": [
+      -1504,
+      2017.4
+    ],
+    "Worlds/Baseline/Organizations/San Luis Obispo County Sheriff.md": [
+      1720.7,
+      -725.8
+    ],
+    "Worlds/Baseline/Organizations/Scavvers.md": [
+      -1226.2,
+      -216.1
+    ],
+    "Worlds/Baseline/Organizations/Scythe Security.md": [
+      -2319.9,
+      4.1
+    ],
+    "Worlds/Baseline/Organizations/Shroomers.md": [
+      837.5,
+      2896.9
+    ],
+    "Worlds/Baseline/Organizations/Sinful Adams.md": [
+      -2554.7,
+      271
+    ],
+    "Worlds/Baseline/Organizations/Skiv Family.md": [
+      -1315.2,
+      1716
+    ],
+    "Worlds/Baseline/Organizations/Steel Vaqueros.md": [
+      241.9,
+      293.7
+    ],
+    "Worlds/Baseline/Organizations/Street Queens.md": [
+      -252.4,
+      1128.2
+    ],
+    "Worlds/Baseline/Organizations/The Andersons.md": [
+      -912.3,
+      2042.1
+    ],
+    "Worlds/Baseline/Organizations/The Bozos.md": [
+      364.8,
+      -959.3
+    ],
+    "Worlds/Baseline/Organizations/The Enhanced.md": [
+      2947.8,
+      310.3
+    ],
+    "Worlds/Baseline/Organizations/The Muses.md": [
+      -1308.5,
+      -1205.1
+    ],
+    "Worlds/Baseline/Organizations/Thelas Marines.md": [
+      2588,
+      1165.9
+    ],
+    "Worlds/Baseline/Organizations/Toecutters.md": [
+      481.9,
+      1544.2
+    ],
+    "Worlds/Baseline/Organizations/Tombstone Preservers.md": [
+      2199.9,
+      1948.8
+    ],
+    "Worlds/Baseline/Organizations/Tyger Claws.md": [
+      515.1,
+      534.9
+    ],
+    "Worlds/Baseline/Organizations/Undertow.md": [
+      -581.1,
+      -855.5
+    ],
+    "Worlds/Baseline/Organizations/Voodoo Boys.md": [
+      -56.6,
+      1142.9
+    ],
+    "Worlds/Baseline/Organizations/Ward Security.md": [
+      172.9,
+      -332.9
+    ],
+    "Worlds/Baseline/Organizations/Weng Fang Tong.md": [
+      -687.8,
+      910.1
+    ],
+    "Worlds/Baseline/Organizations/Whitewater Security.md": [
+      -1195.2,
+      505.1
+    ],
+    "Worlds/Baseline/Organizations/Wild Things.md": [
+      1730.3,
+      60.3
+    ],
+    "Worlds/Baseline/Organizations/Willows.md": [
+      -2430.3,
+      -591.9
+    ],
+    "Worlds/Baseline/Organizations/Yellow Brick Road Gang.md": [
+      544.7,
+      -50.2
+    ],
+    "Worlds/Baseline/Organizations/Zoners.md": [
+      -2015.3,
+      278.6
+    ],
+    "Worldwide": [
+      213.3,
+      -199.9
+    ],
+    "Xanadu": [
+      -1403.3,
+      -1342.8
+    ],
+    "Ximena Rose": [
+      267,
+      435.7
+    ],
+    "Yakuza": [
+      1508.6,
+      -1160.4
+    ],
+    "Yasume Kanzaki": [
+      1560.5,
+      -1044.7
+    ],
+    "Zhirafa": [
+      2823.6,
+      888.8
+    ],
+    "the Boneyard": [
+      -2622.9,
+      436
+    ],
+    "the Columbarium": [
+      2273.3,
+      2067.1
+    ]
+  }
+}

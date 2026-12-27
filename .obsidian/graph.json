@@ -1,11 +1,11 @@
 {
   "collapse-filter": false,
-  "search": "(path:FAQs OR path:Homebrew) ",
+  "search": "(path:FAQs OR path:Homebrew OR path:Worlds) -file:.base",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": false,
+  "collapse-color-groups": true,
   "colorGroups": [
     {
       "query": "tag:#AMA/Discord",
@@ -78,16 +78,16 @@
       }
     }
   ],
-  "collapse-display": false,
+  "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
   "nodeSizeMultiplier": 1.50915032679739,
   "lineSizeMultiplier": 0.772549019607843,
-  "collapse-forces": true,
-  "centerStrength": 0.281045751633987,
-  "repelStrength": 11.3842145261101,
-  "linkStrength": 0.42483660130719,
-  "linkDistance": 197,
-  "scale": 0.030182895067324158,
+  "collapse-forces": false,
+  "centerStrength": 0.232258064516129,
+  "repelStrength": 10.7096774193548,
+  "linkStrength": 0.387096774193548,
+  "linkDistance": 248,
+  "scale": 0.021528718442430265,
   "close": false
 }

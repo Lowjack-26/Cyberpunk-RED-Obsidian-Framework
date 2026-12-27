@@ -1,5 +1,36 @@
 <%*
+
+// Local tag handling; no Function/Activity classification or external script.
+function buildTags(defaults, identity, selections, mechanical = []) {
+  function values(input) {
+    if (typeof input === "string" && input.trim().startsWith("[")) input = JSON.parse(input);
+    return [input].flat().map(value => String(value ?? "").trim()
+      .replace(/^#+/, "").replace(/^(Function|Activity)\//i, "")
+      .replace(/\s*\/\s*/g, "/").replace(/\s+/g, "-")).filter(Boolean);
+  }
+  const tags = new Map();
+  function add(tag) {
+    if (!/^[\p{L}\p{M}\p{N}_-]+(?:\/[\p{L}\p{M}\p{N}_-]+)*$/u.test(tag)) throw new Error("Invalid tag: " + tag);
+    if (!tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+  }
+  add(identity);
+  for (const tag of values(mechanical)) add(tag);
+  for (const tag of values(defaults)) {
+    if (/^(Character|Location|Organization)(\/|$)/i.test(tag)) continue;
+    if (identity.startsWith("Character/") && /^(Everyday|Mook|LT|Miniboss|Boss|Hardened|Generic)$/i.test(tag)) continue;
+    add(tag);
+  }
+  for (const tag of values(selections)) add(tag);
+  return [...tags.values()];
+}
+
 const { vault, workspace } = tp.app;
+const inboxNote = tp.config.template_file?.path === "z_Templates/Templater/Templater-Inbox Router.md" ? tp.config.target_file : null;
+if (inboxNote && (inboxNote.parent?.path !== "_Inbox" || (await vault.read(inboxNote)).trim())) {
+  new Notice("Inbox routing requires a blank note directly in _Inbox.");
+  return;
+}
+
 const duplicateSelections = [];
 const text = value => String(value ?? "").trim();
 const list = value => [...new Set([value].flat().map(text).filter(Boolean))];
@@ -29,7 +60,7 @@ try {
     SelectOperatingArea: source + " and (#Location or #Category/Location)",
   };
   const form = saved;
-  const result = await api.openForm(form);
+  const result = await api.openForm(form, inboxNote ? { values: { OrgName: inboxNote.basename } } : undefined);
   if (result?.status !== "ok") return;
   const data = result.getData();
   const name = text(data.OrgName);
@@ -37,8 +68,19 @@ try {
       || /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name)) {
     throw new Error("Enter a valid organization filename.");
   }
-  const path = `${world.path}/Organizations/${name}.md`;
-  if (vault.getAbstractFileByPath(path)) throw new Error("A file already exists at " + path);
+  const type = data.SelectOrgType === "CrimeGroup" ? "Criminal" : text(data.SelectOrgType);
+  const organizationsRoot = `${world.path}/Organizations`;
+  function organizationFolder(type) {
+    if (!type) return organizationsRoot;
+    if (["Group", "Other Group"].includes(type)) return `${organizationsRoot}/Group`;
+    if (/[\\/:*?"<>|\[\]\x00-\x1f]/.test(type) || /[. ]$/.test(type)) {
+      throw new Error("Invalid organization type for a folder name.");
+    }
+    return `${organizationsRoot}/${type}`;
+  }
+  const destination = organizationFolder(type);
+  const path = `${destination}/${name}.md`;
+  if (vault.getAbstractFileByPath(path) && vault.getAbstractFileByPath(path) !== inboxNote) throw new Error("A file already exists at " + path);
   function link(value, field) {
     if (/^(unknown|none)\.?$/i.test(value)) {
       return value.toLowerCase().startsWith("unknown") ? "Unknown" : "None";
@@ -68,9 +110,12 @@ try {
   if (!info.exists) throw new Error("Organization template has no frontmatter.");
   const fm = parseYaml(info.frontmatter);
   if (!fm || typeof fm !== "object" || Array.isArray(fm)) throw new Error("Invalid template frontmatter.");
-  fm.tags = [...new Set([...list(fm.tags).map(tag => tag.replace(/^#/, "")), "Organization"])];
-  for (const [field, property] of Object.entries({ Aliases: "aliases", SelectOrgType: "orgType",
-    SelectOrgActivities: "orgActivities", Source: "Source" })) {
+  if (type) fm.orgType = [type];
+  fm.tags = buildTags(fm.tags, type ? "Organization/" + type : "Organization");
+  const activities = list(data.SelectOrgActivities)
+    .map(value => value.replace(/^#?(Function|Activity)\//i, "")).filter(Boolean);
+  if (activities.length) fm.orgActivities = [...new Set(activities)];
+  for (const [field, property] of Object.entries({ Aliases: "aliases", Source: "Source" })) {
     const values = list(data[field]);
     if (values.length) fm[property] = values;
   }
@@ -81,12 +126,22 @@ try {
   }
   const body = original.slice(info.contentStart).trimStart()
     .replace(/^# Overview[ \t]*\r?\n/m, () => "# Overview\n\n" + text(data.EnterDescription) + "\n");
-  if (vault.getAbstractFileByPath(path)) throw new Error("A file already exists at " + path);
-  const note = await vault.create(path, "---\n" + stringifyYaml(fm).trimEnd() + "\n---\n\n" + body);
+  if (vault.getAbstractFileByPath(path) && vault.getAbstractFileByPath(path) !== inboxNote) throw new Error("A file already exists at " + path);
+  const markdown = "---\n" + stringifyYaml(fm).trimEnd() + "\n---\n\n" + body;
+  if (!vault.getFolderByPath(destination)) await vault.createFolder(destination);
+  let note;
+  if (inboxNote) {
+    if ((await vault.read(inboxNote)).trim()) throw new Error("Inbox note is no longer blank; creation canceled to preserve its contents.");
+    if (inboxNote.path !== path) await tp.app.fileManager.renameFile(inboxNote, path);
+    tR += markdown;
+    note = inboxNote;
+  } else {
+    note = await vault.create(path, markdown);
+  }
   if (duplicateSelections.length) new Notice(
     'Note created with "Duplicate Selection" in ambiguous relationship fields. Please correct manually: '
       + duplicateSelections.join('; '), 15000);
-  await workspace.getLeaf(false).openFile(note);
+  if (!inboxNote) await workspace.getLeaf(false).openFile(note);
 } catch (error) {
   console.error("Create Organization:", error);
   new Notice(error.message ?? String(error));

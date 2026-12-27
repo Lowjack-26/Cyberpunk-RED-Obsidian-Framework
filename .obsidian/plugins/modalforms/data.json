@@ -114,67 +114,6 @@
       "version": "1"
     },
     {
-      "title": "New Location",
-      "name": "new-generic-location",
-      "fields": [
-        {
-          "name": "PlaceName",
-          "label": "Name",
-          "description": "Name for this location?",
-          "isRequired": true,
-          "input": {
-            "type": "text",
-            "hidden": false
-          }
-        },
-        {
-          "name": "SelectLocationUse",
-          "label": "What's this area's function?",
-          "description": "See Location Structure. Can use multiple categories or free enter.",
-          "isRequired": false,
-          "input": {
-            "type": "multiselect",
-            "source": "fixed",
-            "multi_select_options": [
-              "Medical",
-              "Bars-Clubs",
-              "Shop",
-              "Security",
-              "Business",
-              "Brothels-Strip Clubs",
-              "Casinos",
-              "Braindance",
-              "Racing",
-              "Industrial",
-              "Transportation"
-            ],
-            "allowUnknownValues": true
-          }
-        },
-        {
-          "name": "Source",
-          "label": "Source",
-          "description": "",
-          "isRequired": false,
-          "input": {
-            "type": "text",
-            "hidden": false
-          }
-        },
-        {
-          "name": "EnterDescription",
-          "label": "Description",
-          "description": "Add any description you'd like pre-loaded in the note.",
-          "isRequired": false,
-          "input": {
-            "type": "textarea",
-            "hidden": false
-          }
-        }
-      ],
-      "version": "1"
-    },
-    {
       "title": "New Character",
       "name": "new-character",
       "fields": [
@@ -195,11 +134,10 @@
           "isRequired": false,
           "input": {
             "type": "multiselect",
-            "hidden": false,
-            "allowUnknownValues": true,
-            "query": "",
+            "source": "fixed",
             "multi_select_options": [],
-            "source": "fixed"
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {
@@ -218,44 +156,55 @@
               {
                 "value": "NPC",
                 "label": "NPC"
-              },
-              {
-                "value": "Everyday",
-                "label": "Everyday"
-              },
-              {
-                "value": "Mook",
-                "label": "Mook"
-              },
-              {
-                "value": "Hardened Mook",
-                "label": "Hardened Mook"
-              },
-              {
-                "value": "LT",
-                "label": "LT"
-              },
-              {
-                "value": "Hardened LT",
-                "label": "Hardened LT"
-              },
-              {
-                "value": "Miniboss",
-                "label": "Miniboss"
-              },
-              {
-                "value": "Hardened Miniboss",
-                "label": "Hardened Miniboss"
-              },
-              {
-                "value": "Boss",
-                "label": "Boss"
-              },
-              {
-                "value": "Hardened Boss",
-                "label": "Hardened Boss"
               }
             ]
+          }
+        },
+        {
+          "name": "CharDifficulty",
+          "label": "Character Level",
+          "description": "Optional for NPCs",
+          "isRequired": false,
+          "condition": {
+            "dependencyName": "CharType",
+            "type": "isExactly",
+            "value": "NPC"
+          },
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [
+              "Everyday",
+              "Mook",
+              "LT",
+              "Miniboss",
+              "Boss"
+            ],
+            "allowUnknownValues": false,
+            "query": ""
+          }
+        },
+        {
+          "name": "CharRole",
+          "label": "Role Ranks",
+          "description": "List as \"Role #\", one string. Enter multiple roles separately.",
+          "isRequired": false,
+          "input": {
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
+          }
+        },
+        {
+          "name": "toggleHardened",
+          "label": "Hardened?",
+          "description": "If character meets Hardened definition.",
+          "isRequired": false,
+          "input": {
+            "type": "toggle",
+            "hidden": false
           }
         },
         {
@@ -281,19 +230,6 @@
               "Female",
               "Nonbinary"
             ],
-            "allowUnknownValues": true,
-            "query": ""
-          }
-        },
-        {
-          "name": "CharRole",
-          "label": "Role Ranks",
-          "description": "List as \"Role #\", one string. Enter multiple roles separately.",
-          "isRequired": false,
-          "input": {
-            "type": "multiselect",
-            "source": "fixed",
-            "multi_select_options": [],
             "allowUnknownValues": true,
             "query": ""
           }
@@ -872,26 +808,14 @@
         {
           "name": "SelectLocationUse",
           "label": "What's this area's function?",
-          "description": "See Location Structure. Can use multiple categories or free enter.",
+          "description": "See Tag Structure. Use Function/ or Activity/ tags; adding tags is possible.",
           "isRequired": false,
           "input": {
             "type": "multiselect",
-            "source": "fixed",
-            "multi_select_options": [
-              "Medical",
-              "Bars-Clubs",
-              "Shop",
-              "Security",
-              "Business",
-              "Brothels-Strip Clubs",
-              "Casinos",
-              "Braindance",
-              "Racing",
-              "Industrial",
-              "Transportation"
-            ],
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location')\n  .locationUse\n  .where(value => typeof value === \"string\")\n  .map(value => value.trim())\n  .where(value => value.length > 0)\n  .distinct()\n  .sort()\n  .array()",
             "allowUnknownValues": true,
-            "query": ""
+            "multi_select_options": []
           }
         },
         {
@@ -986,8 +910,12 @@
           "description": "",
           "isRequired": false,
           "input": {
-            "type": "text",
-            "hidden": false
+            "type": "multiselect",
+            "hidden": false,
+            "allowUnknownValues": true,
+            "query": "",
+            "multi_select_options": [],
+            "source": "fixed"
           }
         },
         {
@@ -1244,7 +1172,7 @@
                 "label": "Corp"
               },
               {
-                "value": "CrimeGroup",
+                "value": "Criminal",
                 "label": "Organized Crime"
               },
               {
@@ -1256,6 +1184,10 @@
                 "label": "Nomad"
               },
               {
+                "value": "Security",
+                "label": "Security"
+              },
+              {
                 "value": "Group",
                 "label": "Other Group"
               }
@@ -1265,58 +1197,14 @@
         {
           "name": "SelectOrgActivities",
           "label": "What does this organization do?",
-          "description": "List primary activities",
+          "description": "See Tag Structure. Use Function/ or Activity/ tags; adding tags is possible.",
           "isRequired": false,
           "input": {
             "type": "multiselect",
-            "source": "fixed",
-            "multi_select_options": [
-              "Security",
-              "Mercenary",
-              "Smuggling",
-              "Extortion",
-              "Partying",
-              "Petty Theft",
-              "Scavving",
-              "Racing",
-              "Drugs",
-              "Random Violence",
-              "Targeted Violence",
-              "Megaviolence",
-              "Terrorism",
-              "Espionage",
-              "Sex Work",
-              "Gambling",
-              "Courier",
-              "Hanging Out",
-              "Protection",
-              "Survival",
-              "Pranking",
-              "Vigilante Justice",
-              "Blackmail",
-              "Bloodsport",
-              "Mutual Aid",
-              "Piracy",
-              "Counterfeiting",
-              "Money Laundering",
-              "Embezzlement",
-              "Construction",
-              "Energy",
-              "Finance",
-              "Cybernetics",
-              "Electronics",
-              "Agribusiness",
-              "Communications",
-              "Military Industrial",
-              "Food",
-              "Transportation",
-              "Logistics",
-              "Medical",
-              "Robotics",
-              "Matrix"
-            ],
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Organization')\n  .orgActivities\n  .where(value => typeof value === \"string\")\n  .map(value => value.trim())\n  .where(value => value.length > 0)\n  .distinct()\n  .sort()\n  .array()",
             "allowUnknownValues": true,
-            "query": ""
+            "multi_select_options": []
           }
         },
         {
@@ -1358,8 +1246,11 @@
           "description": "NOT for locations owned/operated; should be hangouts (gangs) or general area of operations (usually neighborhoods/districts/cities).",
           "isRequired": true,
           "input": {
-            "type": "dataview",
-            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()"
+            "type": "multiselect",
+            "source": "dataview",
+            "query": "dv.pages('\"Worlds\" and #Location').file.name.distinct().array().sort()",
+            "allowUnknownValues": true,
+            "multi_select_options": []
           }
         },
         {
@@ -1368,8 +1259,11 @@
           "description": "",
           "isRequired": false,
           "input": {
-            "type": "text",
-            "hidden": false
+            "type": "multiselect",
+            "source": "fixed",
+            "multi_select_options": [],
+            "allowUnknownValues": true,
+            "query": ""
           }
         },
         {

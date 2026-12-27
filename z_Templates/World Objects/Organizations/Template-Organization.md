@@ -2,6 +2,7 @@
 aliases:
 tags:
   - Organization
+orgActivities: []
 orgLeader:
 orgPartOf:
 locatedIn:
@@ -12,16 +13,17 @@ imageToken: z_Assets/Icons/backup.svg
 ---
 
 > [!caption | right wsmall]
-> `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/backup.svg")):imageToken]`
+>  `INPUT[imageSuggester(optionQuery("z_Assets/Icons"),optionQuery("z_Assets/Logos"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
-> # `=this.file.name` (`=this.orgType`)
+> # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn` (HQ: `=this.orgHQ`)
 >> - [@] **Leader:** `=this.orgLeader`
->> - [E] **Tags:** `=this.tags`
+>> - [d] **Activities:** `=this.orgActivities`
 >> - [I] **Source:** `=this.Source`
 
-# Overview
+<div style="clear: both;"></div>
 
+---
 
 ```meta-bind
 INPUT[select(
@@ -32,21 +34,23 @@ class(tabbed))]
 ```
 >[!tabbed-box]
 >> [!div]
->> ![[Locations.base#Associated]]
+>> ![[Locations.base#Associated|limit-base-height]]
 >
 >> [!div]
->> ![[Characters.base#Members]]
+>> ![[Characters.base#Members|limit-base-height]]
 >
 >> [!div]
->> ![[Organizations.base#Associated]]
+>> ![[Organizations.base#Associated|limit-base-height]]
+
+# Overview
 
 %% Legacy view
 # Group Relations
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 
 # Locations
-![[Locations.base#Associated]]
+![[Locations.base#Associated|limit-base-height]]
 
 # Members
-![[Characters.base#Members]]
+![[Characters.base#Members|limit-base-height]]
 %%

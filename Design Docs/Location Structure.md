@@ -8,10 +8,9 @@ Alternate link names for the location, i.e. "Afterlife / The Afterlife."
 ## Tags
 All locations will use the following tags:
 - `#Location/(Type)`, as defined in [[Location Structure#locationType]]
-- Uses as defined in [[Tag Structure]]
 - `#Generic` if generic
 - `#Homebrew` if homebrew
-
+  
 ## locatedIn
 **Type:** Object (Location Object)
 "Where is this?" Defines the *next highest* `Location` object that the given location is part of. In general, this means moving up the ladder `locationTypes`, i.e. a shop (place) is inside a building, which is inside a neighborhood (area), which inside a District, etc. There may be some edge cases where Places are located inside other Places ("Doc's Office is inside Doc's Shop"), Areas are inside of Buildings ("The Central Arena" is inside "The Coliseum"), or other tier-jumping associations.
@@ -43,6 +42,52 @@ These are more discrete locations where people, places, and things can actually 
 | `Building`      | A single building or structure.                                                                                    | [[Forlorn Hope]], [[Megabuilding H10]], [[Burning Bright Bodega]]                                                                                                | Campuses or multi-building locations (Areas), or buildings "inside" of other buildings (Places)        |
 | `Place`         | Any location that does not fall in another category but has a defined, permanent location on a map.                | The ground floor of the [[Forlorn Hope]], a conapt inside [[Megabuilding H10]], one stall at [[Woodchipper's Market]]                                            | One-off locations (Generic Place)                                                                      |
 | `Generic Place` | An "instanced" location for random encounters and reusable assets, or which cannot be put at a set of coordinates. | A generic Oasis; a stretch of road; a nondescript patch of the Badlands                                                                                          | Any place you want the ability to revisit with continuity, OR any place inside of a non-generic place. |
+
+## locationUse
+**Type:** String List
+Designates the functional use of the space. 
+
+|                  | Notes                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| Medical          |                                                                                                               |
+| - Clinic         | For formal medical centers and services                                                                       |
+| - Ripperdoc      | For... less formal medical services                                                                           |
+| Shop             | For places you can go to to buy stuff                                                                         |
+| - Armor          |                                                                                                               |
+| - Bodega         | For general goods                                                                                             |
+| - Clothing       |                                                                                                               |
+| - Drugs          |                                                                                                               |
+| - Cyberware      |                                                                                                               |
+| - Technology     |                                                                                                               |
+| - Weapons        |                                                                                                               |
+| Construction     |                                                                                                               |
+| Business         | Not necessarily where you buy stuff                                                                           |
+| - Biotechnology  |                                                                                                               |
+| - Communications | The industry, not physical infrastructure                                                                     |
+| - Cybernetics    |                                                                                                               |
+| - Electronics    |                                                                                                               |
+| - Energy         |                                                                                                               |
+| - Entertainment  |                                                                                                               |
+| - Finance        |                                                                                                               |
+| - Food           |                                                                                                               |
+| - Logistics      |                                                                                                               |
+| - NET            |                                                                                                               |
+| - Medical        |                                                                                                               |
+| - Military       |                                                                                                               |
+| - Robotics       |                                                                                                               |
+| - Security       |                                                                                                               |
+| Residential      | Specific types of housing are captured as `#Housing/Type` inline; use the "Housing Options" callout template. |
+| Restauraunt      |                                                                                                               |
+| Recreation       |                                                                                                               |
+| - Bar-Club       |                                                                                                               |
+| - Brothel        |                                                                                                               |
+| - Strip-Club     |                                                                                                               |
+| - Casino         |                                                                                                               |
+| - Braindance     |                                                                                                               |
+| - Racing         |                                                                                                               |
+| Industrial       |                                                                                                               |
+| Transportation   |                                                                                                               |
+
 
 ## locationOwner
 **Type:** Object (Character, Organization) / String ("Public"); can be list

@@ -11,18 +11,7 @@
       "locked": false
     }
   ],
-  "markers": [
-    {
-      "type": "pin",
-      "id": "marker_i9xgee",
-      "x": 0.4021780303030303,
-      "y": 0.23708639705882353,
-      "layer": "default",
-      "link": "Test District",
-      "iconKey": "pinRed",
-      "tooltip": ""
-    }
-  ],
+  "markers": [],
   "bases": [
     "z_Assets/Maps/NC2045 Streets.jpg"
   ],
@@ -46,6 +35,25 @@
   },
   "textLayers": [],
   "deleted": [
+    {
+      "id": "undo_t9dcc8",
+      "label": "Delete pin",
+      "createdAt": "2026-12-26T21:22:31.421Z",
+      "payload": {
+        "kind": "marker",
+        "marker": {
+          "type": "pin",
+          "id": "marker_i9xgee",
+          "x": 0.4021780303030303,
+          "y": 0.23708639705882353,
+          "layer": "default",
+          "link": "Test District",
+          "iconKey": "pinRed",
+          "tooltip": ""
+        },
+        "index": 0
+      }
+    },
     {
       "id": "undo_x10vuv",
       "label": "Delete pin",

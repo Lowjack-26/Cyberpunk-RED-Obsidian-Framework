@@ -2,8 +2,9 @@
 aliases: []
 tags:
   - Location
-  - Transportation/NCART
 locatedIn: 
+locationUse:
+  - Transportation/NCART
 locationOwner:
   - "[[NCART]]"
 ncartLine: []
@@ -22,16 +23,13 @@ Source:
 
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [E] **Tags:** `=this.tags`
+>> - [E] **Use:** `=this.locationUse`
 >> - [d] **Line:** `=this.ncartLine` 
 >> - [>] **Connections:** `=this.locationConnections`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
 
 ---
-
-# Description
-Insert description here
 
 ```meta-bind
 INPUT[select(
@@ -42,21 +40,25 @@ class(tabbed))]
 ```
 >[!tabbed-box]
 >> [!div]
->> ![[Locations.base#Located Here (All)]]
+>> ![[Locations.base#Located Here (Direct)|limit-base-height]]
 >
 >> [!div]
->> ![[Characters.base#Located Here]]
+>> ![[Characters.base#Located Here|limit-base-height]]
 >
 >> [!div]
->> ![[Organizations.base#Associated]]
+>> ![[Organizations.base#Associated|limit-base-height]]
+
+# Description
+Insert description here
+
 
 %% Old Format
 # Locations
-![[Locations.base#Located Here (All)]]
+![[Locations.base#Located Here (All)|limit-base-height]]
 
 # People
-![[Characters.base#Located Here]]
+![[Characters.base#Located Here|limit-base-height]]
 
 # Organizations 
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 %%

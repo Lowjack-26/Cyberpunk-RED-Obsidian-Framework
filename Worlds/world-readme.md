@@ -18,4 +18,4 @@ Using the folder structure above, you can separate out materials depending on th
 Whether you keep all of these in one folder or break them up by campaign is up to you, but keeping things grouped by folder makes sharing blocks of material easier to accomplish and comparable to how VTTs group prepared content as modules. Sharing a module folder is as simple as copy-pasting the entire folder in your File Browser and dropping it in `.../Your Vault/Worlds/`
 
 ## Bases
-There are three Obsidian Bases in this folder that: Characters, Locations, and Organizations. These Bases are **extremely load-bearing** for vault functionality; they're embedded in almost every World object.
+There are three Obsidian Bases in this folder: Characters, Locations, and Organizations. These Bases are **extremely load-bearing** for vault functionality; they're embedded in almost every World object.

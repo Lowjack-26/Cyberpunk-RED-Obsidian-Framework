@@ -1,8 +1,17 @@
 filters:
   and:
     - file.inFolder("Worlds")
-    - file.tags.contains("Character")
+    - '!file.inFolder("Worlds/Test World")'
+    - file.hasTag("Character")
 formulas:
+  Type: if(file.hasTag("Character/PC"), "PC", if(file.hasTag("Character/NPC"), "NPC", if(note.charType == "PC", "PC", "NPC")))
+  Activity: list(note.tags).filter(value.toString().replace(/^#/, "").lower().startsWith("activity/")).map(value.toString().replace(/^#/, "").slice(9))
+  Difficulty: |-
+    if(file.hasTag("Everyday", "Mook", "LT", "Miniboss", "Boss"),
+      list(note.tags).map(value.toString().replace(/^#/, "")).filter(["Everyday", "Mook", "LT", "Miniboss", "Boss"].contains(value)),
+      if(note.charType && !["PC", "NPC"].contains(note.charType), note.charType.replace(/^Hardened /, ""), ""))
+  Hardened: file.hasTag("Hardened") || if(note.charType, note.charType.startsWith("Hardened "), false)
+  Generic: file.hasTag("Generic")
   nestedloc1: if(locatedIn, file(locatedIn).properties.locatedIn)
   nestedloc2: if(formula.nestedloc1, file(formula.nestedloc1).properties.locatedIn)
   nestedloc3: if(formula.nestedloc2, file(formula.nestedloc2).properties.locatedIn)
@@ -23,9 +32,20 @@ formulas:
         ),
         list(file.asLink())
     )
+properties:
+  note.locatedIn:
+    displayName: Located At
+  note.charRole:
+    displayName: Role
 views:
   - type: table
     name: All Characters
+    order:
+      - file.name
+      - formula.Type
+      - charRole
+      - locatedIn
+      - associatedGroup
   - type: cards
     name: Located Here
     filters:
@@ -33,11 +53,10 @@ views:
         - or:
             - locatedIn == this
             - if(formula.locationDepth.isType("number"), formula.locationDepth > 0, false)
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
     order:
       - file.name
       - locatedIn
-      - charRole
     image: note.imageToken
     imageFit: contain
     imageAspectRatio: 0.5
@@ -45,7 +64,7 @@ views:
     name: Associated
     filters:
       and:
-        - '!file.tags.contains("Generic")'
+        - '!file.hasTag("Generic")'
         - or:
             - file.hasLink(this.file)
             - this.file.hasLink(file)
@@ -58,7 +77,7 @@ views:
     name: Generics
     filters:
       and:
-        - file.tags.contains("Generic")
+        - file.hasTag("Generic")
   - type: cards
     name: Members
     filters:

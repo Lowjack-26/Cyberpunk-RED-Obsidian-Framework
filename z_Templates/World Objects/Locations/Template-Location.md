@@ -3,6 +3,7 @@ aliases: []
 tags:
   - Location
 locatedIn:
+locationUse: []
 locationOwner: []
 SecurityProvider: []
 SecurityCode:
@@ -13,18 +14,17 @@ Source: []
 ---
 
 > [!caption | right wsmall]
-> `INPUT[imageSuggester(optionQuery("z_Assets/Icons"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
+>  `INPUT[imageSuggester(optionQuery("z_Assets/Icons"),optionQuery("z_Assets/Logos"), defaultValue("z_Assets/Icons/position-marker.svg")):imageToken]`
 
 > # `=this.file.name`
 >> - [c] **Location:** `=this.locatedIn`
->> - [E] **Tags:** `=this.tags`
+>> - [E] **Use:** `=this.locationUse`
 >> - [@] **Owner:** `=this.locationOwner`
 >> - [~] **Security:** `=this.SecurityCode` (`=this.SecurityProvider`)
 >> - [i] **Utility:** `=this.UtilityCode`
 >> - [I] **Source:** `=this.Source`
 
-# Description
-{{description}}
+---
 
 ```meta-bind
 INPUT[select(
@@ -35,21 +35,24 @@ class(tabbed))]
 ```
 >[!tabbed-box]
 >> [!div]
->> ![[Locations.base#Located Here (All)]]
+>> ![[Locations.base#Located Here (Direct)|limit-base-height]]
 >
 >> [!div]
->> ![[Characters.base#Located Here]]
+>> ![[Characters.base#Located Here|limit-base-height]]
 >
 >> [!div]
->> ![[Organizations.base#Associated]]
+>> ![[Organizations.base#Associated|limit-base-height]]
+
+# Description
+{{description}}
 
 %% Old Format
 # Locations
-![[Locations.base#Located Here (All)]]
+![[Locations.base#Located Here (All)|limit-base-height]]
 
 # People
-![[Characters.base#Located Here]]
+![[Characters.base#Located Here|limit-base-height]]
 
 # Organizations 
-![[Organizations.base#Associated]]
+![[Organizations.base#Associated|limit-base-height]]
 %%

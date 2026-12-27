@@ -1,0 +1,4 @@
+.bases-embed[alt~="limit-base-height"] > .bases-view {
+    max-height: 400px; 
+    overflow-y: auto; 
+}  
